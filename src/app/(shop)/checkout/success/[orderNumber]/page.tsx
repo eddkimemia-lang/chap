@@ -11,7 +11,9 @@ import { lipaPlanTotals } from "@/modules/installments/plans";
 import { OrderSummaryCard } from "@/components/shop/OrderSummaryCard";
 import { InstallmentPlanCard } from "@/components/shop/InstallmentPlanCard";
 import { OrderProgress } from "@/components/shop/OrderProgress";
+import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { buttonClasses } from "@/components/ui/Button";
+import { formatWhatsAppNumber, whatsappUrl } from "@/lib/whatsapp";
 import { Badge } from "@/components/ui/Badge";
 import { orderStatusLabel, orderStatusTone, paymentStatusLabel, paymentStatusTone } from "@/lib/status";
 
@@ -76,6 +78,18 @@ export default async function OrderSuccessPage({ params }: Props) {
   }
 
   const trackUrl = `/track?order=${encodeURIComponent(order.orderNumber)}`;
+  const whatsappOrderMessage = [
+    `Hi CHAP! I've placed order ${order.orderNumber}.`,
+    "",
+    ...order.items.map((it, i) => `${i + 1}. ${it.quantity} × ${it.name} — ${formatKES(it.totalCents)}`),
+    "",
+    `Total: ${formatKES(order.totalCents)}`,
+    `Deliver to: ${order.town}, ${order.county}${order.estate ? `, ${order.estate}` : ""}`,
+    `Phone: ${order.phone}`,
+    "",
+    "Please confirm my order and delivery.",
+  ].join("\n");
+  const whatsappOrderUrl = whatsappUrl(settings.whatsappNumber, whatsappOrderMessage);
 
   return (
     <div className="container-chap py-8 sm:py-10">
@@ -197,7 +211,7 @@ export default async function OrderSuccessPage({ params }: Props) {
                   </span>
                   <span>
                     <strong className="block text-ink-900">Track anytime</strong>
-                    Use your order number and email/phone on the tracking page. Need help? WhatsApp us on {settings.supportPhone}.
+                    Use your order number and email/phone on the tracking page. Need help? WhatsApp us on {formatWhatsAppNumber(settings.whatsappNumber)}.
                   </span>
                 </li>
               </ul>
@@ -205,6 +219,14 @@ export default async function OrderSuccessPage({ params }: Props) {
                 <Link href={trackUrl} className={buttonClasses("primary", "md")}>
                   <Search className="h-4 w-4" /> Track order
                 </Link>
+                <a
+                  href={whatsappOrderUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={buttonClasses("outline", "md", "!border-[#25D366]/60 !text-[#0B7A3E] hover:!bg-[#25D366]/10")}
+                >
+                  <WhatsAppIcon className="h-4 w-4 text-[#25D366]" /> Send order to WhatsApp
+                </a>
                 {user && order.userId === user.id && (
                   <Link href={`/account/orders/${order.orderNumber}`} className={buttonClasses("outline", "md")}>
                     View in my account

@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { HelpCircle, MessageCircle, Truck, RotateCcw, ShieldCheck, Wallet } from "lucide-react";
+import { HelpCircle, Truck, RotateCcw, ShieldCheck, Wallet } from "lucide-react";
+import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
+import { whatsappUrl as buildWhatsAppUrl } from "@/lib/whatsapp";
 import { db } from "@/lib/db";
 import { getSettings } from "@/lib/settings";
 import { formatKES } from "@/lib/money";
@@ -126,7 +128,7 @@ export default async function FaqPage() {
       acceptedAnswer: { "@type": "Answer", text: r.answer },
     })),
   };
-  const whatsappUrl = `https://wa.me/${settings.whatsappNumber}?text=${encodeURIComponent("Hi CHAP, I have a question.")}`;
+  const whatsappUrl = buildWhatsAppUrl(settings.whatsappNumber, "Hi CHAP, I'd like to place an order / ask a question.");
 
   return (
     <div className="pb-12">
@@ -172,7 +174,7 @@ export default async function FaqPage() {
               <p className="mt-1.5 text-xs leading-relaxed text-ink-300">Our Kenyan support team is available 7 days a week.</p>
               <div className="mt-4 grid gap-2">
                 <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="inline-flex h-10 items-center justify-center gap-1.5 rounded-xl bg-emerald-500 text-sm font-extrabold text-white hover:bg-emerald-600">
-                  <MessageCircle className="h-4 w-4" /> Chat on WhatsApp
+                  <WhatsAppIcon className="h-4 w-4" /> Chat on WhatsApp
                 </a>
                 <Link href="/account/support" className="inline-flex h-10 items-center justify-center rounded-xl bg-white/10 text-sm font-bold text-white hover:bg-white/20">
                   Open a support ticket

@@ -237,6 +237,9 @@ export default async function ProductPage({ params, searchParams }: Props) {
             <ProductPurchasePanel
               productId={product.id}
               slug={product.slug}
+              name={product.name}
+              productUrl={absoluteUrl(`/product/${product.slug}`)}
+              whatsappNumber={settings.whatsappNumber}
               basePriceCents={card.basePriceCents}
               baseCompareAtCents={card.compareAtCents}
               dealPriceCents={deal ? deal.priceCents : null}

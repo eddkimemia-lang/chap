@@ -9,6 +9,7 @@ import { logAudit } from "@/lib/audit";
 import { getSettings, updateSettings, type StoreSettings } from "@/lib/settings";
 import { formatKES } from "@/lib/money";
 import { slugify, randomCode, normalizeKenyanPhone } from "@/lib/utils";
+import { normalizeWhatsAppNumber } from "@/lib/whatsapp";
 import type { ActionState } from "@/lib/form";
 import { computePricing } from "@/modules/pricing/engine";
 import { addTicketMessage, updateTicketStatus } from "@/modules/support/service";
@@ -875,7 +876,7 @@ export async function saveSettingsAction(_prev: ActionState, fd: FormData): Prom
   };
 
   const next: StoreSettings = {
-    whatsappNumber: str(fd, "whatsappNumber").replace(/\D/g, "") || current.whatsappNumber,
+    whatsappNumber: normalizeWhatsAppNumber(str(fd, "whatsappNumber")) || current.whatsappNumber,
     supportPhone: str(fd, "supportPhone") || current.supportPhone,
     supportEmail: str(fd, "supportEmail").toLowerCase() || current.supportEmail,
     codEnabled: bool(fd, "codEnabled"),

@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { Check, Copy, Facebook, MessageCircle, Send, Share2 } from "lucide-react";
+import { Check, Copy, Facebook, Send, Share2 } from "lucide-react";
+import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { cn } from "@/lib/utils";
 
 /**
@@ -68,7 +69,7 @@ export function ShareTools({
         {copied === "link" ? "Copied!" : "Copy link"}
       </button>
       <a href={wa} target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp" title="Share on WhatsApp" className={cn(iconBtn, "text-emerald-700 hover:border-emerald-200 hover:bg-emerald-50 hover:text-emerald-800")}>
-        <MessageCircle className="h-3.5 w-3.5" />
+        <WhatsAppIcon className="h-3.5 w-3.5" />
         {!compact && "WhatsApp"}
       </a>
       <a href={fb} target="_blank" rel="noopener noreferrer" aria-label="Share on Facebook" title="Share on Facebook" className={cn(iconBtn, "text-blue-700 hover:border-blue-200 hover:bg-blue-50 hover:text-blue-800")}>

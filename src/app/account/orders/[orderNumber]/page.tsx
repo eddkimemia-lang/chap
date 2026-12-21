@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, CreditCard, MapPin, MessageCircle, Truck } from "lucide-react";
+import { ArrowLeft, CreditCard, MapPin, Truck } from "lucide-react";
+import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
+import { whatsappUrl as buildWhatsAppUrl } from "@/lib/whatsapp";
 import { requireUser } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { formatKES } from "@/lib/money";
@@ -48,7 +50,7 @@ export default async function AccountOrderDetailPage({ params }: Props) {
   const canCancel = ["ORDER_RECEIVED", "PAYMENT_CONFIRMED"].includes(order.status) && order.paymentStatus !== "PAID";
   const canReturn = order.status === "DELIVERED" && !order.refunds.some((r) => ["REQUESTED", "APPROVED"].includes(r.status));
   const awaitingPayment = order.paymentStatus !== "PAID" && !isCod && !["CANCELLED", "RETURNED"].includes(order.status);
-  const whatsappUrl = `https://wa.me/${settings.whatsappNumber}?text=${encodeURIComponent(`Hi CHAP, I need help with order ${order.orderNumber}.`)}`;
+  const whatsappUrl = buildWhatsAppUrl(settings.whatsappNumber, `Hi CHAP, I need help with order ${order.orderNumber}.`);
 
   return (
     <div className="space-y-5">
@@ -276,7 +278,7 @@ export default async function AccountOrderDetailPage({ params }: Props) {
             <p className="mt-1 text-xs text-ink-300">Our support team is here 7 days a week. Quote {order.orderNumber}.</p>
             <div className="mt-3 grid gap-2">
               <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="inline-flex h-9 items-center justify-center gap-1.5 rounded-lg bg-sun-500 text-xs font-extrabold text-white hover:bg-sun-600">
-                <MessageCircle className="h-3.5 w-3.5" /> WhatsApp support
+                <WhatsAppIcon className="h-3.5 w-3.5" /> WhatsApp support
               </a>
               <Link href="/account/support" className="inline-flex h-9 items-center justify-center rounded-lg bg-white/10 text-xs font-bold text-white hover:bg-white/20">
                 Open a support ticket

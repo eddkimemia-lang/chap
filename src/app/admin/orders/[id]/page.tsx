@@ -7,7 +7,6 @@ import {
   CheckCircle2,
   Clock,
   MapPin,
-  MessageCircle,
   Package,
   Phone,
   RotateCcw,
@@ -16,6 +15,7 @@ import {
   User as UserIcon,
 } from "lucide-react";
 import { db } from "@/lib/db";
+import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { requireRole, STAFF_ROLES } from "@/lib/auth";
 import { formatKES, pctOf } from "@/lib/money";
 import { formatDate, normalizeKenyanPhone } from "@/lib/utils";
@@ -578,7 +578,7 @@ export default async function AdminOrderDetailPage({ params }: Props) {
                   </a>
                   {waPhone && (
                     <a href={`https://wa.me/${waPhone}?text=${encodeURIComponent(`Hello, this is CHAP about your order ${order.orderNumber}.`)}`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 font-bold text-emerald-700 hover:underline">
-                      <MessageCircle className="h-3.5 w-3.5" /> WhatsApp
+                      <WhatsAppIcon className="h-3.5 w-3.5" /> WhatsApp
                     </a>
                   )}
                 </dd>

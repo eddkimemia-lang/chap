@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { Building2, ChevronRight, Clock, Headphones, MessageCircle, Search, ShieldCheck, XCircle } from "lucide-react";
+import { Building2, ChevronRight, Clock, Headphones, Search, ShieldCheck, XCircle } from "lucide-react";
+import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
+import { whatsappUrl } from "@/lib/whatsapp";
 import { getSessionUser } from "@/lib/auth";
 import { getSettings } from "@/lib/settings";
 import { formatKES } from "@/lib/money";
@@ -67,9 +69,10 @@ export default async function PayOrderPage({ params }: Props) {
   const planTotals = plan ? lipaPlanTotals(plan) : null;
   const planNext = planActive ? plan.installments.find((i) => i.status === "PENDING") ?? null : null;
   const cancelled = order.status === "CANCELLED" || order.status === "RETURNED";
-  const whatsappUrl = `https://wa.me/${settings.whatsappNumber}?text=${encodeURIComponent(
+  const waSupportUrl = whatsappUrl(
+    settings.whatsappNumber,
     `Hi CHAP, I need help paying for order ${order.orderNumber} (${formatKES(order.totalCents)}).`,
-  )}`;
+  );
   const mailUrl = `mailto:${settings.supportEmail}?subject=${encodeURIComponent(`Payment for order ${order.orderNumber}`)}`;
 
   return (
@@ -138,8 +141,8 @@ export default async function PayOrderPage({ params }: Props) {
                 dispatch receive a refund of everything you&apos;ve paid.
               </p>
               <div className="mt-3 flex flex-wrap gap-2">
-                <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className={buttonClasses("primary", "md")}>
-                  <MessageCircle className="h-4 w-4" /> Chat on WhatsApp
+                <a href={waSupportUrl} target="_blank" rel="noopener noreferrer" className={buttonClasses("primary", "md")}>
+                  <WhatsAppIcon className="h-4 w-4" /> Chat on WhatsApp
                 </a>
                 <a href={mailUrl} className={buttonClasses("outline", "md")}>
                   Email support
@@ -202,8 +205,8 @@ export default async function PayOrderPage({ params }: Props) {
                 numbers.
               </p>
               <div className="mt-4 flex flex-wrap gap-2">
-                <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className={buttonClasses("primary", "md")}>
-                  <MessageCircle className="h-4 w-4" /> Chat on WhatsApp
+                <a href={waSupportUrl} target="_blank" rel="noopener noreferrer" className={buttonClasses("primary", "md")}>
+                  <WhatsAppIcon className="h-4 w-4" /> Chat on WhatsApp
                 </a>
                 <a href={mailUrl} className={buttonClasses("outline", "md")}>
                   Email support

@@ -15,8 +15,10 @@ import {
   Users,
 } from "lucide-react";
 import { PhotoBackdrop } from "@/components/shop/PhotoBackdrop";
+import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { db } from "@/lib/db";
 import { getSettings } from "@/lib/settings";
+import { whatsappUrl as buildWhatsAppUrl } from "@/lib/whatsapp";
 import { B2BQuoteForm } from "@/components/shop/PartnerForms";
 
 export const metadata: Metadata = {
@@ -47,7 +49,7 @@ export default async function B2BPage() {
   ]);
   const counties = zones.map((z) => z.county);
   const fallbackCounties = counties.length > 0 ? counties : ["Nairobi", "Mombasa", "Kisumu", "Nakuru", "Uasin Gishu"];
-  const whatsappUrl = `https://wa.me/${settings.whatsappNumber}?text=${encodeURIComponent("Hi CHAP Business, I'd like to discuss a bulk procurement request.")}`;
+  const whatsappUrl = buildWhatsAppUrl(settings.whatsappNumber, "Hi CHAP Business, I'd like to discuss a bulk procurement request.");
 
   return (
     <div className="pb-10">
@@ -70,7 +72,7 @@ export default async function B2BPage() {
               Request a quotation <ArrowRight className="h-4 w-4" />
             </a>
             <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="inline-flex h-12 items-center gap-2 rounded-xl border border-white/20 px-5 text-sm font-bold text-white transition hover:bg-white/10">
-              Talk to our team on WhatsApp
+              <WhatsAppIcon className="h-4 w-4" /> Talk to our team on WhatsApp
             </a>
           </div>
           <div className="mt-8 grid max-w-2xl grid-cols-2 gap-3 sm:grid-cols-4">
@@ -185,7 +187,7 @@ export default async function B2BPage() {
                 .
               </p>
               <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex h-9 items-center gap-1.5 rounded-lg bg-emerald-600 px-3.5 text-xs font-extrabold text-white hover:bg-emerald-700">
-                WhatsApp business desk
+                <WhatsAppIcon className="h-4 w-4" /> WhatsApp business desk
               </a>
             </div>
             <div className="rounded-2xl border border-dashed border-ink-200 bg-white p-5 text-xs leading-relaxed text-ink-500">

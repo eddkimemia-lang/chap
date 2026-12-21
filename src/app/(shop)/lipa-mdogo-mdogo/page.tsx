@@ -17,6 +17,8 @@ import {
 } from "lucide-react";
 import { getSettings } from "@/lib/settings";
 import { formatKES } from "@/lib/money";
+import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
+import { whatsappUrl } from "@/lib/whatsapp";
 import { LIPA_MIN_ORDER_CENTS, LIPA_TERM_WEEKS, quoteLipaPlan } from "@/modules/installments/plans";
 import { getProductsByCategorySlugs } from "@/modules/catalog/queries";
 import { breadcrumbJsonLd, faqJsonLd, siteUrl } from "@/lib/seo";
@@ -318,8 +320,8 @@ export default async function LipaMdogoMdogoPage() {
           </div>
           <p className="mt-5 text-center text-xs text-ink-400">
             More answers on the <Link href="/faq" className="font-bold text-brand-600 hover:underline">Help Centre</Link> or{" "}
-            <a href={`https://wa.me/${settings.whatsappNumber}?text=${encodeURIComponent("Hi CHAP! I have a question about Lipa Mdogo Mdogo.")}`} target="_blank" rel="noopener noreferrer" className="font-bold text-emerald-600 hover:underline">
-              WhatsApp us
+            <a href={whatsappUrl(settings.whatsappNumber, "Hi CHAP! I have a question about Lipa Mdogo Mdogo.")} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 font-bold text-emerald-600 hover:underline">
+              <WhatsAppIcon className="h-3.5 w-3.5" /> WhatsApp us
             </a>
             .
           </p>

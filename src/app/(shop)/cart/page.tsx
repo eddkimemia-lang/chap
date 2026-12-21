@@ -9,7 +9,9 @@ import { LIPA_MIN_ORDER_CENTS, quoteLipaPlan } from "@/modules/installments/plan
 import { CartItems } from "@/components/shop/CartItems";
 import { CouponForm } from "@/components/shop/CouponForm";
 import { ProductRail } from "@/components/shop/ProductRail";
+import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { buttonClasses } from "@/components/ui/Button";
+import { whatsappUrl } from "@/lib/whatsapp";
 
 export const metadata: Metadata = {
   title: "Your Cart",
@@ -54,6 +56,20 @@ export default async function CartPage() {
     settings.lipaMdogoEnabled && estimatedTotal >= LIPA_MIN_ORDER_CENTS && (settings.lipaMdogoMaxCents <= 0 || estimatedTotal <= settings.lipaMdogoMaxCents)
       ? quoteLipaPlan(estimatedTotal, 8, settings.lipaMdogoDepositPct)
       : null;
+  const whatsappOrderMessage = [
+    "Hi CHAP! I'd like to order the items in my cart:",
+    "",
+    ...cart.items.map(
+      (it, i) => `${i + 1}. ${it.quantity} × ${it.name}${it.variantName ? ` (${it.variantName})` : ""} — ${formatKES(it.lineTotalCents)}`,
+    ),
+    "",
+    `Subtotal: ${formatKES(cart.subtotalCents)}`,
+    ...(cart.couponDiscountCents > 0 ? [`Coupon${cart.couponCode ? ` (${cart.couponCode})` : ""}: −${formatKES(cart.couponDiscountCents)}`] : []),
+    `Estimated total: ${formatKES(estimatedTotal)}`,
+    "",
+    "Please confirm delivery, payment options and availability.",
+  ].join("\n");
+  const whatsappOrderUrl = whatsappUrl(settings.whatsappNumber, whatsappOrderMessage);
 
   return (
     <div className="container-chap py-6 sm:py-8">
@@ -173,6 +189,15 @@ export default async function CartPage() {
             <Link href="/checkout" className={buttonClasses("primary", "lg", "mt-4 w-full")}>
               Proceed to checkout <ArrowRight className="h-4 w-4" />
             </Link>
+            <a
+              href={whatsappOrderUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={buttonClasses("outline", "lg", "mt-2.5 w-full !border-[#25D366] !bg-[#25D366] !text-white hover:!bg-[#1EBE5D]")}
+            >
+              <WhatsAppIcon className="h-5 w-5" /> Order on WhatsApp
+            </a>
+            <p className="mt-1.5 text-center text-[11px] text-ink-400">We&apos;ll confirm delivery and payment with you on WhatsApp.</p>
             <Link href="/products" className="mt-3 flex items-center justify-center gap-1 text-sm font-semibold text-ink-500 hover:text-brand-600">
               Continue shopping
             </Link>

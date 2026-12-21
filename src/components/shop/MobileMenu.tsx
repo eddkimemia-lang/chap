@@ -2,8 +2,9 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ChevronRight, Flame, HandCoins, Heart, LayoutDashboard, LogOut, Menu, MessageCircle, Package, Store, User, X } from "lucide-react";
+import { ChevronRight, Flame, HandCoins, Heart, LayoutDashboard, LifeBuoy, LogOut, Menu, Package, Store, User, X } from "lucide-react";
 import { Logo } from "@/components/brand/Logo";
+import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 
 type NavCategory = { id: string; name: string; slug: string; children: { id: string; name: string; slug: string }[] };
 
@@ -112,7 +113,7 @@ export function MobileMenu({
                 <MenuLink href="/track" onClick={() => setOpen(false)} icon={<Package className="h-4 w-4" />}>
                   Track my order
                 </MenuLink>
-                <MenuLink href="/account/support" onClick={() => setOpen(false)} icon={<MessageCircle className="h-4 w-4" />}>
+                <MenuLink href="/account/support" onClick={() => setOpen(false)} icon={<LifeBuoy className="h-4 w-4" />}>
                   Help & support
                 </MenuLink>
               </div>
@@ -131,7 +132,7 @@ export function MobileMenu({
             </div>
             <div className="border-t border-ink-100 p-3">
               <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-2 rounded-xl bg-emerald-500 px-4 py-3 text-sm font-bold text-white">
-                <MessageCircle className="h-4 w-4" /> Chat on WhatsApp
+                <WhatsAppIcon className="h-4 w-4" /> Order on WhatsApp
               </a>
               {isLoggedIn && (
                 <form action="/api/auth/logout" method="post" className="mt-2">

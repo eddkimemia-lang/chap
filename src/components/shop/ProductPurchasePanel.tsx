@@ -9,8 +9,10 @@ import { toggleWishlistAction } from "@/app/actions/wishlist";
 import { Countdown } from "./Countdown";
 import { Price } from "@/components/ui/Misc";
 import { buttonClasses } from "@/components/ui/Button";
+import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { formatKES } from "@/lib/money";
 import { cn } from "@/lib/utils";
+import { whatsappUrl } from "@/lib/whatsapp";
 import { quoteLipaPlan } from "@/modules/installments/plans";
 
 export type PurchaseVariant = {
@@ -26,6 +28,9 @@ export type PurchaseVariant = {
 export function ProductPurchasePanel({
   productId,
   slug,
+  name,
+  productUrl,
+  whatsappNumber,
   basePriceCents,
   baseCompareAtCents,
   dealPriceCents,
@@ -37,6 +42,9 @@ export function ProductPurchasePanel({
 }: {
   productId: string;
   slug: string;
+  name: string;
+  productUrl: string;
+  whatsappNumber: string;
   basePriceCents: number;
   baseCompareAtCents: number | null;
   dealPriceCents: number | null;
@@ -77,6 +85,13 @@ export function ProductPurchasePanel({
     lipa && lipa.enabled && unitPrice >= lipa.minCents && (lipa.maxCents <= 0 || unitPrice <= lipa.maxCents)
       ? quoteLipaPlan(unitPrice, 8, lipa.depositPct)
       : null;
+  const selectedLabel = selected ? ` — ${selected.name}` : "";
+  const waOrderHref = whatsappUrl(
+    whatsappNumber,
+    out
+      ? `Hi CHAP! Is ${name}${selectedLabel} back in stock? Please let me know when I can order.`
+      : `Hi CHAP! I'd like to order:\n\n• ${name}${selectedLabel}\n• Quantity: ${qty}\n• Total: ${formatKES(unitPrice * qty)}\n• Link: ${productUrl}\n\nPlease confirm availability, delivery and payment options.`,
+  );
 
   const submit = (buyNow: boolean) => {
     setMessage(null);
@@ -246,6 +261,16 @@ export function ProductPurchasePanel({
           {wishPending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Heart className={cn("h-5 w-5", wish && "fill-brand-600 text-brand-600")} />}
         </button>
       </div>
+
+      <a
+        href={waOrderHref}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={buttonClasses("outline", "lg", "mt-3 w-full !border-[#25D366]/60 !bg-[#25D366]/10 !text-[#0B7A3E] hover:!bg-[#25D366]/20")}
+      >
+        <WhatsAppIcon className="h-5 w-5 text-[#25D366]" />
+        {out ? "Ask about this item on WhatsApp" : "Order on WhatsApp"}
+      </a>
 
       {message && (
         <p className={cn("mt-3 flex items-center gap-1.5 rounded-xl px-3.5 py-2.5 text-sm font-semibold", message.ok ? "bg-emerald-50 text-emerald-800" : "bg-red-50 text-red-700")}>

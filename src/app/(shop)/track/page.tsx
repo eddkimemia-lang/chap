@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Headphones, MapPin, MessageCircle, PackageSearch, Search, Truck } from "lucide-react";
+import { Headphones, MapPin, PackageSearch, Search, Truck } from "lucide-react";
+import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
+import { whatsappUrl as buildWhatsAppUrl } from "@/lib/whatsapp";
 import { getSettings } from "@/lib/settings";
 import { formatKES } from "@/lib/money";
 import { formatDate } from "@/lib/utils";
@@ -29,7 +31,7 @@ export default async function TrackPage({ searchParams }: Props) {
   const contact = (sp.contact ?? "").trim();
   const searched = orderNumber.length > 0 && contact.length > 0;
   const [order, settings] = await Promise.all([searched ? getOrderForTracking(orderNumber, contact) : Promise.resolve(null), getSettings()]);
-  const whatsappUrl = `https://wa.me/${settings.whatsappNumber}?text=${encodeURIComponent(`Hi CHAP, I need help tracking my order ${orderNumber}.`)}`;
+  const whatsappUrl = buildWhatsAppUrl(settings.whatsappNumber, `Hi CHAP, I need help tracking my order ${orderNumber}.`);
 
   return (
     <div className="container-chap py-8 sm:py-10">
@@ -288,7 +290,7 @@ export default async function TrackPage({ searchParams }: Props) {
                   <h3 className="mt-2 text-sm font-extrabold">Need help with this order?</h3>
                   <p className="mt-1 text-xs text-ink-300">Our support team is available 7 days a week. Quote order {order.orderNumber}.</p>
                   <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className={buttonClasses("sun", "sm", "mt-3 w-full")}>
-                    <MessageCircle className="h-4 w-4" /> WhatsApp support
+                    <WhatsAppIcon className="h-4 w-4" /> WhatsApp support
                   </a>
                   </div>
                 </div>

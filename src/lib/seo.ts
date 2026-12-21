@@ -28,12 +28,25 @@ export const SITE = {
     "TVs Kenya online",
     "CHAP deals",
   ],
-  twitter: "@chapkenya",
+  twitter: "@chapsuperdealske",
   locale: "en_KE",
   country: "KE",
   currency: "KES",
-  social: ["https://facebook.com", "https://instagram.com", "https://x.com"],
+  social: [
+    "https://www.facebook.com/chapsuperdealske",
+    "https://www.instagram.com/chapsuperdealske",
+    "https://x.com/chapsuperdealske",
+    "https://www.tiktok.com/@chapsuperdealske",
+  ],
 };
+
+export const SOCIALS = {
+  handle: "@chapsuperdealske",
+  facebook: "https://www.facebook.com/chapsuperdealske",
+  instagram: "https://www.instagram.com/chapsuperdealske",
+  x: "https://x.com/chapsuperdealske",
+  tiktok: "https://www.tiktok.com/@chapsuperdealske",
+} as const;
 
 export function siteUrl(): string {
   return (process.env.NEXT_PUBLIC_APP_URL || process.env.APP_URL || "http://localhost:3000").replace(/\/$/, "");

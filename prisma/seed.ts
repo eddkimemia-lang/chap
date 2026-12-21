@@ -186,8 +186,8 @@ const PASSWORDS = {
 };
 
 const SETTINGS = {
-  whatsappNumber: "254712345678",
-  supportPhone: "+254 712 345 678",
+  whatsappNumber: "254729396174",
+  supportPhone: "+254 729 396 174",
   supportEmail: "support@chap.co.ke",
   codEnabled: true,
   codMaxCents: k(50000),

@@ -7,7 +7,6 @@ import {
   Flame,
   Home as HomeIcon,
   Laptop,
-  MessageCircle,
   Shirt,
   ShieldCheck,
   Sparkles,
@@ -23,7 +22,9 @@ import { ProductRail, SectionHeader } from "@/components/shop/ProductRail";
 import { Countdown } from "@/components/shop/Countdown";
 import { RecentlyViewed } from "@/components/shop/RecentlyViewed";
 import { NewsletterForm } from "@/components/shop/NewsletterForm";
+import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { buttonClasses } from "@/components/ui/Button";
+import { whatsappUrl } from "@/lib/whatsapp";
 import { getSessionUser } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { formatDate } from "@/lib/utils";
@@ -176,7 +177,7 @@ export default async function HomePage() {
       ? [...campaignSlides, ...(campaignSlides.length < 4 ? [NEW_ARRIVALS_SLIDE] : [])].slice(0, 5)
       : FALLBACK_SLIDES;
 
-  const whatsappUrl = `https://wa.me/${settings.whatsappNumber}?text=${encodeURIComponent("Hi CHAP! I'm looking for a deal.")}`;
+  const waHref = whatsappUrl(settings.whatsappNumber, "Hi CHAP! I'd like to place an order. Please help me choose the right deal.");
   const deals = dealResult.items;
   const dealCampaign = dealResult.campaign;
 
@@ -296,38 +297,6 @@ export default async function HomePage() {
                 </Link>
               </div>
             </div>
-          </div>
-        </section>
-      )}
-
-      {/* Promo strips (managed in Admin → Banners): photographic backgrounds with live text */}
-      {stripBanners.length > 0 && (
-        <section className="container-chap mt-3">
-          <div className="grid gap-3 sm:grid-cols-2">
-            {stripBanners.map((b) => (
-              <Link
-                key={b.id}
-                href={b.linkUrl ?? "/deals"}
-                aria-label={b.title}
-                className="group relative flex min-h-[132px] items-center overflow-hidden rounded-2xl bg-ink-950 text-white shadow-card transition duration-200 hover:-translate-y-0.5 hover:shadow-pop"
-              >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={b.imageUrl}
-                  alt=""
-                  loading="lazy"
-                  className="pointer-events-none absolute inset-0 h-full w-full object-cover object-left transition duration-700 group-hover:scale-[1.04]"
-                />
-                <div className="absolute inset-0 bg-gradient-to-r from-ink-950/94 via-ink-950/72 to-ink-950/10" />
-                <div className="relative z-10 max-w-[68%] p-5">
-                  <p className="text-[10px] font-extrabold uppercase tracking-widest text-sun-400">{b.title}</p>
-                  <h3 className="mt-1 text-lg font-black leading-tight sm:text-xl">{b.subtitle ?? b.title}</h3>
-                  <span className="mt-2 inline-flex items-center gap-1 text-xs font-bold text-white/90">
-                    {b.ctaText ?? "Learn more"} <ArrowRight className="h-3.5 w-3.5 transition group-hover:translate-x-1" />
-                  </span>
-                </div>
-              </Link>
-            ))}
           </div>
         </section>
       )}
@@ -471,6 +440,38 @@ export default async function HomePage() {
       {/* Recently viewed (client) */}
       <RecentlyViewed />
 
+      {/* Promo strips (managed in Admin → Banners): photographic backgrounds with live text */}
+      {stripBanners.length > 0 && (
+        <section className="container-chap pt-4 sm:pt-6">
+          <div className="grid gap-3 sm:grid-cols-2">
+            {stripBanners.map((b) => (
+              <Link
+                key={b.id}
+                href={b.linkUrl ?? "/deals"}
+                aria-label={b.title}
+                className="group relative flex min-h-[132px] items-center overflow-hidden rounded-2xl bg-ink-950 text-white shadow-card transition duration-200 hover:-translate-y-0.5 hover:shadow-pop"
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={b.imageUrl}
+                  alt=""
+                  loading="lazy"
+                  className="pointer-events-none absolute inset-0 h-full w-full object-cover object-left transition duration-700 group-hover:scale-[1.04]"
+                />
+                <div className="absolute inset-0 bg-gradient-to-r from-ink-950/94 via-ink-950/72 to-ink-950/10" />
+                <div className="relative z-10 max-w-[68%] p-5">
+                  <p className="text-[10px] font-extrabold uppercase tracking-widest text-sun-400">{b.title}</p>
+                  <h3 className="mt-1 text-lg font-black leading-tight sm:text-xl">{b.subtitle ?? b.title}</h3>
+                  <span className="mt-2 inline-flex items-center gap-1 text-xs font-bold text-white/90">
+                    {b.ctaText ?? "Learn more"} <ArrowRight className="h-3.5 w-3.5 transition group-hover:translate-x-1" />
+                  </span>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
+
       {/* Newsletter + partner CTAs (photographic backgrounds) */}
       <section className="container-chap py-8">
         <div className="grid gap-4 lg:grid-cols-12">
@@ -520,19 +521,19 @@ export default async function HomePage() {
               </div>
             </Link>
             <a
-              href={whatsappUrl}
+              href={waHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="group relative flex items-center gap-4 overflow-hidden rounded-2xl bg-gradient-to-r from-emerald-500 to-emerald-600 p-6 text-white shadow-card transition hover:from-emerald-600 hover:to-emerald-700"
+              className="group relative flex items-center gap-4 overflow-hidden rounded-2xl bg-gradient-to-r from-[#25D366] to-[#128C7E] p-6 text-white shadow-card transition hover:brightness-105"
             >
               <span className="pointer-events-none absolute -right-10 -top-12 h-40 w-40 rounded-full bg-white/10" />
               <span className="pointer-events-none absolute -bottom-16 right-14 h-40 w-40 rounded-full bg-white/10" />
               <span className="relative grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-white/20">
-                <MessageCircle className="h-6 w-6" />
+                <WhatsAppIcon className="h-7 w-7" />
               </span>
               <div className="relative">
-                <h3 className="text-lg font-extrabold">Need help choosing? Chat with us.</h3>
-                <p className="text-sm text-emerald-50/90">Our team replies on WhatsApp within minutes, 7 days a week.</p>
+                <h3 className="text-lg font-extrabold">Order on WhatsApp</h3>
+                <p className="text-sm text-white/90">Need help choosing? Message our team on WhatsApp — we reply within minutes, 7 days a week.</p>
               </div>
             </a>
           </div>

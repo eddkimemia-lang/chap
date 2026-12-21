@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, Building2, Mail, MapPin, MessageCircle, Phone, Send } from "lucide-react";
+import { ArrowLeft, Building2, Mail, MapPin, Phone, Send } from "lucide-react";
+import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { requireRole, STAFF_ROLES } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { formatKES } from "@/lib/money";
@@ -174,7 +175,7 @@ export default async function AdminQuoteDetailPage({ params }: Props) {
                   </a>
                   {waPhone && (
                     <a href={`https://wa.me/${waPhone}?text=${encodeURIComponent(`Hello ${quote.contactName}, this is CHAP regarding your quotation ${quote.number}.`)}`} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 font-bold text-emerald-700 hover:underline">
-                      <MessageCircle className="h-3.5 w-3.5" /> WhatsApp {quote.contactName.split(" ")[0]}
+                      <WhatsAppIcon className="h-3.5 w-3.5" /> WhatsApp {quote.contactName.split(" ")[0]}
                     </a>
                   )}
                 </dd>

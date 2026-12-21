@@ -1,6 +1,8 @@
 import Link from "next/link";
-import { Flame, HandCoins, Heart, MessageCircle, Package, ShoppingCart, User, LayoutDashboard, Store, Truck } from "lucide-react";
+import { Flame, HandCoins, Heart, Package, ShoppingCart, User, LayoutDashboard, Store, Truck } from "lucide-react";
 import { Logo } from "@/components/brand/Logo";
+import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
+import { whatsappUrl as buildWhatsAppUrl } from "@/lib/whatsapp";
 import { getNavCategories } from "@/modules/catalog/queries";
 import { getSessionUser, isStaff } from "@/lib/auth";
 import { getCartCount } from "@/modules/cart/service";
@@ -20,7 +22,7 @@ export async function Header() {
   const staff = isStaff(user?.role);
   const accountHref = !user ? "/login" : staff ? "/admin" : user.role === "SUPPLIER" ? "/supplier" : user.role === "RESELLER" ? "/reseller" : "/account";
   const accountLabel = !user ? "Sign in" : staff ? "Admin" : user.role === "SUPPLIER" ? "Supplier hub" : user.role === "RESELLER" ? "Reseller hub" : "Account";
-  const whatsappUrl = `https://wa.me/${settings.whatsappNumber}?text=${encodeURIComponent("Hi CHAP! I need help with an order.")}`;
+  const whatsappUrl = buildWhatsAppUrl(settings.whatsappNumber, "Hi CHAP! I'd like to place an order or get help with an order.");
 
   return (
     <HeaderChrome
@@ -49,7 +51,7 @@ export async function Header() {
                 <Link href="/suppliers" className="hover:text-brand-600">Sell on CHAP</Link>
                 <Link href="/resellers" className="hover:text-brand-600">Reseller programme</Link>
                 <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 font-semibold text-emerald-600 hover:text-emerald-700">
-                  <MessageCircle className="h-3.5 w-3.5" /> WhatsApp support
+                  <WhatsAppIcon className="h-3.5 w-3.5" /> WhatsApp support
                 </a>
               </div>
             </div>

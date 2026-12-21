@@ -1,13 +1,17 @@
 import Link from "next/link";
-import { Facebook, Instagram, MessageCircle, Phone, ShieldCheck, Truck, Twitter, Wallet } from "lucide-react";
+import { Facebook, Instagram, Phone, ShieldCheck, Truck, Twitter, Wallet } from "lucide-react";
 import { Logo } from "@/components/brand/Logo";
+import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
+import { TikTokIcon } from "@/components/icons/TikTokIcon";
 import { getNavCategories } from "@/modules/catalog/queries";
 import { getSettings } from "@/lib/settings";
+import { SOCIALS } from "@/lib/seo";
+import { formatWhatsAppNumber, normalizeWhatsAppNumber, whatsappUrl as buildWhatsAppUrl } from "@/lib/whatsapp";
 import { NewsletterForm } from "./NewsletterForm";
 
 export async function Footer() {
   const [categories, settings] = await Promise.all([getNavCategories(), getSettings()]);
-  const whatsappUrl = `https://wa.me/${settings.whatsappNumber}`;
+  const whatsappUrl = buildWhatsAppUrl(settings.whatsappNumber, "Hi CHAP! I'd like to place an order.");
   const year = new Date().getFullYear();
 
   return (
@@ -33,7 +37,7 @@ export async function Footer() {
             { icon: <Truck className="h-5 w-5" />, title: "Nationwide delivery", text: "All 47 counties — doorstep, courier or pickup" },
             { icon: <ShieldCheck className="h-5 w-5" />, title: "M-Pesa & Lipa Mdogo Mdogo", text: "Instant STK Push or weekly installments from 30% deposit" },
             { icon: <Wallet className="h-5 w-5" />, title: "Pay on delivery", text: "Cash or M-Pesa on arrival in approved counties" },
-            { icon: <MessageCircle className="h-5 w-5" />, title: "Real human support", text: "WhatsApp & tickets, 7 days a week" },
+            { icon: <WhatsAppIcon className="h-5 w-5" />, title: "Real human support", text: "WhatsApp & tickets, 7 days a week" },
           ].map((item) => (
             <div key={item.title} className="flex items-start gap-3">
               <span className="grid h-10 w-10 shrink-0 place-items-center rounded-md bg-white/10 text-brand-300">{item.icon}</span>
@@ -54,17 +58,20 @@ export async function Footer() {
           </p>
           <div className="mt-5 space-y-2 text-sm">
             <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 font-semibold text-emerald-400 hover:text-emerald-300">
-              <MessageCircle className="h-4 w-4" /> WhatsApp: +{settings.whatsappNumber}
+              <WhatsAppIcon className="h-4 w-4" /> WhatsApp: {formatWhatsAppNumber(settings.whatsappNumber)}
             </a>
-            <p className="flex items-center gap-2 text-ink-400">
-              <Phone className="h-4 w-4" /> {settings.supportPhone}
-            </p>
+            {normalizeWhatsAppNumber(settings.supportPhone) !== normalizeWhatsAppNumber(settings.whatsappNumber) && (
+              <p className="flex items-center gap-2 text-ink-400">
+                <Phone className="h-4 w-4" /> {settings.supportPhone}
+              </p>
+            )}
           </div>
-          <div className="mt-5 flex items-center gap-2">
-            <span className="text-xs font-semibold uppercase tracking-wider text-ink-500">Follow CHAP</span>
-            <a href="https://facebook.com" aria-label="Facebook" className="grid h-8 w-8 place-items-center rounded-lg bg-white/10 text-white hover:bg-white/20"><Facebook className="h-4 w-4" /></a>
-            <a href="https://instagram.com" aria-label="Instagram" className="grid h-8 w-8 place-items-center rounded-lg bg-white/10 text-white hover:bg-white/20"><Instagram className="h-4 w-4" /></a>
-            <a href="https://x.com" aria-label="X (Twitter)" className="grid h-8 w-8 place-items-center rounded-lg bg-white/10 text-white hover:bg-white/20"><Twitter className="h-4 w-4" /></a>
+          <div className="mt-5 flex flex-wrap items-center gap-2">
+            <span className="text-xs font-semibold uppercase tracking-wider text-ink-500">Follow {SOCIALS.handle}</span>
+            <a href={SOCIALS.facebook} target="_blank" rel="noopener noreferrer" aria-label={`Facebook — ${SOCIALS.handle}`} title={`Facebook ${SOCIALS.handle}`} className="grid h-8 w-8 place-items-center rounded-lg bg-white/10 text-white hover:bg-white/20"><Facebook className="h-4 w-4" /></a>
+            <a href={SOCIALS.instagram} target="_blank" rel="noopener noreferrer" aria-label={`Instagram — ${SOCIALS.handle}`} title={`Instagram ${SOCIALS.handle}`} className="grid h-8 w-8 place-items-center rounded-lg bg-white/10 text-white hover:bg-white/20"><Instagram className="h-4 w-4" /></a>
+            <a href={SOCIALS.x} target="_blank" rel="noopener noreferrer" aria-label={`X (Twitter) — ${SOCIALS.handle}`} title={`X ${SOCIALS.handle}`} className="grid h-8 w-8 place-items-center rounded-lg bg-white/10 text-white hover:bg-white/20"><Twitter className="h-4 w-4" /></a>
+            <a href={SOCIALS.tiktok} target="_blank" rel="noopener noreferrer" aria-label={`TikTok — ${SOCIALS.handle}`} title={`TikTok ${SOCIALS.handle}`} className="grid h-8 w-8 place-items-center rounded-lg bg-white/10 text-white hover:bg-white/20"><TikTokIcon className="h-4 w-4" /></a>
           </div>
         </div>
 

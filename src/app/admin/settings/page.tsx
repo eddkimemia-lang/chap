@@ -21,7 +21,7 @@ export default async function AdminSettingsPage() {
     // Contact
     { name: "supportEmail", label: "Support email", type: "email", defaultValue: s.supportEmail, hint: "Shown on invoices, emails and help pages" },
     { name: "supportPhone", label: "Support phone", type: "text", defaultValue: s.supportPhone },
-    { name: "whatsappNumber", label: "WhatsApp number (international digits)", type: "text", defaultValue: s.whatsappNumber, placeholder: "2547XXXXXXXX", hint: "Used for the floating WhatsApp support button and order help links", full: true },
+    { name: "whatsappNumber", label: "WhatsApp number", type: "text", defaultValue: s.whatsappNumber, placeholder: "254729396174 or 0729396174", hint: "Used for the floating Order on WhatsApp button, product/cart ordering and order help links. Local 07… numbers are converted to 254… automatically.", full: true },
     // COD
     { name: "codEnabled", label: "Enable cash on delivery", type: "checkbox", defaultValue: s.codEnabled, hint: "COD is still limited to counties where the delivery zone allows it" },
     { name: "codMaxKes", label: "Maximum COD order value (KES)", type: "number", step: "0.01", min: 0, defaultValue: kes(s.codMaxCents) },

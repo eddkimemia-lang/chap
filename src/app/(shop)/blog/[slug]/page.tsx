@@ -7,6 +7,7 @@ import { formatDate } from "@/lib/utils";
 import { absoluteUrl, breadcrumbJsonLd, defaultOgImage, siteUrl } from "@/lib/seo";
 import { SimpleMarkdown } from "@/components/shop/SimpleMarkdown";
 import { PhotoBackdrop } from "@/components/shop/PhotoBackdrop";
+import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -130,9 +131,9 @@ export default async function BlogPostPage({ params }: Props) {
               href={`https://wa.me/?text=${shareText}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="rounded-lg bg-emerald-50 px-2.5 py-1 font-bold text-emerald-700 hover:bg-emerald-100"
+              className="inline-flex items-center gap-1 rounded-lg bg-emerald-50 px-2.5 py-1 font-bold text-emerald-700 hover:bg-emerald-100"
             >
-              WhatsApp
+              <WhatsAppIcon className="h-3.5 w-3.5" /> WhatsApp
             </a>
             <a
               href={`https://twitter.com/intent/tweet?text=${shareText}`}
