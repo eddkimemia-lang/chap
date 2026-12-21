@@ -1,0 +1,78 @@
+import type { Metadata, Viewport } from "next";
+import "./globals.css";
+import { SITE, defaultOgImage, organizationJsonLd, siteUrl, websiteJsonLd } from "@/lib/seo";
+import { ServiceWorkerRegister } from "@/components/ServiceWorkerRegister";
+
+// Every route reads live pricing / stock / session data from PostgreSQL.
+export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl()),
+  title: {
+    default: "CHAP Kenya — Super Deals, Lipa Mdogo Mdogo & Pay on Delivery",
+    template: "%s | CHAP Kenya",
+  },
+  description: SITE.description,
+  applicationName: "CHAP Super Deals",
+  keywords: SITE.keywords,
+  authors: [{ name: "CHAP Kenya", url: siteUrl() }],
+  creator: "CHAP Kenya",
+  publisher: "CHAP Kenya",
+  category: "shopping",
+  manifest: "/manifest.webmanifest",
+  icons: {
+    icon: [{ url: "/logo/fav.png", type: "image/png", sizes: "608x608" }],
+    shortcut: [{ url: "/logo/fav.png", type: "image/png" }],
+    apple: [{ url: "/logo/fav.png", sizes: "608x608", type: "image/png" }],
+  },
+  openGraph: {
+    type: "website",
+    locale: SITE.locale,
+    siteName: "CHAP Super Deals",
+    title: "CHAP Kenya — Super Deals, Lipa Mdogo Mdogo & Pay on Delivery",
+    description: SITE.description,
+    url: "/",
+    images: [{ url: "/banners/hero-super-deals.jpg", width: 1200, height: 630, alt: "CHAP Super Deals — shop Kenya, pay with M-Pesa, Lipa Mdogo Mdogo or on delivery" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    site: SITE.twitter,
+    creator: SITE.twitter,
+    title: "CHAP Kenya — Super Deals, Lipa Mdogo Mdogo & Pay on Delivery",
+    description: SITE.description,
+    images: [defaultOgImage()],
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
+  appleWebApp: { capable: true, title: "CHAP", statusBarStyle: "default" },
+  formatDetection: { telephone: false, email: false, address: false },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#0044D0",
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 5,
+};
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en-KE">
+      <body className="min-h-screen bg-white font-sans text-ink-900">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd()) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd()) }} />
+        {children}
+        <ServiceWorkerRegister />
+      </body>
+    </html>
+  );
+}

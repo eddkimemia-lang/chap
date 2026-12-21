@@ -1,0 +1,122 @@
+import { db } from "./db";
+import { getMpesaAvailability, getMpesaConfig } from "@/modules/payments/mpesa";
+
+export type StoreSettings = {
+  whatsappNumber: string;
+  supportPhone: string;
+  supportEmail: string;
+  codEnabled: boolean;
+  codMaxCents: number;
+  codHighRiskCents: number;
+  /** Lipa Mdogo Mdogo (pay-small-small weekly installments). */
+  lipaMdogoEnabled: boolean;
+  lipaMdogoDepositPct: number;
+  lipaMdogoMaxCents: number;
+  returnWindowDays: number;
+  resellerMinPayoutCents: number;
+  pointsPerKes100: number;
+  loyaltyPointValueCents: number;
+  loyaltyMaxRedeemPct: number;
+  tierPlusCents: number;
+  tierVipCents: number;
+  plusEarnMultiplier: number;
+  vipEarnMultiplier: number;
+  defaultResellerCommissionPct: number;
+  paymentFeePct: number;
+  deliverySubsidyCents: number;
+  lowMarginPct: number;
+  freeDeliveryThresholdCents: number;
+  supplierFulfilmentDeadlineHours: number;
+  autoApproveReviews: boolean;
+  resellerCookieDays: number;
+  heroAutoplay: boolean;
+};
+
+export const DEFAULT_SETTINGS: StoreSettings = {
+  whatsappNumber: "254700000000",
+  supportPhone: "+254 700 000 000",
+  supportEmail: "support@chap.co.ke",
+  codEnabled: true,
+  codMaxCents: 5_000_000, // KES 50,000
+  codHighRiskCents: 1_500_000, // KES 15,000 → phone confirmation required
+  lipaMdogoEnabled: true,
+  lipaMdogoDepositPct: 30, // 30% deposit today, balance weekly
+  lipaMdogoMaxCents: 30_000_000, // KES 300,000 max order value on a plan
+  returnWindowDays: 7,
+  resellerMinPayoutCents: 100_000, // KES 1,000
+  pointsPerKes100: 1,
+  loyaltyPointValueCents: 100, // 1 point = KES 1
+  loyaltyMaxRedeemPct: 20,
+  tierPlusCents: 5_000_000, // KES 50,000 lifetime spend
+  tierVipCents: 20_000_000, // KES 200,000 lifetime spend
+  plusEarnMultiplier: 1.25,
+  vipEarnMultiplier: 1.5,
+  defaultResellerCommissionPct: 4,
+  paymentFeePct: 1.5,
+  deliverySubsidyCents: 0,
+  lowMarginPct: 8,
+  freeDeliveryThresholdCents: 0, // disabled when 0
+  supplierFulfilmentDeadlineHours: 48,
+  autoApproveReviews: false,
+  resellerCookieDays: 30,
+  heroAutoplay: true,
+};
+
+const SETTINGS_KEY = "store";
+
+export async function getSettings(): Promise<StoreSettings> {
+  try {
+    const row = await db.setting.findUnique({ where: { key: SETTINGS_KEY } });
+    if (!row) return DEFAULT_SETTINGS;
+    return { ...DEFAULT_SETTINGS, ...(row.value as Partial<StoreSettings>) };
+  } catch {
+    return DEFAULT_SETTINGS;
+  }
+}
+
+export async function updateSettings(patch: Partial<StoreSettings>): Promise<StoreSettings> {
+  const current = await getSettings();
+  const next = { ...current, ...patch };
+  await db.setting.upsert({
+    where: { key: SETTINGS_KEY },
+    create: { key: SETTINGS_KEY, value: next },
+    update: { value: next },
+  });
+  return next;
+}
+
+/** Integration configuration status derived from environment variables. */
+export function getIntegrationStatus() {
+  const e = process.env;
+  const mpesaCfg = getMpesaConfig();
+  const mpesaAvailability = getMpesaAvailability();
+  return {
+    mpesa: {
+      /** Daraja credentials are present (consumer key/secret, shortcode, passkey). */
+      configured: mpesaCfg.configured,
+      /** A callback base URL is available (MPESA_CALLBACK_BASE or APP_URL). */
+      callbackConfigured: !!mpesaCfg.callbackBase,
+      /** Live Daraja is ready to take real payments. */
+      live: mpesaAvailability.live,
+      /** Local simulator is active — payments work end-to-end without moving money. */
+      simulated: mpesaAvailability.simulated,
+      /** M-Pesa can be offered to customers (live or simulator). */
+      enabled: mpesaAvailability.enabled,
+      env: mpesaCfg.env,
+      shortcode: mpesaCfg.shortcode ? maskSecret(mpesaCfg.shortcode) : null,
+    },
+    smtp: { configured: !!(e.SMTP_HOST && e.SMTP_USER && e.SMTP_PASSWORD), host: e.SMTP_HOST ?? null },
+    sms: { configured: !!(e.AT_USERNAME && e.AT_API_KEY), provider: "Africa's Talking" },
+    whatsapp: { configured: !!(e.WHATSAPP_PHONE_NUMBER_ID && e.WHATSAPP_ACCESS_TOKEN), provider: "Meta WhatsApp Cloud API" },
+    storage: {
+      configured: !!(e.S3_BUCKET && e.S3_ACCESS_KEY_ID && e.S3_SECRET_ACCESS_KEY),
+      provider: e.S3_BUCKET ? `S3 (${e.S3_BUCKET})` : "local /public/uploads",
+    },
+    cron: { configured: !!e.CRON_SECRET },
+  };
+}
+
+function maskSecret(s: string): string {
+  if (s.length <= 4) return "••••";
+  return s.slice(0, 2) + "••••" + s.slice(-2);
+}

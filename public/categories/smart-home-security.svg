@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" width="600" height="450">
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#115E59"/><stop offset="1" stop-color="#042F2E"/></linearGradient>
+  <radialGradient id="glow" cx=".85" cy=".15" r=".6"><stop offset="0" stop-color="#5EEAD4" stop-opacity=".5"/><stop offset="1" stop-color="#5EEAD4" stop-opacity="0"/></radialGradient></defs>
+  <rect width="600" height="450" fill="url(#bg)"/>
+  <rect width="600" height="450" fill="url(#glow)"/>
+  <circle cx="80" cy="400" r="130" fill="#ffffff" opacity=".06"/>
+  <g transform="translate(170 34) scale(1.05)"><path d="M120 10 L206 44 V112 C206 164 170 196 120 212 C70 196 34 164 34 112 V44 Z" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M134 62 L88 122 H116 L106 168 L154 104 H126 Z" fill="#ffffff"/></g>
+  <text x="300" y="332" text-anchor="middle" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="34" font-weight="900" fill="#ffffff">Smart Home &amp;</text><text x="300" y="374" text-anchor="middle" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="34" font-weight="900" fill="#ffffff">Security</text>
+</svg>

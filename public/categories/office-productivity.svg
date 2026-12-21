@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" width="600" height="450">
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#334155"/><stop offset="1" stop-color="#0F172A"/></linearGradient>
+  <radialGradient id="glow" cx=".85" cy=".15" r=".6"><stop offset="0" stop-color="#FBBF24" stop-opacity=".5"/><stop offset="1" stop-color="#FBBF24" stop-opacity="0"/></radialGradient></defs>
+  <rect width="600" height="450" fill="url(#bg)"/>
+  <rect width="600" height="450" fill="url(#glow)"/>
+  <circle cx="80" cy="400" r="130" fill="#ffffff" opacity=".06"/>
+  <g transform="translate(170 34) scale(1.05)"><rect x="22" y="66" width="196" height="132" rx="20" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><rect x="88" y="36" width="64" height="30" rx="10" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M22 122 H218" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><rect x="108" y="112" width="24" height="20" rx="5" fill="#ffffff"/></g>
+  <text x="300" y="332" text-anchor="middle" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="34" font-weight="900" fill="#ffffff">Office &amp;</text><text x="300" y="374" text-anchor="middle" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="34" font-weight="900" fill="#ffffff">Productivity</text>
+</svg>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" width="600" height="450">
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0F766E"/><stop offset="1" stop-color="#0F172A"/></linearGradient>
+  <radialGradient id="glow" cx=".85" cy=".15" r=".6"><stop offset="0" stop-color="#2DD4BF" stop-opacity=".5"/><stop offset="1" stop-color="#2DD4BF" stop-opacity="0"/></radialGradient></defs>
+  <rect width="600" height="450" fill="url(#bg)"/>
+  <rect width="600" height="450" fill="url(#glow)"/>
+  <circle cx="80" cy="400" r="130" fill="#ffffff" opacity=".06"/>
+  <g transform="translate(170 34) scale(1.05)"><rect x="34" y="22" width="172" height="118" rx="12" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><rect x="52" y="40" width="136" height="82" rx="6" fill="#ffffff" opacity=".18"/><path d="M10 168 H230 L210 198 H30 Z" fill="#ffffff" opacity=".92"/></g>
+  <text x="300" y="332" text-anchor="middle" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="34" font-weight="900" fill="#ffffff">Laptops &amp; Computers</text>
+</svg>

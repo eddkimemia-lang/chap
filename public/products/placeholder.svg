@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800">
+  <rect width="800" height="800" fill="#F1F5F9"/>
+  <rect x="0" y="0" width="800" height="8" fill="#0044D0"/>
+  <rect x="740" y="0" width="60" height="8" fill="#FC1424"/>
+  <g transform="translate(400 392)" text-anchor="middle">
+    <text y="0" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="88" font-weight="900" letter-spacing="-0.02em"><tspan fill="#0044D0">chap</tspan><tspan fill="#FC1424">.co.ke</tspan></text>
+    <text y="56" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#64748B" letter-spacing="5">SUPER DEALS</text>
+  </g>
+  <text x="400" y="728" text-anchor="middle" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" font-weight="500" fill="#94A3B8">Product image coming soon</text>
+</svg>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6D28D9"/><stop offset="1" stop-color="#1E1B4B"/></linearGradient>
+    <radialGradient id="glow" cx=".78" cy=".2" r=".55"><stop offset="0" stop-color="#C4B5FD" stop-opacity=".55"/><stop offset="1" stop-color="#C4B5FD" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="800" height="800" fill="url(#bg)"/>
+  <rect width="800" height="800" fill="url(#glow)"/>
+  <circle cx="668" cy="112" r="170" fill="#ffffff" opacity=".07"/>
+  <circle cx="110" cy="670" r="220" fill="#ffffff" opacity=".05"/>
+  <g transform="translate(230 120) scale(1.42)" opacity=".96"><rect x="18" y="24" width="204" height="128" rx="12" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><rect x="36" y="42" width="168" height="92" rx="6" fill="#ffffff" opacity=".18"/><path d="M120 152 V186 M78 200 H162" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="188" cy="168" r="6" fill="#ffffff"/></g>
+  <text x="56" y="560" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="24" font-weight="800" fill="#C4B5FD" letter-spacing="5">SONY</text>
+  <text x="56" y="648" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="40" font-weight="900" fill="#ffffff">Beats Solo 4 Wireless</text><text x="56" y="698" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="40" font-weight="900" fill="#ffffff">Headphones</text>
+  <rect x="56" y="720" width="96" height="9" rx="4.5" fill="#C4B5FD"/>
+  <text x="744" y="732" text-anchor="end" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="25" font-weight="900" fill="#ffffff" opacity=".82">CHAP<tspan fill="#C4B5FD">.</tspan></text>
+</svg>

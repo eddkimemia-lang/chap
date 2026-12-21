@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" width="600" height="450">
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B45309"/><stop offset="1" stop-color="#7C2D12"/></linearGradient>
+  <radialGradient id="glow" cx=".85" cy=".15" r=".6"><stop offset="0" stop-color="#FCD34D" stop-opacity=".5"/><stop offset="1" stop-color="#FCD34D" stop-opacity="0"/></radialGradient></defs>
+  <rect width="600" height="450" fill="url(#bg)"/>
+  <rect width="600" height="450" fill="url(#glow)"/>
+  <circle cx="80" cy="400" r="130" fill="#ffffff" opacity=".06"/>
+  <g transform="translate(170 34) scale(1.05)"><rect x="50" y="86" width="140" height="104" rx="18" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M40 86 H200" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M104 60 H136 M120 38 V60" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M34 120 H50 M190 120 H206" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M92 180 C96 160 104 160 108 180 M132 180 C136 160 144 160 148 180" stroke="#ffffff" stroke-width="7" fill="none" stroke-linecap="round"/></g>
+  <text x="300" y="332" text-anchor="middle" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="34" font-weight="900" fill="#ffffff">Kitchen &amp; Dining</text>
+</svg>

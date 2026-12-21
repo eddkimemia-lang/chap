@@ -1,0 +1,792 @@
+{
+  "generatedAt": "2026-12-21T08:20:55.826Z",
+  "count": 42,
+  "note": "Category tiles (1:1) and category page header banners (1600×420, banners/<slug>.jpg) composed from real product photos in public/products/real (see public/products/real/CREDITS.md for retailer sources).",
+  "categories": [
+    {
+      "slug": "phones-tablets",
+      "name": "Phones & Tablets",
+      "type": "top",
+      "parent": null,
+      "products": [
+        "samsung-galaxy-a55-5g",
+        "xiaomi-redmi-note-14",
+        "samsung-galaxy-tab-a9-plus"
+      ],
+      "file": "phones-tablets.jpg",
+      "bytes": 88370,
+      "bannerFile": "banners/phones-tablets.jpg",
+      "bannerBytes": 62504,
+      "bannerProducts": [
+        "samsung-galaxy-a55-5g",
+        "xiaomi-redmi-note-14",
+        "samsung-galaxy-tab-a9-plus"
+      ]
+    },
+    {
+      "slug": "laptops-computers",
+      "name": "Laptops & Computers",
+      "type": "top",
+      "parent": null,
+      "products": [
+        "apple-macbook-air-m2-13",
+        "hp-pavilion-15-i5-12th-gen",
+        "hp-24f-238-inch-monitor"
+      ],
+      "file": "laptops-computers.jpg",
+      "bytes": 92118,
+      "bannerFile": "banners/laptops-computers.jpg",
+      "bannerBytes": 58470,
+      "bannerProducts": [
+        "apple-macbook-air-m2-13",
+        "hp-pavilion-15-i5-12th-gen",
+        "hp-24f-238-inch-monitor"
+      ]
+    },
+    {
+      "slug": "electronics",
+      "name": "TVs & Electronics",
+      "type": "top",
+      "parent": null,
+      "products": [
+        "lg-55ur7800-4k-smart-tv",
+        "hisense-43a6k-4k-smart-tv",
+        "sony-wh-ch720n-headphones"
+      ],
+      "file": "electronics.jpg",
+      "bytes": 89615,
+      "bannerFile": "banners/electronics.jpg",
+      "bannerBytes": 59456,
+      "bannerProducts": [
+        "lg-55ur7800-4k-smart-tv",
+        "hisense-43a6k-4k-smart-tv",
+        "sony-wh-ch720n-headphones"
+      ]
+    },
+    {
+      "slug": "home-appliances",
+      "name": "Home Appliances",
+      "type": "top",
+      "parent": null,
+      "products": [
+        "lg-190l-double-door-fridge",
+        "ramtons-6kg-twin-tub-washer",
+        "bruhm-5-5l-air-fryer"
+      ],
+      "file": "home-appliances.jpg",
+      "bytes": 117026,
+      "bannerFile": "banners/home-appliances.jpg",
+      "bannerBytes": 67207,
+      "bannerProducts": [
+        "lg-190l-double-door-fridge",
+        "ramtons-6kg-twin-tub-washer",
+        "bruhm-5-5l-air-fryer"
+      ]
+    },
+    {
+      "slug": "kitchen-dining",
+      "name": "Kitchen & Dining",
+      "type": "top",
+      "parent": null,
+      "products": [
+        "sunshine-7-piece-cookware-set",
+        "ramtons-1-7l-electric-kettle",
+        "mika-2l-blender"
+      ],
+      "file": "kitchen-dining.jpg",
+      "bytes": 160610,
+      "bannerFile": "banners/kitchen-dining.jpg",
+      "bannerBytes": 78257,
+      "bannerProducts": [
+        "sunshine-7-piece-cookware-set",
+        "ramtons-1-7l-electric-kettle",
+        "mika-2l-blender"
+      ]
+    },
+    {
+      "slug": "sneakers-footwear",
+      "name": "Sneakers & Footwear",
+      "type": "top",
+      "parent": null,
+      "products": [
+        "nike-air-force-1-07-white",
+        "adidas-ultraboost-light",
+        "new-balance-574-grey"
+      ],
+      "file": "sneakers-footwear.jpg",
+      "bytes": 87704,
+      "bannerFile": "banners/sneakers-footwear.jpg",
+      "bannerBytes": 57501,
+      "bannerProducts": [
+        "nike-air-force-1-07-white",
+        "adidas-ultraboost-light",
+        "new-balance-574-grey"
+      ]
+    },
+    {
+      "slug": "fashion-accessories",
+      "name": "Fashion & Accessories",
+      "type": "top",
+      "parent": null,
+      "products": [
+        "levis-classic-denim-jacket",
+        "casio-vintage-digital-watch",
+        "nike-heritage-2-0-backpack"
+      ],
+      "file": "fashion-accessories.jpg",
+      "bytes": 109721,
+      "bannerFile": "banners/fashion-accessories.jpg",
+      "bannerBytes": 64053,
+      "bannerProducts": [
+        "levis-classic-denim-jacket",
+        "casio-vintage-digital-watch",
+        "nike-heritage-2-0-backpack"
+      ]
+    },
+    {
+      "slug": "smart-home-security",
+      "name": "Smart Home & Security",
+      "type": "top",
+      "parent": null,
+      "products": [
+        "eufy-2k-video-doorbell",
+        "tenda-2mp-wifi-security-camera",
+        "tuya-16a-smart-plug"
+      ],
+      "file": "smart-home-security.jpg",
+      "bytes": 76521,
+      "bannerFile": "banners/smart-home-security.jpg",
+      "bannerBytes": 56352,
+      "bannerProducts": [
+        "eufy-2k-video-doorbell",
+        "tenda-2mp-wifi-security-camera",
+        "tuya-16a-smart-plug"
+      ]
+    },
+    {
+      "slug": "office-productivity",
+      "name": "Office & Productivity",
+      "type": "top",
+      "parent": null,
+      "products": [
+        "ergopro-mesh-office-chair",
+        "canon-pixma-g3430-printer",
+        "oxford-a4-notebooks-3-pack"
+      ],
+      "file": "office-productivity.jpg",
+      "bytes": 66070,
+      "bannerFile": "banners/office-productivity.jpg",
+      "bannerBytes": 49604,
+      "bannerProducts": [
+        "ergopro-mesh-office-chair",
+        "canon-pixma-g3430-printer",
+        "oxford-a4-notebooks-3-pack"
+      ]
+    },
+    {
+      "slug": "gaming-entertainment",
+      "name": "Gaming & Entertainment",
+      "type": "top",
+      "parent": null,
+      "products": [
+        "ps5-slim-digital-1tb",
+        "dualsense-wireless-controller",
+        "xbox-series-s-512gb"
+      ],
+      "file": "gaming-entertainment.jpg",
+      "bytes": 58222,
+      "bannerFile": "banners/gaming-entertainment.jpg",
+      "bannerBytes": 51092,
+      "bannerProducts": [
+        "ps5-slim-digital-1tb",
+        "dualsense-wireless-controller",
+        "xbox-series-s-512gb"
+      ]
+    },
+    {
+      "slug": "beauty-care",
+      "name": "Beauty & Personal Care",
+      "type": "top",
+      "parent": null,
+      "products": [
+        "cerave-moisturising-lotion-473ml",
+        "nivea-men-deep-clean-face-wash",
+        "remington-ceramic-hair-straightener"
+      ],
+      "file": "beauty-care.jpg",
+      "bytes": 86694,
+      "bannerFile": "banners/beauty-care.jpg",
+      "bannerBytes": 57838,
+      "bannerProducts": [
+        "cerave-moisturising-lotion-473ml",
+        "nivea-men-deep-clean-face-wash",
+        "remington-ceramic-hair-straightener"
+      ]
+    },
+    {
+      "slug": "sports-outdoor",
+      "name": "Sports & Outdoor",
+      "type": "top",
+      "parent": null,
+      "products": [
+        "highland-4-person-dome-tent",
+        "adjustable-dumbbell-set-20kg",
+        "lotus-tpe-yoga-mat-6mm"
+      ],
+      "file": "sports-outdoor.jpg",
+      "bytes": 67627,
+      "bannerFile": "banners/sports-outdoor.jpg",
+      "bannerBytes": 52163,
+      "bannerProducts": [
+        "highland-4-person-dome-tent",
+        "adjustable-dumbbell-set-20kg",
+        "lotus-tpe-yoga-mat-6mm"
+      ]
+    },
+    {
+      "slug": "smartphones",
+      "name": "Smartphones",
+      "type": "sub",
+      "parent": "phones-tablets",
+      "products": [
+        "samsung-galaxy-a55-5g"
+      ],
+      "file": "smartphones.jpg",
+      "bytes": 37820,
+      "bannerFile": "banners/smartphones.jpg",
+      "bannerBytes": 62504,
+      "bannerProducts": [
+        "samsung-galaxy-a55-5g",
+        "xiaomi-redmi-note-14",
+        "samsung-galaxy-tab-a9-plus"
+      ]
+    },
+    {
+      "slug": "tablets",
+      "name": "Tablets",
+      "type": "sub",
+      "parent": "phones-tablets",
+      "products": [
+        "samsung-galaxy-tab-a9-plus"
+      ],
+      "file": "tablets.jpg",
+      "bytes": 22602,
+      "bannerFile": "banners/tablets.jpg",
+      "bannerBytes": 60895,
+      "bannerProducts": [
+        "samsung-galaxy-tab-a9-plus",
+        "samsung-galaxy-a55-5g",
+        "xiaomi-redmi-note-14"
+      ]
+    },
+    {
+      "slug": "phone-accessories",
+      "name": "Phone Accessories",
+      "type": "sub",
+      "parent": "phones-tablets",
+      "products": [
+        "anker-powercore-10000"
+      ],
+      "file": "phone-accessories.jpg",
+      "bytes": 24996,
+      "bannerFile": "banners/phone-accessories.jpg",
+      "bannerBytes": 60573,
+      "bannerProducts": [
+        "anker-powercore-10000",
+        "samsung-galaxy-a55-5g",
+        "xiaomi-redmi-note-14",
+        "samsung-galaxy-tab-a9-plus"
+      ]
+    },
+    {
+      "slug": "laptops",
+      "name": "Laptops",
+      "type": "sub",
+      "parent": "laptops-computers",
+      "products": [
+        "hp-pavilion-15-i5-12th-gen"
+      ],
+      "file": "laptops.jpg",
+      "bytes": 23685,
+      "bannerFile": "banners/laptops.jpg",
+      "bannerBytes": 54457,
+      "bannerProducts": [
+        "hp-pavilion-15-i5-12th-gen",
+        "apple-macbook-air-m2-13",
+        "hp-24f-238-inch-monitor"
+      ]
+    },
+    {
+      "slug": "desktops-monitors",
+      "name": "Desktops & Monitors",
+      "type": "sub",
+      "parent": "laptops-computers",
+      "products": [
+        "hp-24f-238-inch-monitor"
+      ],
+      "file": "desktops-monitors.jpg",
+      "bytes": 23794,
+      "bannerFile": "banners/desktops-monitors.jpg",
+      "bannerBytes": 54507,
+      "bannerProducts": [
+        "hp-24f-238-inch-monitor",
+        "apple-macbook-air-m2-13",
+        "hp-pavilion-15-i5-12th-gen"
+      ]
+    },
+    {
+      "slug": "printers",
+      "name": "Printers & Scanners",
+      "type": "sub",
+      "parent": "laptops-computers",
+      "products": [
+        "canon-pixma-g3430-printer"
+      ],
+      "file": "printers.jpg",
+      "bytes": 23946,
+      "bannerFile": "banners/printers.jpg",
+      "bannerBytes": 55677,
+      "bannerProducts": [
+        "canon-pixma-g3430-printer",
+        "apple-macbook-air-m2-13",
+        "hp-pavilion-15-i5-12th-gen",
+        "hp-24f-238-inch-monitor"
+      ]
+    },
+    {
+      "slug": "computer-accessories",
+      "name": "Computer Accessories",
+      "type": "sub",
+      "parent": "laptops-computers",
+      "products": [
+        "logitech-mk270-wireless-combo"
+      ],
+      "file": "computer-accessories.jpg",
+      "bytes": 33756,
+      "bannerFile": "banners/computer-accessories.jpg",
+      "bannerBytes": 59516,
+      "bannerProducts": [
+        "logitech-mk270-wireless-combo",
+        "apple-macbook-air-m2-13",
+        "hp-pavilion-15-i5-12th-gen",
+        "hp-24f-238-inch-monitor"
+      ]
+    },
+    {
+      "slug": "tvs",
+      "name": "TVs",
+      "type": "sub",
+      "parent": "electronics",
+      "products": [
+        "hisense-43a6k-4k-smart-tv"
+      ],
+      "file": "tvs.jpg",
+      "bytes": 22815,
+      "bannerFile": "banners/tvs.jpg",
+      "bannerBytes": 56348,
+      "bannerProducts": [
+        "hisense-43a6k-4k-smart-tv",
+        "lg-55ur7800-4k-smart-tv",
+        "sony-wh-ch720n-headphones"
+      ]
+    },
+    {
+      "slug": "audio",
+      "name": "Audio & Headphones",
+      "type": "sub",
+      "parent": "electronics",
+      "products": [
+        "sony-wh-ch720n-headphones"
+      ],
+      "file": "audio.jpg",
+      "bytes": 26187,
+      "bannerFile": "banners/audio.jpg",
+      "bannerBytes": 56575,
+      "bannerProducts": [
+        "sony-wh-ch720n-headphones",
+        "lg-55ur7800-4k-smart-tv",
+        "hisense-43a6k-4k-smart-tv"
+      ]
+    },
+    {
+      "slug": "fridges",
+      "name": "Fridges & Freezers",
+      "type": "sub",
+      "parent": "home-appliances",
+      "products": [
+        "lg-190l-double-door-fridge"
+      ],
+      "file": "fridges.jpg",
+      "bytes": 42812,
+      "bannerFile": "banners/fridges.jpg",
+      "bannerBytes": 67207,
+      "bannerProducts": [
+        "lg-190l-double-door-fridge",
+        "ramtons-6kg-twin-tub-washer",
+        "bruhm-5-5l-air-fryer"
+      ]
+    },
+    {
+      "slug": "washing-machines",
+      "name": "Washing Machines",
+      "type": "sub",
+      "parent": "home-appliances",
+      "products": [
+        "ramtons-6kg-twin-tub-washer"
+      ],
+      "file": "washing-machines.jpg",
+      "bytes": 43529,
+      "bannerFile": "banners/washing-machines.jpg",
+      "bannerBytes": 68464,
+      "bannerProducts": [
+        "ramtons-6kg-twin-tub-washer",
+        "lg-190l-double-door-fridge",
+        "bruhm-5-5l-air-fryer"
+      ]
+    },
+    {
+      "slug": "small-appliances",
+      "name": "Small Appliances",
+      "type": "sub",
+      "parent": "home-appliances",
+      "products": [
+        "bruhm-5-5l-air-fryer"
+      ],
+      "file": "small-appliances.jpg",
+      "bytes": 43177,
+      "bannerFile": "banners/small-appliances.jpg",
+      "bannerBytes": 66941,
+      "bannerProducts": [
+        "bruhm-5-5l-air-fryer",
+        "lg-190l-double-door-fridge",
+        "ramtons-6kg-twin-tub-washer"
+      ]
+    },
+    {
+      "slug": "cookware",
+      "name": "Cookware",
+      "type": "sub",
+      "parent": "kitchen-dining",
+      "products": [
+        "sunshine-7-piece-cookware-set"
+      ],
+      "file": "cookware.jpg",
+      "bytes": 85517,
+      "bannerFile": "banners/cookware.jpg",
+      "bannerBytes": 78257,
+      "bannerProducts": [
+        "sunshine-7-piece-cookware-set",
+        "ramtons-1-7l-electric-kettle",
+        "mika-2l-blender"
+      ]
+    },
+    {
+      "slug": "kettles-blenders",
+      "name": "Kettles & Blenders",
+      "type": "sub",
+      "parent": "kitchen-dining",
+      "products": [
+        "mika-2l-blender"
+      ],
+      "file": "kettles-blenders.jpg",
+      "bytes": 35742,
+      "bannerFile": "banners/kettles-blenders.jpg",
+      "bannerBytes": 68476,
+      "bannerProducts": [
+        "mika-2l-blender",
+        "sunshine-7-piece-cookware-set",
+        "ramtons-1-7l-electric-kettle"
+      ]
+    },
+    {
+      "slug": "mens-sneakers",
+      "name": "Men's Sneakers",
+      "type": "sub",
+      "parent": "sneakers-footwear",
+      "products": [
+        "air-jordan-1-mid-mens"
+      ],
+      "file": "mens-sneakers.jpg",
+      "bytes": 23264,
+      "bannerFile": "banners/mens-sneakers.jpg",
+      "bannerBytes": 56305,
+      "bannerProducts": [
+        "air-jordan-1-mid-mens",
+        "nike-air-force-1-07-white",
+        "adidas-ultraboost-light",
+        "new-balance-574-grey"
+      ]
+    },
+    {
+      "slug": "womens-sneakers",
+      "name": "Women's Sneakers",
+      "type": "sub",
+      "parent": "sneakers-footwear",
+      "products": [
+        "new-balance-574-grey"
+      ],
+      "file": "womens-sneakers.jpg",
+      "bytes": 46834,
+      "bannerFile": "banners/womens-sneakers.jpg",
+      "bannerBytes": 61751,
+      "bannerProducts": [
+        "new-balance-574-grey",
+        "nike-air-force-1-07-white",
+        "adidas-ultraboost-light"
+      ]
+    },
+    {
+      "slug": "bags-backpacks",
+      "name": "Bags & Backpacks",
+      "type": "sub",
+      "parent": "fashion-accessories",
+      "products": [
+        "nike-heritage-2-0-backpack"
+      ],
+      "file": "bags-backpacks.jpg",
+      "bytes": 43375,
+      "bannerFile": "banners/bags-backpacks.jpg",
+      "bannerBytes": 61759,
+      "bannerProducts": [
+        "nike-heritage-2-0-backpack",
+        "levis-classic-denim-jacket",
+        "casio-vintage-digital-watch"
+      ]
+    },
+    {
+      "slug": "watches-jewellery",
+      "name": "Watches & Jewellery",
+      "type": "sub",
+      "parent": "fashion-accessories",
+      "products": [
+        "casio-vintage-digital-watch"
+      ],
+      "file": "watches-jewellery.jpg",
+      "bytes": 26245,
+      "bannerFile": "banners/watches-jewellery.jpg",
+      "bannerBytes": 59888,
+      "bannerProducts": [
+        "casio-vintage-digital-watch",
+        "levis-classic-denim-jacket",
+        "nike-heritage-2-0-backpack"
+      ]
+    },
+    {
+      "slug": "mens-fashion",
+      "name": "Men's Fashion",
+      "type": "sub",
+      "parent": "fashion-accessories",
+      "products": [
+        "levis-classic-denim-jacket"
+      ],
+      "file": "mens-fashion.jpg",
+      "bytes": 47161,
+      "bannerFile": "banners/mens-fashion.jpg",
+      "bannerBytes": 64053,
+      "bannerProducts": [
+        "levis-classic-denim-jacket",
+        "casio-vintage-digital-watch",
+        "nike-heritage-2-0-backpack"
+      ]
+    },
+    {
+      "slug": "womens-fashion",
+      "name": "Women's Fashion",
+      "type": "sub",
+      "parent": "fashion-accessories",
+      "products": [
+        "zara-floral-maxi-dress"
+      ],
+      "file": "womens-fashion.jpg",
+      "bytes": 40595,
+      "bannerFile": "banners/womens-fashion.jpg",
+      "bannerBytes": 67202,
+      "bannerProducts": [
+        "zara-floral-maxi-dress",
+        "levis-classic-denim-jacket",
+        "casio-vintage-digital-watch",
+        "nike-heritage-2-0-backpack"
+      ]
+    },
+    {
+      "slug": "smart-lighting",
+      "name": "Smart Lighting & Plugs",
+      "type": "sub",
+      "parent": "smart-home-security",
+      "products": [
+        "tuya-16a-smart-plug"
+      ],
+      "file": "smart-lighting.jpg",
+      "bytes": 22091,
+      "bannerFile": "banners/smart-lighting.jpg",
+      "bannerBytes": 56315,
+      "bannerProducts": [
+        "tuya-16a-smart-plug",
+        "eufy-2k-video-doorbell",
+        "tenda-2mp-wifi-security-camera"
+      ]
+    },
+    {
+      "slug": "security-cameras",
+      "name": "Security Cameras",
+      "type": "sub",
+      "parent": "smart-home-security",
+      "products": [
+        "tenda-2mp-wifi-security-camera"
+      ],
+      "file": "security-cameras.jpg",
+      "bytes": 44186,
+      "bannerFile": "banners/security-cameras.jpg",
+      "bannerBytes": 60518,
+      "bannerProducts": [
+        "tenda-2mp-wifi-security-camera",
+        "eufy-2k-video-doorbell",
+        "tuya-16a-smart-plug"
+      ]
+    },
+    {
+      "slug": "office-chairs",
+      "name": "Office Chairs",
+      "type": "sub",
+      "parent": "office-productivity",
+      "products": [
+        "ergopro-mesh-office-chair"
+      ],
+      "file": "office-chairs.jpg",
+      "bytes": 27751,
+      "bannerFile": "banners/office-chairs.jpg",
+      "bannerBytes": 49604,
+      "bannerProducts": [
+        "ergopro-mesh-office-chair",
+        "canon-pixma-g3430-printer",
+        "oxford-a4-notebooks-3-pack"
+      ]
+    },
+    {
+      "slug": "stationery",
+      "name": "Stationery & Supplies",
+      "type": "sub",
+      "parent": "office-productivity",
+      "products": [
+        "oxford-a4-notebooks-3-pack"
+      ],
+      "file": "stationery.jpg",
+      "bytes": 20255,
+      "bannerFile": "banners/stationery.jpg",
+      "bannerBytes": 49139,
+      "bannerProducts": [
+        "oxford-a4-notebooks-3-pack",
+        "ergopro-mesh-office-chair",
+        "canon-pixma-g3430-printer"
+      ]
+    },
+    {
+      "slug": "consoles",
+      "name": "Consoles",
+      "type": "sub",
+      "parent": "gaming-entertainment",
+      "products": [
+        "ps5-slim-digital-1tb"
+      ],
+      "file": "consoles.jpg",
+      "bytes": 18256,
+      "bannerFile": "banners/consoles.jpg",
+      "bannerBytes": 51092,
+      "bannerProducts": [
+        "ps5-slim-digital-1tb",
+        "dualsense-wireless-controller",
+        "xbox-series-s-512gb"
+      ]
+    },
+    {
+      "slug": "gaming-accessories",
+      "name": "Gaming Accessories",
+      "type": "sub",
+      "parent": "gaming-entertainment",
+      "products": [
+        "dualsense-wireless-controller"
+      ],
+      "file": "gaming-accessories.jpg",
+      "bytes": 24166,
+      "bannerFile": "banners/gaming-accessories.jpg",
+      "bannerBytes": 52166,
+      "bannerProducts": [
+        "dualsense-wireless-controller",
+        "ps5-slim-digital-1tb",
+        "xbox-series-s-512gb"
+      ]
+    },
+    {
+      "slug": "skincare-grooming",
+      "name": "Skincare & Grooming",
+      "type": "sub",
+      "parent": "beauty-care",
+      "products": [
+        "cerave-moisturising-lotion-473ml"
+      ],
+      "file": "skincare-grooming.jpg",
+      "bytes": 42711,
+      "bannerFile": "banners/skincare-grooming.jpg",
+      "bannerBytes": 57838,
+      "bannerProducts": [
+        "cerave-moisturising-lotion-473ml",
+        "nivea-men-deep-clean-face-wash",
+        "remington-ceramic-hair-straightener"
+      ]
+    },
+    {
+      "slug": "hair-styling",
+      "name": "Hair & Styling",
+      "type": "sub",
+      "parent": "beauty-care",
+      "products": [
+        "remington-ceramic-hair-straightener"
+      ],
+      "file": "hair-styling.jpg",
+      "bytes": 24611,
+      "bannerFile": "banners/hair-styling.jpg",
+      "bannerBytes": 54625,
+      "bannerProducts": [
+        "remington-ceramic-hair-straightener",
+        "cerave-moisturising-lotion-473ml",
+        "nivea-men-deep-clean-face-wash"
+      ]
+    },
+    {
+      "slug": "fitness-equipment",
+      "name": "Fitness Equipment",
+      "type": "sub",
+      "parent": "sports-outdoor",
+      "products": [
+        "adjustable-dumbbell-set-20kg"
+      ],
+      "file": "fitness-equipment.jpg",
+      "bytes": 18759,
+      "bannerFile": "banners/fitness-equipment.jpg",
+      "bannerBytes": 49108,
+      "bannerProducts": [
+        "adjustable-dumbbell-set-20kg",
+        "highland-4-person-dome-tent",
+        "lotus-tpe-yoga-mat-6mm"
+      ]
+    },
+    {
+      "slug": "outdoor-camping",
+      "name": "Outdoor & Camping",
+      "type": "sub",
+      "parent": "sports-outdoor",
+      "products": [
+        "highland-4-person-dome-tent"
+      ],
+      "file": "outdoor-camping.jpg",
+      "bytes": 31837,
+      "bannerFile": "banners/outdoor-camping.jpg",
+      "bannerBytes": 52163,
+      "bannerProducts": [
+        "highland-4-person-dome-tent",
+        "adjustable-dumbbell-set-20kg",
+        "lotus-tpe-yoga-mat-6mm"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,293 @@
+{
+  "generatedAt": "2026-12-21T08:26:28.428Z",
+  "count": 24,
+  "note": "Homepage ad artwork composed from the real product photos in public/products/real (retailer sources: public/products/real/CREDITS.md).",
+  "files": [
+    {
+      "file": "hero-super-deals.jpg",
+      "kind": "hero",
+      "campaign": "super-deals-week",
+      "products": [
+        "samsung-galaxy-a55-5g",
+        "nike-air-force-1-07-white",
+        "sony-wh-ch720n-headphones",
+        "bruhm-5-5l-air-fryer",
+        "oraimo-freepods-4"
+      ],
+      "bytes": 110875
+    },
+    {
+      "file": "hero-weekend-flash.jpg",
+      "kind": "hero",
+      "campaign": "weekend-flash-sale",
+      "products": [
+        "lg-55ur7800-4k-smart-tv",
+        "puma-rs-x-efekt",
+        "ramtons-1-7l-electric-kettle",
+        "anker-powercore-10000",
+        "anker-soundcore-life-q30"
+      ],
+      "bytes": 113961
+    },
+    {
+      "file": "hero-payday.jpg",
+      "kind": "hero",
+      "campaign": "payday-deals",
+      "products": [
+        "apple-macbook-air-m2-13",
+        "xiaomi-redmi-note-14",
+        "adidas-ultraboost-light",
+        "samsung-galaxy-tab-a9-plus",
+        "casio-vintage-digital-watch"
+      ],
+      "bytes": 107165
+    },
+    {
+      "file": "hero-new-arrivals.jpg",
+      "kind": "hero",
+      "campaign": "new-arrivals (static slide)",
+      "products": [
+        "tecno-camon-30",
+        "xbox-series-s-512gb",
+        "new-balance-574-grey",
+        "mika-2l-blender",
+        "lotus-tpe-yoga-mat-6mm"
+      ],
+      "bytes": 106161
+    },
+    {
+      "file": "card-reseller.jpg",
+      "kind": "card",
+      "use": "hero side card → /resellers",
+      "products": [
+        "nike-air-force-1-07-white",
+        "oraimo-freepods-4",
+        "casio-vintage-digital-watch",
+        "jbl-go-4-speaker"
+      ],
+      "bytes": 33869
+    },
+    {
+      "file": "card-business.jpg",
+      "kind": "card",
+      "use": "hero side card → /b2b",
+      "products": [
+        "hp-pavilion-15-i5-12th-gen",
+        "canon-pixma-g3430-printer",
+        "ergopro-mesh-office-chair",
+        "logitech-mk270-wireless-combo"
+      ],
+      "bytes": 33182
+    },
+    {
+      "file": "card-supplier.jpg",
+      "kind": "card",
+      "use": "partner CTA card → /suppliers",
+      "products": [
+        "hp-pavilion-15-i5-12th-gen",
+        "nike-heritage-2-0-backpack",
+        "oxford-a4-notebooks-3-pack"
+      ],
+      "bytes": 23719
+    },
+    {
+      "file": "strip-mpesa.jpg",
+      "kind": "strip",
+      "use": "Pay with M-Pesa",
+      "products": [
+        "samsung-galaxy-a55-5g",
+        "oraimo-20w-fast-charger",
+        "anker-powercore-10000",
+        "oraimo-freepods-4"
+      ],
+      "bytes": 47954
+    },
+    {
+      "file": "strip-suppliers.jpg",
+      "kind": "strip",
+      "use": "Sell with CHAP (suppliers)",
+      "products": [
+        "canon-pixma-g3430-printer",
+        "hp-pavilion-15-i5-12th-gen",
+        "ergopro-mesh-office-chair",
+        "nike-heritage-2-0-backpack"
+      ],
+      "bytes": 48514
+    },
+    {
+      "file": "deals-header.jpg",
+      "kind": "deals-header",
+      "use": "CHAP Super Deals section header",
+      "products": [
+        "samsung-galaxy-a55-5g",
+        "nike-air-force-1-07-white",
+        "bruhm-5-5l-air-fryer",
+        "oraimo-freepods-4"
+      ],
+      "bytes": 55056
+    },
+    {
+      "file": "page-products.jpg",
+      "kind": "page-header",
+      "use": "Products listing breadcrumb + title band → /products",
+      "products": [
+        "samsung-galaxy-a55-5g",
+        "nike-air-force-1-07-white",
+        "sony-wh-ch720n-headphones",
+        "bruhm-5-5l-air-fryer"
+      ],
+      "bytes": 54909
+    },
+    {
+      "file": "cta-newsletter.jpg",
+      "kind": "cta",
+      "use": "Newsletter sign-up card",
+      "products": [
+        "sony-wh-ch720n-headphones",
+        "casio-vintage-digital-watch",
+        "jbl-go-4-speaker",
+        "anker-powercore-10000"
+      ],
+      "bytes": 64114
+    },
+    {
+      "file": "page-blog.jpg",
+      "kind": "page-header",
+      "use": "Blog listing hero → /blog",
+      "products": [
+        "hp-pavilion-15-i5-12th-gen",
+        "sony-wh-ch720n-headphones",
+        "infinix-hot-50-pro",
+        "casio-vintage-digital-watch"
+      ],
+      "bytes": 47813
+    },
+    {
+      "file": "page-faq.jpg",
+      "kind": "page-header",
+      "use": "FAQ / help centre hero → /faq",
+      "products": [
+        "sony-wh-ch720n-headphones",
+        "oraimo-freepods-4",
+        "oraimo-20w-fast-charger",
+        "anker-powercore-10000"
+      ],
+      "bytes": 45969
+    },
+    {
+      "file": "page-resellers.jpg",
+      "kind": "page-header",
+      "use": "Reseller programme hero → /resellers",
+      "products": [
+        "nike-air-force-1-07-white",
+        "jbl-go-4-speaker",
+        "casio-vintage-digital-watch",
+        "oraimo-freepods-4"
+      ],
+      "bytes": 51682
+    },
+    {
+      "file": "page-suppliers.jpg",
+      "kind": "page-header",
+      "use": "Suppliers programme hero → /suppliers",
+      "products": [
+        "canon-pixma-g3430-printer",
+        "hp-pavilion-15-i5-12th-gen",
+        "ergopro-mesh-office-chair",
+        "nike-heritage-2-0-backpack"
+      ],
+      "bytes": 47407
+    },
+    {
+      "file": "page-b2b.jpg",
+      "kind": "page-header",
+      "use": "CHAP Business / B2B hero → /b2b",
+      "products": [
+        "hp-pavilion-15-i5-12th-gen",
+        "hp-24f-238-inch-monitor",
+        "canon-pixma-g3430-printer",
+        "ergopro-mesh-office-chair"
+      ],
+      "bytes": 44455
+    },
+    {
+      "file": "page-content.jpg",
+      "kind": "page-header",
+      "use": "Info pages (about, shipping, returns, privacy, terms) header",
+      "products": [
+        "samsung-galaxy-a55-5g",
+        "nike-air-force-1-07-white",
+        "lg-190l-double-door-fridge",
+        "jbl-go-4-speaker"
+      ],
+      "bytes": 58525
+    },
+    {
+      "file": "auth-panel.jpg",
+      "kind": "auth-panel",
+      "use": "Login / register side panel",
+      "products": [
+        "samsung-galaxy-a55-5g",
+        "jbl-go-4-speaker",
+        "casio-vintage-digital-watch",
+        "oraimo-freepods-4"
+      ],
+      "bytes": 96884
+    },
+    {
+      "file": "blog-laptops.jpg",
+      "kind": "blog",
+      "slug": "best-laptops-under-70000-in-kenya",
+      "products": [
+        "hp-pavilion-15-i5-12th-gen",
+        "apple-macbook-air-m2-13",
+        "lenovo-ideapad-slim-3-ryzen-5"
+      ],
+      "bytes": 55675
+    },
+    {
+      "file": "blog-mpesa.jpg",
+      "kind": "blog",
+      "slug": "how-to-pay-with-mpesa-on-chap",
+      "products": [
+        "samsung-galaxy-a55-5g",
+        "oraimo-20w-fast-charger",
+        "anker-powercore-10000"
+      ],
+      "bytes": 52247
+    },
+    {
+      "file": "blog-phones.jpg",
+      "kind": "blog",
+      "slug": "smartphone-buying-guide-kenya-under-30000",
+      "products": [
+        "infinix-hot-50-pro",
+        "tecno-camon-30",
+        "xiaomi-redmi-note-14"
+      ],
+      "bytes": 60922
+    },
+    {
+      "file": "blog-reseller.jpg",
+      "kind": "blog",
+      "slug": "how-reseller-programme-works",
+      "products": [
+        "nike-air-force-1-07-white",
+        "jbl-go-4-speaker",
+        "casio-vintage-digital-watch"
+      ],
+      "bytes": 59228
+    },
+    {
+      "file": "blog-home-office.jpg",
+      "kind": "blog",
+      "slug": "draft-home-office-setup-guide",
+      "products": [
+        "hp-24f-238-inch-monitor",
+        "ergopro-mesh-office-chair",
+        "logitech-mk270-wireless-combo"
+      ],
+      "bytes": 44746
+    }
+  ]
+}

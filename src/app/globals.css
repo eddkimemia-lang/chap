@@ -1,0 +1,141 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+    /* Site header height. HeaderChrome keeps these live at runtime; these are SSR fallbacks. */
+    --chap-header-h: 153px;
+    --chap-header-full-h: 153px;
+  }
+  @media (min-width: 768px) {
+    :root {
+      --chap-header-h: 101px;
+      --chap-header-full-h: 101px;
+    }
+  }
+  @media (min-width: 1024px) {
+    :root {
+      --chap-header-h: 187px;
+      --chap-header-full-h: 187px;
+    }
+  }
+  @media (min-width: 1280px) {
+    :root {
+      --chap-header-h: 189px;
+      --chap-header-full-h: 189px;
+    }
+  }
+  html {
+    -webkit-tap-highlight-color: transparent;
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-white text-ink-900 antialiased;
+  }
+  ::selection {
+    @apply bg-brand-600 text-white;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply tracking-tight;
+  }
+  :focus-visible {
+    @apply outline-none ring-2 ring-brand-600 ring-offset-2;
+  }
+}
+
+@layer components {
+  .container-chap {
+    @apply mx-auto w-full max-w-[1320px] px-4 sm:px-6 lg:px-8;
+  }
+  .card {
+    @apply rounded-lg border border-ink-200/80 bg-white shadow-card;
+  }
+  .section-title {
+    @apply text-xl font-extrabold tracking-tight text-ink-900 sm:text-2xl;
+  }
+  .input {
+    @apply w-full rounded-md border border-ink-300 bg-white px-3.5 py-2.5 text-sm text-ink-900 placeholder:text-ink-400 shadow-sm outline-none transition focus:border-brand-600 focus:ring-2 focus:ring-brand-600/15 disabled:cursor-not-allowed disabled:bg-ink-50 disabled:text-ink-400;
+  }
+  .label {
+    @apply mb-1.5 block text-sm font-semibold text-ink-800;
+  }
+  .table-chap {
+    @apply w-full text-left text-sm;
+  }
+  .table-chap th {
+    @apply whitespace-nowrap border-b border-ink-100 bg-ink-50/70 px-4 py-3 text-[11px] font-bold uppercase tracking-wider text-ink-500;
+  }
+  .table-chap td {
+    @apply border-b border-ink-100 px-4 py-3 align-middle;
+  }
+  .table-chap tbody tr:hover {
+    @apply bg-ink-50/40;
+  }
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+  .prose-chap {
+    @apply text-[15px] leading-7 text-ink-700;
+  }
+  .prose-chap h2 {
+    @apply mb-3 mt-8 text-xl font-extrabold text-ink-900;
+  }
+  .prose-chap h3 {
+    @apply mb-2 mt-6 text-lg font-bold text-ink-900;
+  }
+  .prose-chap p {
+    @apply mb-4;
+  }
+  .prose-chap ul {
+    @apply mb-4 list-disc space-y-1.5 pl-5;
+  }
+  .prose-chap ol {
+    @apply mb-4 list-decimal space-y-1.5 pl-5;
+  }
+  .prose-chap a {
+    @apply font-medium text-brand-600 underline underline-offset-2 hover:text-brand-700;
+  }
+  .prose-chap strong {
+    @apply font-semibold text-ink-900;
+  }
+  .prose-chap table {
+    @apply mb-4 w-full border-collapse text-sm;
+  }
+  .prose-chap th,
+  .prose-chap td {
+    @apply border border-ink-200 px-3 py-2 text-left;
+  }
+  /* Pin an in-page rail (filters, summaries, gallery) just below the site header, tracking it as it folds. */
+  .top-below-header {
+    top: calc(var(--chap-header-h, 187px) + 16px);
+  }
+  .max-h-below-header {
+    max-height: calc(100vh - var(--chap-header-h, 187px) - 32px);
+  }
+}
+
+/* Hide number input spinners for cleaner quantity fields */
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type="number"] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}
