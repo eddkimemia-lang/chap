@@ -163,7 +163,7 @@ export function organizationJsonLd() {
       {
         "@type": "ContactPoint",
         contactType: "customer support",
-        telephone: "+254712345678",
+        telephone: "+254729396174",
         email: "support@chap.co.ke",
         availableLanguage: ["en", "sw"],
         areaServed: "KE",
