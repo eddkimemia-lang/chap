@@ -14,3 +14,6 @@ prisma/migrations/dev.db*
 .vscode/launch.json
 /public/uploads/*
 !/public/uploads/.gitkeep
+
+.vercel
+.env*
