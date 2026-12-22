@@ -51,6 +51,7 @@ export const getActiveDealMap = cache(async (): Promise<Map<string, DealInfo>> =
   const now = new Date();
   const rows = await db.campaignProduct.findMany({
     where: { campaign: { active: true, startsAt: { lte: now }, endsAt: { gte: now } } },
+    relationLoadStrategy: "join",
     select: {
       productId: true,
       dealPriceCents: true,
@@ -309,7 +310,7 @@ export async function listProducts(params: ListingParams): Promise<ListingResult
     if (sort === "discount") scored.sort((a, b) => b.pct - a.pct);
     const total = scored.length;
     const pageIds = scored.slice((page - 1) * perPage, page * perPage).map((s) => s.id);
-    const rows = await db.product.findMany({ where: { id: { in: pageIds } }, include: cardInclude });
+    const rows = await db.product.findMany({ where: { id: { in: pageIds } }, include: cardInclude, relationLoadStrategy: "join" });
     const byId = new Map(rows.map((r) => [r.id, r]));
     const items = pageIds.map((id) => byId.get(id)).filter(Boolean).map((p) => toCard(p!, deals));
     return { items, total, page, pages: Math.max(1, Math.ceil(total / perPage)), didYouMean, categoryId: categoryIds?.[0] ?? null };
@@ -320,6 +321,7 @@ export async function listProducts(params: ListingParams): Promise<ListingResult
     db.product.findMany({
       where,
       include: cardInclude,
+      relationLoadStrategy: "join",
       orderBy: SORTS[sort] ?? SORTS.recommended,
       skip: (page - 1) * perPage,
       take: perPage,
@@ -359,6 +361,7 @@ export async function getBrandFacets(categorySlug?: string) {
       products: { some: { status: "ACTIVE", ...(categoryIds ? { categoryId: { in: categoryIds } } : {}) } },
     },
     orderBy: { name: "asc" },
+    relationLoadStrategy: "join",
     select: { name: true, slug: true, _count: { select: { products: { where: { status: "ACTIVE" } } } } },
   });
   return brands.map((b) => ({ name: b.name, slug: b.slug, count: b._count.products }));
@@ -371,6 +374,7 @@ export async function getDealProducts(limit = 12): Promise<{ items: ProductCard[
   const campaign = await db.campaign.findFirst({
     where: { active: true, startsAt: { lte: now }, endsAt: { gte: now } },
     orderBy: [{ homepagePriority: "desc" }, { endsAt: "asc" }],
+    relationLoadStrategy: "join",
     include: {
       products: {
         orderBy: { sortOrder: "asc" },
@@ -425,7 +429,7 @@ export async function getTrendingProducts(limit = 8): Promise<ProductCard[]> {
   if (ids.length === 0) return [];
 
   const [rows, deals] = await Promise.all([
-    db.product.findMany({ where: { id: { in: ids }, status: "ACTIVE" }, include: cardInclude }),
+    db.product.findMany({ where: { id: { in: ids }, status: "ACTIVE" }, include: cardInclude, relationLoadStrategy: "join" }),
     getActiveDealMap(),
   ]);
   const byId = new Map(rows.map((r) => [r.id, r]));
@@ -441,6 +445,7 @@ export async function getBestSellers(limit = 8): Promise<ProductCard[]> {
     orderBy: { salesCount: "desc" },
     take: limit,
     include: cardInclude,
+    relationLoadStrategy: "join",
   });
   const deals = await getActiveDealMap();
   return rows.map((p) => toCard(p, deals));
@@ -452,6 +457,7 @@ export async function getNewArrivals(limit = 8): Promise<ProductCard[]> {
     orderBy: { createdAt: "desc" },
     take: limit,
     include: cardInclude,
+    relationLoadStrategy: "join",
   });
   const deals = await getActiveDealMap();
   return rows.map((p) => toCard(p, deals));
@@ -465,6 +471,7 @@ export async function getProductsByCategorySlug(categorySlug: string, limit = 8,
     orderBy: sort === "new" ? [{ createdAt: "desc" }] : sort === "price" ? [{ priceCents: "asc" }] : [{ salesCount: "desc" }, { featured: "desc" }],
     take: limit,
     include: cardInclude,
+    relationLoadStrategy: "join",
   });
   const deals = await getActiveDealMap();
   return rows.map((p) => toCard(p, deals));
@@ -483,6 +490,7 @@ export async function getProductsByCategorySlugs(slugs: string[], limit = 8, sor
       orderBy: sort === "new" ? [{ createdAt: "desc" }] : [{ salesCount: "desc" }, { featured: "desc" }, { ratingAvg: "desc" }],
       take: limit,
       include: cardInclude,
+      relationLoadStrategy: "join",
     }),
     getActiveDealMap(),
   ]);
@@ -523,6 +531,7 @@ export async function getRecommendedProducts(userId: string | null, recentProduc
       orderBy: [{ ratingAvg: "desc" }, { salesCount: "desc" }],
       take: limit,
       include: cardInclude,
+      relationLoadStrategy: "join",
     });
     if (rows.length >= 4) return rows.map((p) => toCard(p, deals));
   }
@@ -531,13 +540,14 @@ export async function getRecommendedProducts(userId: string | null, recentProduc
     orderBy: [{ featured: "desc" }, { ratingAvg: "desc" }, { salesCount: "desc" }],
     take: limit,
     include: cardInclude,
+    relationLoadStrategy: "join",
   });
   return fallback.map((p) => toCard(p, deals));
 }
 
 export async function getProductsByIds(ids: string[]): Promise<ProductCard[]> {
   if (ids.length === 0) return [];
-  const rows = await db.product.findMany({ where: { id: { in: ids }, status: "ACTIVE" }, include: cardInclude });
+  const rows = await db.product.findMany({ where: { id: { in: ids }, status: "ACTIVE" }, include: cardInclude, relationLoadStrategy: "join" });
   const deals = await getActiveDealMap();
   const byId = new Map(rows.map((r) => [r.id, r]));
   return ids.map((id) => byId.get(id)).filter(Boolean).map((p) => toCard(p!, deals));
@@ -550,6 +560,7 @@ export const getCampaignBySlug = cache(async (slug: string) => {
   const [campaign, deals] = await Promise.all([
     db.campaign.findUnique({
       where: { slug },
+      relationLoadStrategy: "join",
       include: {
         products: {
           orderBy: { sortOrder: "asc" },
@@ -586,6 +597,7 @@ export async function getRunningCampaigns(limit = 6) {
     where: { active: true, endsAt: { gte: now } },
     orderBy: [{ homepagePriority: "desc" }, { endsAt: "asc" }],
     take: limit,
+    relationLoadStrategy: "join",
     select: { id: true, name: true, slug: true, headline: true, subheading: true, type: true, bannerUrl: true, startsAt: true, endsAt: true, _count: { select: { products: true } } },
   });
 }
@@ -602,6 +614,7 @@ export const getProductDetail = cache(async (slug: string) => {
   const [product, deals] = await Promise.all([
     db.product.findFirst({
       where: { slug, status: "ACTIVE" },
+      relationLoadStrategy: "join",
       include: {
         images: { orderBy: { sortOrder: "asc" } },
         variants: { where: { active: true }, orderBy: { sortOrder: "asc" } },
@@ -632,6 +645,7 @@ export const getProductDetail = cache(async (slug: string) => {
     db.bundle.findMany({
       where: { active: true, items: { some: { productId: product.id } } },
       include: { items: { orderBy: { sortOrder: "asc" }, include: { product: { include: cardInclude } } } },
+      relationLoadStrategy: "join",
       take: 3,
     }),
     fbtExplicit.length < 3
@@ -645,6 +659,7 @@ export const getProductDetail = cache(async (slug: string) => {
           orderBy: [{ salesCount: "desc" }],
           take: 4 - fbtExplicit.length,
           include: cardInclude,
+          relationLoadStrategy: "join",
         })
       : Promise.resolve([]),
     relatedExplicit.length < 4
@@ -658,6 +673,7 @@ export const getProductDetail = cache(async (slug: string) => {
           // Fetch a few extra rows so items already used for FBT can be filtered out in memory.
           take: 12,
           include: cardInclude,
+          relationLoadStrategy: "join",
         })
       : Promise.resolve([]),
     db.review.groupBy({

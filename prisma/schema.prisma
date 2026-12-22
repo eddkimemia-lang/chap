@@ -3,7 +3,8 @@
 // Money is stored as integer cents (KES × 100) to avoid floating point errors.
 
 generator client {
-  provider = "prisma-client-js"
+  provider        = "prisma-client-js"
+  previewFeatures = ["relationJoins"]
 }
 
 datasource db {

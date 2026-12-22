@@ -85,7 +85,7 @@ function cookieOptions() {
 
 async function loadCartByToken(token: string | undefined): Promise<CartWithItems | null> {
   if (!token) return null;
-  const cart = await db.cart.findUnique({ where: { token }, include: cartInclude });
+  const cart = await db.cart.findUnique({ where: { token }, include: cartInclude, relationLoadStrategy: "join" });
   if (!cart || cart.status !== "ACTIVE") return null;
   return cart;
 }
@@ -183,7 +183,11 @@ export async function getCartCount(): Promise<number> {
   const store = await cookies();
   const token = store.get(CART_COOKIE)?.value;
   if (!token) return 0;
-  const cart = await db.cart.findUnique({ where: { token }, select: { id: true, status: true, items: { select: { quantity: true } } } });
+  const cart = await db.cart.findUnique({
+    where: { token },
+    select: { id: true, status: true, items: { select: { quantity: true } } },
+    relationLoadStrategy: "join",
+  });
   if (!cart || cart.status !== "ACTIVE") return 0;
   return cart.items.reduce((s, i) => s + i.quantity, 0);
 }
