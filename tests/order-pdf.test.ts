@@ -59,6 +59,7 @@ describe("order document helpers", () => {
     expect(unpaid.paidInFull).toBe(false);
     expect(unpaid.statusLabel).toBe("NOT PAID");
     expect(unpaid.balanceCents).toBe(2_899_900);
+    expect(unpaid.mpesaTransactionCode).toBeNull();
 
     const paid = resolveOrderDocumentSummary(
       sampleOrder({
@@ -81,6 +82,7 @@ describe("order document helpers", () => {
     expect(paid.paidCents).toBe(2_899_900);
     expect(paid.balanceCents).toBe(0);
     expect(paid.reference).toBe("SJK1AB2CD3");
+    expect(paid.mpesaTransactionCode).toBe("SJK1AB2CD3");
     expect(paid.methodLabel).toBe("M-Pesa");
 
     const plan = sampleOrder({
@@ -216,6 +218,7 @@ describe("document email content", () => {
     expect(email.subject).toContain("receipt");
     expect(email.subject).toContain("PAID");
     expect(email.text).toContain("CHAP-Receipt-CHP-261222-ABC123-PAID.pdf");
+    expect(email.text).toContain("M-Pesa transaction code: SJK1AB2CD3");
     expect(email.html).toContain("https://chap-3ckk.vercel.app/logo/chaplogo.png");
     expect(email.html).toContain("SJK1AB2CD3");
     const unpaid = documentEmailContent({

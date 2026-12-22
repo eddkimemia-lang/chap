@@ -106,6 +106,8 @@ export type OrderDocumentSummary = {
   interestPct: number;
   methodLabel: string;
   reference: string | null;
+  /** M-Pesa / Lipa Mdogo Mdogo receipt number from the latest successful payment. */
+  mpesaTransactionCode: string | null;
   paidAt: Date | null;
   nextInstallment: OrderDocumentInstallment | null;
 };
@@ -262,6 +264,13 @@ export function resolveOrderDocumentSummary(order: OrderDocumentOrder): OrderDoc
 
   const nextInstallment = plan?.installments?.find((i) => i.status === "PENDING") ?? null;
 
+  // The M-Pesa receipt number (transaction code) from the most recent successful M-Pesa payment.
+  const latestMpesaPayment =
+    paidPayments.find(
+      (p) => (p.provider === "MPESA" || p.provider === "INSTALLMENT") && !!p.reference?.trim(),
+    ) ?? null;
+  const mpesaTransactionCode = latestMpesaPayment?.reference?.trim() ?? null;
+
   return {
     paidInFull,
     statusLabel: paidInFull ? "PAID" : "NOT PAID",
@@ -274,6 +283,7 @@ export function resolveOrderDocumentSummary(order: OrderDocumentOrder): OrderDoc
     interestPct: plan?.interestPct ?? 0,
     methodLabel,
     reference: latestPaid?.reference ?? null,
+    mpesaTransactionCode,
     paidAt,
     nextInstallment,
   };
@@ -290,7 +300,7 @@ export function orderDocumentFilename(orderNumber: string, type: OrderDocumentTy
 
 // ─── Drawing helpers ─────────────────────────────────────────────────────────
 
-type Fonts = { regular: PDFFont; bold: PDFFont; italic: PDFFont };
+type Fonts = { regular: PDFFont; bold: PDFFont; italic: PDFFont; mono: PDFFont };
 type Ctx = {
   doc: PDFDocument;
   fonts: Fonts;
@@ -479,10 +489,11 @@ function drawInfoCards(
   type: OrderDocumentType,
   summary: OrderDocumentSummary,
   issuedAt: Date,
-) {
+): number {
   const { fonts } = ctx;
   const top = 146;
-  const h = 122;
+  const hasMpesaCode = !!summary.mpesaTransactionCode;
+  const h = 122 + (hasMpesaCode ? 16 : 0);
   const rightW = 216;
   const leftW = CONTENT_W - rightW - 14;
 
@@ -515,6 +526,9 @@ function drawInfoCards(
     ["Issue date", pdfDate(issuedAt)],
     ["Status", summary.statusLabel, summary.paidInFull ? C.green : C.red],
     ["Payment method", summary.methodLabel],
+    ...(hasMpesaCode
+      ? ([["M-Pesa transaction code", summary.mpesaTransactionCode!, C.green]] as [string, string, RGB?][])
+      : []),
     [summary.paidInFull ? "Paid on" : "Payment due", summary.paidInFull ? pdfDate(summary.paidAt) : pdfKes(summary.balanceCents)],
   ];
   const valueMaxW = rightW - 98;
@@ -528,6 +542,7 @@ function drawInfoCards(
       align: "right",
     });
   });
+  return top + h;
 }
 
 const COL = {
@@ -665,24 +680,29 @@ function drawTotalsColumn(
   });
 
   let cursor = top;
-  for (const row of rows) {
+  for (let i = 0; i < rows.length; i++) {
+    const row = rows[i];
     if (row.rule) {
-      rect(page, x, cursor - 5, width, 0.7, C.line);
+      // Leave clear air below the previous row's descenders before drawing the divider.
+      cursor += 4;
+      rect(page, x, cursor, width, 0.7, C.line);
+      cursor += 8;
+    } else if (i > 0) {
       cursor += 4;
     }
-    cursor += 14;
-    text(page, fonts, fitText(row.label, row.bold ? fonts.bold : fonts.regular, 8.3, labelCol), x, cursor, {
+    const baseline = cursor + 12;
+    text(page, fonts, fitText(row.label, row.bold ? fonts.bold : fonts.regular, 8.3, labelCol), x, baseline, {
       size: 8.3,
       font: row.bold ? fonts.bold : fonts.regular,
       color: row.color ?? C.inkSoft,
     });
-    text(page, fonts, row.value, right, cursor, {
+    text(page, fonts, row.value, right, baseline, {
       size: 8.3,
       font: row.bold ? fonts.bold : fonts.regular,
       color: row.valueColor ?? C.ink,
       align: "right",
     });
-    cursor += 3.5;
+    cursor = baseline + 2;
   }
 
   cursor += 7;
@@ -723,9 +743,9 @@ function drawStatusBox(
         : "This order has been paid in full. Thank you for shopping with CHAP!",
     );
     if (summary.paidAt || summary.methodLabel) {
-      details.push(
-        `Paid ${pdfDate(summary.paidAt)} via ${summary.methodLabel}${summary.reference ? ` · Ref ${summary.reference}` : ""}.`,
-      );
+      const refSuffix =
+        !summary.mpesaTransactionCode && summary.reference ? ` · Ref ${summary.reference}` : "";
+      details.push(`Paid ${pdfDate(summary.paidAt)} via ${summary.methodLabel}${refSuffix}.`);
     }
     if (order.paymentStatus === "PARTIALLY_REFUNDED") details.push("Note: this order was partially refunded.");
     if (order.paymentStatus === "REFUNDED") details.push("Note: this order was refunded.");
@@ -751,9 +771,14 @@ function drawStatusBox(
   const detailLines = details.flatMap((d) => wrapText(d, fonts.regular, 8, innerW, 3));
   const plan = order.installmentPlan;
   const showProgress = !!plan;
+  const showCode = !!summary.mpesaTransactionCode;
   const progressPct =
     plan && summary.totalPayableCents > 0 ? Math.min(100, Math.round((summary.paidCents / summary.totalPayableCents) * 100)) : 0;
-  const boxH = 54 + detailLines.length * 11.5 + (showProgress ? 21 : 0) + 10;
+  const baseTop = top + 54 + detailLines.length * 11.5;
+  const codeTop = baseTop + 4;
+  const codeH = 30;
+  const barTop = showCode ? codeTop + codeH + 9 : baseTop + 5;
+  const boxH = 54 + detailLines.length * 11.5 + (showCode ? 38 : 0) + (showProgress ? 21 : 0) + 10;
 
   card(page, x, top, width, boxH, bg, border);
   rect(page, x, top, 4, boxH, color);
@@ -768,8 +793,24 @@ function drawStatusBox(
     });
   });
 
+  if (showCode) {
+    card(page, x + 14, codeTop, innerW, codeH, C.white, border);
+    text(
+      page,
+      fonts,
+      paid ? "M-PESA TRANSACTION CODE" : "LATEST M-PESA TRANSACTION CODE",
+      x + 22,
+      codeTop + 11,
+      { size: 6.5, font: fonts.bold, color: C.muted },
+    );
+    text(page, fonts, summary.mpesaTransactionCode!, x + 22, codeTop + 24, {
+      size: 11.5,
+      font: fonts.mono,
+      color: C.ink,
+    });
+  }
+
   if (showProgress) {
-    const barTop = top + 54 + detailLines.length * 11.5 + 5;
     rect(page, x + 14, barTop, innerW, 5, C.white, { borderColor: border, borderWidth: 0.5 });
     const fillW = Math.max(0, (innerW * progressPct) / 100);
     if (fillW > 0) rect(page, x + 14, barTop, fillW, 5, color);
@@ -842,6 +883,7 @@ export async function buildOrderDocumentPdf(input: {
     regular: await doc.embedFont(StandardFonts.Helvetica),
     bold: await doc.embedFont(StandardFonts.HelveticaBold),
     italic: await doc.embedFont(StandardFonts.HelveticaOblique),
+    mono: await doc.embedFont(StandardFonts.CourierBold),
   };
   const logo = await doc.embedPng(Buffer.from(CHAP_LOGO_PNG_BASE64, "base64"));
   const ctx: Ctx = { doc, fonts, logo, pages: [] };
@@ -860,10 +902,10 @@ export async function buildOrderDocumentPdf(input: {
   ctx.pages.push(firstPage);
   drawWatermark(firstPage, fonts, summary.statusLabel, summary.paidInFull ? C.green : C.red);
   drawFirstPageHeader(ctx, firstPage, order, type, summary, generatedAt);
-  drawInfoCards(ctx, firstPage, order, type, summary, generatedAt);
+  const infoBottom = drawInfoCards(ctx, firstPage, order, type, summary, generatedAt);
 
   let page = firstPage;
-  let rowTop = drawTableHeader(ctx, firstPage, 286);
+  let rowTop = drawTableHeader(ctx, firstPage, infoBottom + 18);
 
   for (let index = 0; index < order.items.length; index++) {
     const item = order.items[index];

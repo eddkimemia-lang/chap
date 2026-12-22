@@ -35,7 +35,7 @@ export function documentEmailContent(input: {
   const subject = `Your CHAP ${label.toLowerCase()} for order ${order.orderNumber} — ${status}`;
   const name = order.customerName?.trim() || "there";
   const paymentLine = paid
-    ? `Payment received in full${summary.reference ? ` (Ref ${summary.reference})` : ""}.`
+    ? `Payment received in full${summary.mpesaTransactionCode ? ` · M-Pesa transaction code ${summary.mpesaTransactionCode}` : summary.reference ? ` (Ref ${summary.reference})` : ""}.`
     : `Balance due: ${formatKES(summary.balanceCents)}.${
         type === "invoice"
           ? ` Pay securely via M-Pesa STK Push at ${site}/checkout/pay/${order.orderNumber}.`
@@ -57,6 +57,7 @@ export function documentEmailContent(input: {
       : []),
     `Amount paid: ${formatKES(summary.paidCents)}`,
     `Balance due: ${formatKES(summary.balanceCents)}`,
+    ...(summary.mpesaTransactionCode ? [`M-Pesa transaction code: ${summary.mpesaTransactionCode}`] : []),
     paymentLine,
     "",
     `Attachment: ${filename}`,
@@ -140,6 +141,7 @@ export function documentEmailContent(input: {
                       ? summaryRow("Balance due", formatKES(0), { color: "#057A55" })
                       : summaryRow("Balance due", formatKES(summary.balanceCents), { color: "#B91C1C", strong: true })
                   }
+                  ${summary.mpesaTransactionCode ? summaryRow("M-Pesa transaction code", summary.mpesaTransactionCode, { color: "#057A55", strong: true }) : ""}
                 </table>
               </div>
               <div style="margin-top:14px;padding:13px 16px;border-radius:10px;background:${badgeBg};border:1px solid ${badgeBorder};color:#334155;font-size:13px;line-height:1.6;">
