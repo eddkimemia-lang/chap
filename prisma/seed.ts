@@ -929,14 +929,6 @@ async function main() {
   // ── FAQs, blog, content pages, banners ──────────────────────────────────────
   await db.fAQ.createMany({ data: FAQS.map((f) => ({ ...f, active: true })) });
 
-const BLOG_COVER: Record<string, string> = {
-  "best-laptops-under-70000-in-kenya": "/banners/blog-laptops.jpg",
-  "how-to-pay-with-mpesa-on-chap": "/banners/blog-mpesa.jpg",
-  "smartphone-buying-guide-kenya-under-30000": "/banners/blog-phones.jpg",
-  "how-reseller-programme-works": "/banners/blog-reseller.jpg",
-  "draft-home-office-setup-guide": "/banners/blog-home-office.jpg",
-};
-
   for (const b of BLOG_POSTS) {
     await db.blogPost.create({
       data: {
@@ -944,11 +936,17 @@ const BLOG_COVER: Record<string, string> = {
         slug: b.slug,
         excerpt: b.excerpt,
         body: b.body,
-        coverUrl: BLOG_COVER[b.slug] ?? "/banners/blog-default.svg",
+        coverUrl: b.coverUrl,
         status: b.status,
         publishedAt: b.status === "published" ? daysAgo(b.daysAgo) : null,
         seoTitle: b.title,
         seoDescription: b.excerpt,
+        seoKeywords: b.seoKeywords,
+        featured: b.featured,
+        ctaTitle: b.ctaTitle,
+        ctaText: b.ctaText,
+        ctaButtonLabel: b.ctaButtonLabel,
+        ctaUrl: b.ctaUrl,
         authorId: admin.id,
         createdAt: daysAgo(b.daysAgo + 1),
         updatedAt: daysAgo(b.daysAgo),

@@ -89,10 +89,13 @@
     @apply text-[15px] leading-7 text-ink-700;
   }
   .prose-chap h2 {
-    @apply mb-3 mt-8 text-xl font-extrabold text-ink-900;
+    @apply mb-3 mt-8 text-xl font-extrabold tracking-tight text-ink-900;
   }
   .prose-chap h3 {
-    @apply mb-2 mt-6 text-lg font-bold text-ink-900;
+    @apply mb-2 mt-6 text-lg font-bold tracking-tight text-ink-900;
+  }
+  .prose-chap h4 {
+    @apply mb-2 mt-5 text-base font-bold text-ink-900;
   }
   .prose-chap p {
     @apply mb-4;
@@ -103,11 +106,55 @@
   .prose-chap ol {
     @apply mb-4 list-decimal space-y-1.5 pl-5;
   }
+  .prose-chap li > p {
+    @apply mb-1;
+  }
   .prose-chap a {
     @apply font-medium text-brand-600 underline underline-offset-2 hover:text-brand-700;
   }
   .prose-chap strong {
     @apply font-semibold text-ink-900;
+  }
+  .prose-chap em {
+    @apply italic;
+  }
+  .prose-chap u {
+    @apply underline underline-offset-2;
+  }
+  .prose-chap s {
+    @apply line-through;
+  }
+  .prose-chap blockquote {
+    @apply my-5 rounded-r-xl border-l-4 border-brand-500 bg-brand-50/60 px-4 py-3 text-sm font-medium text-ink-700;
+  }
+  .prose-chap blockquote p {
+    @apply mb-0;
+  }
+  .prose-chap code {
+    @apply rounded bg-ink-100 px-1.5 py-0.5 text-[13px] font-semibold text-ink-800;
+  }
+  .prose-chap pre {
+    @apply mb-4 overflow-x-auto rounded-xl bg-ink-950 p-4 text-sm text-ink-50;
+  }
+  .prose-chap pre code {
+    @apply bg-transparent p-0 text-inherit;
+  }
+  .prose-chap hr {
+    @apply my-8 border-ink-200;
+  }
+  .prose-chap > :first-child {
+    @apply mt-0;
+  }
+  .prose-chap > :last-child {
+    @apply mb-0;
+  }
+  .rich-editor:empty::before {
+    content: attr(data-placeholder);
+    color: rgb(148 163 184);
+    pointer-events: none;
+  }
+  .rich-editor:focus {
+    outline: none;
   }
   .prose-chap table {
     @apply mb-4 w-full border-collapse text-sm;
@@ -122,6 +169,21 @@
   }
   .max-h-below-header {
     max-height: calc(100vh - var(--chap-header-h, 187px) - 32px);
+  }
+  /* Sticky right-hand sidebar (blog, buying guides and static content pages). */
+  .sidebar-rail {
+    @apply space-y-4;
+  }
+  @media (min-width: 1024px) {
+    .sidebar-rail {
+      position: sticky;
+      top: calc(var(--chap-header-h, 187px) + 16px);
+      max-height: calc(100vh - var(--chap-header-h, 187px) - 32px);
+      overflow-y: auto;
+      align-self: flex-start;
+      padding-right: 4px;
+      scrollbar-width: thin;
+    }
   }
 }
 

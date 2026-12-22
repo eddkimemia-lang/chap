@@ -119,7 +119,7 @@ function parseBlocks(markdown: string): Block[] {
 }
 
 /** Lightweight, dependency-free renderer for the simple markdown used in blog posts and content pages. */
-export function SimpleMarkdown({ content, className = "pred-chap" }: { content: string; className?: string }) {
+export function SimpleMarkdown({ content, className = "prose-chap" }: { content: string; className?: string }) {
   const blocks = parseBlocks(content);
   return (
     <div className={className}>

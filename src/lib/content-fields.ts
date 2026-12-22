@@ -10,6 +10,12 @@ export type BlogPostValues = {
   status?: string;
   seoTitle?: string | null;
   seoDescription?: string | null;
+  seoKeywords?: string | null;
+  featured?: boolean;
+  ctaTitle?: string | null;
+  ctaText?: string | null;
+  ctaButtonLabel?: string | null;
+  ctaUrl?: string | null;
 };
 
 export function blogPostFields(post?: BlogPostValues): SchemaField[] {
@@ -17,8 +23,23 @@ export function blogPostFields(post?: BlogPostValues): SchemaField[] {
   const fields: SchemaField[] = [];
   if (p.id) fields.push({ name: "id", type: "hidden", defaultValue: p.id });
   fields.push(
-    { name: "title", label: "Article title", type: "text", required: true, defaultValue: p.title ?? "", placeholder: "e.g. Best Laptops Under KES 60,000 in Kenya (2026 Buyer's Guide)", full: true },
-    { name: "slug", label: "URL slug", type: "text", defaultValue: p.slug ?? "", placeholder: "auto-generated from the title", hint: "Public URL is /blog/{slug}" },
+    {
+      name: "title",
+      label: "Article title",
+      type: "text",
+      required: true,
+      defaultValue: p.title ?? "",
+      placeholder: "e.g. Best Laptops Under KES 70,000 in Kenya (2026 Buyer's Guide)",
+      full: true,
+    },
+    {
+      name: "slug",
+      label: "URL slug",
+      type: "text",
+      defaultValue: p.slug ?? "",
+      placeholder: "auto-generated from the title",
+      hint: "Public URL is /blog/{slug}",
+    },
     {
       name: "status",
       label: "Status",
@@ -29,19 +50,100 @@ export function blogPostFields(post?: BlogPostValues): SchemaField[] {
         { value: "published", label: "Published" },
       ],
     },
-    { name: "coverUrl", label: "Cover image URL", type: "text", defaultValue: p.coverUrl ?? "", placeholder: "/blog/… or https://…" },
-    { name: "excerpt", label: "Excerpt / summary", type: "textarea", required: true, rows: 2, defaultValue: p.excerpt ?? "", placeholder: "1–2 sentences shown on the blog index and search results", hint: "At least 10 characters" },
+    {
+      name: "coverUrl",
+      label: "Featured image",
+      type: "images",
+      single: true,
+      full: true,
+      defaultValue: p.coverUrl ?? "",
+      hint: "Upload a landscape (16:9) image or paste an image URL. Used on /blog, the article hero, share previews and sidebars.",
+    },
+    {
+      name: "excerpt",
+      label: "Excerpt / summary",
+      type: "textarea",
+      required: true,
+      rows: 2,
+      defaultValue: p.excerpt ?? "",
+      placeholder: "1–2 sentences shown on the blog index, search results and social cards",
+      hint: "At least 10 characters. Aim for 120–160 characters for the best search snippet.",
+    },
     {
       name: "body",
       label: "Article body",
-      type: "textarea",
+      type: "richtext",
       required: true,
-      rows: 14,
       defaultValue: p.body ?? "",
-      hint: "Formatting: “## Heading” for section headings, “- item” or “1. item” for lists, “> quote” for callouts, **bold** and *italic*. Leave a blank line between paragraphs.",
+      placeholder: "Start writing your buying guide…",
+      hint: "Use the toolbar to format headings, bold/italic, lists, quotes and links. Published articles must be over 500 words. Paste text as plain text; links starting with / point to pages on CHAP.",
     },
-    { name: "seoTitle", label: "SEO title", type: "text", defaultValue: p.seoTitle ?? "", placeholder: "Optional — defaults to the article title" },
-    { name: "seoDescription", label: "SEO description", type: "textarea", rows: 2, defaultValue: p.seoDescription ?? "", placeholder: "Optional — ~150 characters for Google results" },
+    {
+      name: "seoTitle",
+      label: "SEO title",
+      type: "text",
+      defaultValue: p.seoTitle ?? "",
+      placeholder: "Optional — defaults to the article title",
+      hint: "Recommended 50–60 characters. Shown in Google results and browser tabs.",
+    },
+    {
+      name: "seoDescription",
+      label: "SEO meta description",
+      type: "textarea",
+      rows: 2,
+      defaultValue: p.seoDescription ?? "",
+      placeholder: "Optional — defaults to the excerpt",
+      hint: "Recommended 120–160 characters. Appears below the title in search results.",
+    },
+    {
+      name: "seoKeywords",
+      label: "Focus keywords / tags",
+      type: "text",
+      full: true,
+      defaultValue: p.seoKeywords ?? "",
+      placeholder: "e.g. best laptops Kenya, buy laptop M-Pesa, Lipa Mdogo Mdogo",
+      hint: "Comma-separated (up to 12). Used for meta keywords, article tags and structured data.",
+    },
+    {
+      name: "featured",
+      label: "Feature this guide",
+      type: "checkbox",
+      defaultValue: p.featured ?? false,
+      hint: "Pin as the featured guide at the top of /blog. Featuring a guide un-features the previous one.",
+    },
+    {
+      name: "ctaTitle",
+      label: "Marketing CTA heading",
+      type: "text",
+      defaultValue: p.ctaTitle ?? "",
+      placeholder: "e.g. Ready for a faster laptop?",
+      hint: "Leave blank for the default Super Deals callout.",
+    },
+    {
+      name: "ctaButtonLabel",
+      label: "CTA button label",
+      type: "text",
+      defaultValue: p.ctaButtonLabel ?? "",
+      placeholder: "Shop laptops",
+    },
+    {
+      name: "ctaText",
+      label: "Marketing CTA text",
+      type: "textarea",
+      rows: 2,
+      full: true,
+      defaultValue: p.ctaText ?? "",
+      placeholder: "1–2 sentences inviting readers to shop",
+    },
+    {
+      name: "ctaUrl",
+      label: "CTA button URL",
+      type: "text",
+      full: true,
+      defaultValue: p.ctaUrl ?? "",
+      placeholder: "/category/laptops-computers",
+      hint: "Internal path such as /deals or a full https:// link. When set, the article shows this marketing callout.",
+    },
   );
   return fields;
 }
@@ -88,11 +190,11 @@ export function contentPageFields(page?: ContentPageValues): SchemaField[] {
     {
       name: "body",
       label: "Page content",
-      type: "textarea",
+      type: "richtext",
       required: true,
-      rows: 14,
       defaultValue: p.body ?? "",
-      hint: "Same formatting as blog posts: ## headings, - lists, > callouts, **bold**, blank line between paragraphs.",
+      placeholder: "Write the page content…",
+      hint: "Use the toolbar for headings, lists, quotes, links and emphasis. Restored to a built-in fallback if deleted (for built-in slugs).",
     },
     { name: "seoTitle", label: "SEO title", type: "text", defaultValue: p.seoTitle ?? "" },
     { name: "seoDescription", label: "SEO description", type: "textarea", rows: 2, defaultValue: p.seoDescription ?? "" },

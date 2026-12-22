@@ -6,6 +6,7 @@ import { Field } from "./Form";
 import { SubmitButton } from "./SubmitButton";
 import { ImageUploader } from "./ImageUploader";
 import { PasswordInput } from "./PasswordInput";
+import { RichTextEditor } from "./RichTextEditor";
 import type { ActionState } from "@/lib/form";
 import type { ButtonSize, ButtonVariant } from "./Button";
 import { cn } from "@/lib/utils";
@@ -13,7 +14,7 @@ import { cn } from "@/lib/utils";
 export type SchemaField = {
   name: string;
   label?: string;
-  type: "text" | "email" | "tel" | "password" | "number" | "textarea" | "select" | "checkbox" | "hidden" | "datetime-local" | "date" | "url" | "images";
+  type: "text" | "email" | "tel" | "password" | "number" | "textarea" | "richtext" | "select" | "checkbox" | "hidden" | "datetime-local" | "date" | "url" | "images";
   defaultValue?: string | number | boolean | null;
   options?: { value: string; label: string }[];
   placeholder?: string;
@@ -91,7 +92,7 @@ export function SchemaForm({
           if (f.type === "hidden") {
             return <input key={f.name} type="hidden" name={f.name} value={f.defaultValue === null || f.defaultValue === undefined ? "" : String(f.defaultValue)} />;
           }
-          const span = columns === 2 && (f.full || f.type === "textarea" || f.type === "images") ? "sm:col-span-2" : "";
+          const span = columns === 2 && (f.full || f.type === "textarea" || f.type === "richtext" || f.type === "images") ? "sm:col-span-2" : "";
           const id = `f-${f.name}-${f.label ? f.label.replace(/\W+/g, "").slice(0, 8) : ""}`;
           const def = f.defaultValue === null || f.defaultValue === undefined ? undefined : String(f.defaultValue);
 
@@ -106,6 +107,21 @@ export function SchemaForm({
                   single={f.single ?? false}
                   maxImages={f.maxImages ?? 8}
                   disabled={f.disabled}
+                />
+              </div>
+            );
+          }
+
+          if (f.type === "richtext") {
+            return (
+              <div key={f.name} className={span}>
+                <RichTextEditor
+                  name={f.name}
+                  label={f.label ?? "Content"}
+                  hint={f.hint}
+                  defaultValue={def ?? ""}
+                  required={f.required}
+                  placeholder={f.placeholder}
                 />
               </div>
             );

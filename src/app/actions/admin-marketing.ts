@@ -8,6 +8,7 @@ import { hashPassword, requireRole, STAFF_ROLES, type SessionUser } from "@/lib/
 import { logAudit } from "@/lib/audit";
 import { getSettings, updateSettings, type StoreSettings } from "@/lib/settings";
 import { formatKES } from "@/lib/money";
+import { countWords, isRichHtml, markdownToHtml, sanitizeKeywordList, sanitizeRichHtml } from "@/lib/rich-text";
 import { slugify, randomCode, normalizeKenyanPhone } from "@/lib/utils";
 import { normalizeWhatsAppNumber } from "@/lib/whatsapp";
 import type { ActionState } from "@/lib/form";
@@ -617,41 +618,95 @@ async function uniquePostSlug(base: string, excludeId?: string): Promise<string>
   return `${root}-${randomCode(6).toLowerCase()}`;
 }
 
+function normalizeRichBody(raw: string): string {
+  const trimmed = raw.trim();
+  if (!trimmed) return "";
+  return sanitizeRichHtml(isRichHtml(trimmed) ? trimmed : markdownToHtml(trimmed));
+}
+
 export async function saveBlogPostAction(_prev: ActionState, fd: FormData): Promise<ActionState> {
   const user = await requireRole(ROLES.content);
   const id = optStr(fd, "id");
   const title = str(fd, "title");
   const excerpt = str(fd, "excerpt");
-  const body = str(fd, "body");
+  const body = normalizeRichBody(String(fd.get("body") ?? ""));
   const status = str(fd, "status") === "published" ? "published" : "draft";
+  const coverUrl = optStr(fd, "coverUrl");
+  const seoTitle = optStr(fd, "seoTitle");
+  const seoDescription = optStr(fd, "seoDescription");
+  const seoKeywords = sanitizeKeywordList(str(fd, "seoKeywords"));
+  const featured = bool(fd, "featured");
+  const ctaTitle = optStr(fd, "ctaTitle");
+  const ctaText = optStr(fd, "ctaText");
+  const ctaButtonLabel = optStr(fd, "ctaButtonLabel");
+  const ctaUrl = optStr(fd, "ctaUrl");
+
   if (title.length < 5) return { ok: false, message: "Enter a title (at least 5 characters)" };
   if (excerpt.length < 10) return { ok: false, message: "Enter a short excerpt (at least 10 characters)" };
-  if (body.length < 50) return { ok: false, message: "Write the article body (at least 50 characters)" };
+  const words = countWords(body);
+  if (words < 3) return { ok: false, message: "Write the article body using the rich-text editor" };
+  if (status === "published" && words <= 500) {
+    return { ok: false, message: `Published articles must be over 500 words (currently ${words}). Expand the article or keep it as a draft.` };
+  }
+  if (status === "published" && !coverUrl) {
+    return { ok: false, message: "Upload or add a featured image before publishing this article" };
+  }
+  if (seoTitle && seoTitle.length > 80) return { ok: false, message: "Keep the SEO title within 80 characters" };
+  if (seoDescription && seoDescription.length > 220) return { ok: false, message: "Keep the SEO description within 220 characters" };
+  if (ctaUrl && !/^(https?:\/\/|\/(?!\/)|#|mailto:|tel:)/i.test(ctaUrl)) {
+    return { ok: false, message: "CTA URL must start with / (internal page) or https://" };
+  }
 
   const data = {
     title,
     excerpt,
     body,
-    coverUrl: optStr(fd, "coverUrl"),
+    coverUrl,
     status,
-    seoTitle: optStr(fd, "seoTitle"),
-    seoDescription: optStr(fd, "seoDescription"),
+    seoTitle,
+    seoDescription,
+    seoKeywords,
+    featured,
+    ctaTitle,
+    ctaText,
+    ctaButtonLabel,
+    ctaUrl,
   };
 
   if (id) {
-    const existing = await db.blogPost.findUnique({ where: { id }, select: { id: true, publishedAt: true } });
+    const existing = await db.blogPost.findUnique({ where: { id }, select: { id: true, slug: true, publishedAt: true } });
     if (!existing) return { ok: false, message: "Post not found" };
+    const requestedSlug = slugify(str(fd, "slug") || existing.slug) || existing.slug;
+    if (requestedSlug !== existing.slug) {
+      const clash = await db.blogPost.findUnique({ where: { slug: requestedSlug }, select: { id: true } });
+      if (clash && clash.id !== id) return { ok: false, message: `The URL slug "/blog/${requestedSlug}" is already in use` };
+    }
     await db.blogPost.update({
       where: { id },
-      data: { ...data, ...(status === "published" && !existing.publishedAt ? { publishedAt: new Date() } : {}) },
+      data: {
+        ...data,
+        slug: requestedSlug,
+        ...(status === "published" && !existing.publishedAt ? { publishedAt: new Date() } : {}),
+      },
     });
-    await logAudit({ actor: actorOf(user), action: "blog.updated", entity: "BlogPost", entityId: id, meta: { title, status } });
+    if (featured) {
+      await db.blogPost.updateMany({ where: { featured: true, id: { not: id } }, data: { featured: false } });
+    }
+    await logAudit({ actor: actorOf(user), action: "blog.updated", entity: "BlogPost", entityId: id, meta: { title, slug: requestedSlug, status, words } });
   } else {
     const slug = await uniquePostSlug(str(fd, "slug") || title);
     const created = await db.blogPost.create({
-      data: { ...data, slug, authorId: user.id, ...(status === "published" ? { publishedAt: new Date() } : {}) },
+      data: {
+        ...data,
+        slug,
+        authorId: user.id,
+        ...(status === "published" ? { publishedAt: new Date() } : {}),
+      },
     });
-    await logAudit({ actor: actorOf(user), action: "blog.created", entity: "BlogPost", entityId: created.id, meta: { title, status } });
+    if (featured) {
+      await db.blogPost.updateMany({ where: { featured: true, id: { not: created.id } }, data: { featured: false } });
+    }
+    await logAudit({ actor: actorOf(user), action: "blog.created", entity: "BlogPost", entityId: created.id, meta: { title, slug, status, words } });
   }
   touch();
   return { ok: true, message: status === "published" ? "Article saved and published" : "Draft saved" };
@@ -708,10 +763,10 @@ export async function saveContentPageAction(_prev: ActionState, fd: FormData): P
   const id = optStr(fd, "id");
   const title = str(fd, "title");
   const slug = slugify(str(fd, "slug"));
-  const body = str(fd, "body");
+  const body = normalizeRichBody(String(fd.get("body") ?? ""));
   if (title.length < 2) return { ok: false, message: "Enter a page title" };
   if (!slug) return { ok: false, message: "Enter a URL slug (letters, numbers and dashes)" };
-  if (body.length < 20) return { ok: false, message: "Enter the page content" };
+  if (countWords(body) < 3) return { ok: false, message: "Enter the page content using the rich-text editor" };
   const data = { title, slug, body, seoTitle: optStr(fd, "seoTitle"), seoDescription: optStr(fd, "seoDescription") };
 
   const clash = await db.contentPage.findUnique({ where: { slug }, select: { id: true } });

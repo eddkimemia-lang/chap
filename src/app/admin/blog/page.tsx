@@ -1,8 +1,9 @@
 import Link from "next/link";
-import { ExternalLink, FileText, PlusCircle } from "lucide-react";
+import { ExternalLink, FileText, PlusCircle, Star } from "lucide-react";
 import { requireRole, STAFF_ROLES } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { formatDate, cn } from "@/lib/utils";
+import { countWords, readingMinutes } from "@/lib/rich-text";
 import { deleteBlogPostAction } from "@/app/actions/admin-marketing";
 import { PageHeader, EmptyState } from "@/components/ui/Misc";
 import { Badge } from "@/components/ui/Badge";
@@ -34,7 +35,7 @@ export default async function AdminBlogPage({ searchParams }: Props) {
     <div className="space-y-5">
       <PageHeader
         title="Blog & buying guides"
-        description="SEO content that brings organic shoppers to CHAP: buying guides, comparisons, deal announcements and advice. Published posts appear on /blog."
+        description="SEO-rich articles that bring organic shoppers to CHAP. Published posts need a featured image and over 500 words; feature a guide to pin it at the top of /blog."
         actions={
           <Link href="/admin/blog/new" className={buttonClasses("primary", "sm")}>
             <PlusCircle className="h-4 w-4" /> New article
@@ -87,11 +88,32 @@ export default async function AdminBlogPage({ searchParams }: Props) {
                 {posts.map((p) => (
                   <tr key={p.id} className="hover:bg-ink-50/40">
                     <td className="px-5 py-3">
-                      <Link href={`/admin/blog/${p.id}`} className="font-bold text-ink-900 hover:text-brand-600">
-                        {p.title}
-                      </Link>
-                      <p className="line-clamp-1 text-xs text-ink-500">{p.excerpt}</p>
-                      <p className="font-mono text-[10px] text-ink-400">/blog/{p.slug}</p>
+                      <div className="flex items-start gap-3">
+                        <span className="hidden h-14 w-20 shrink-0 overflow-hidden rounded-lg border border-ink-100 bg-ink-50 sm:block">
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img
+                            src={p.coverUrl ?? "/banners/blog-default.svg"}
+                            alt=""
+                            className="h-full w-full object-cover"
+                          />
+                        </span>
+                        <div className="min-w-0">
+                          <Link href={`/admin/blog/${p.id}`} className="font-bold text-ink-900 hover:text-brand-600">
+                            {p.title}
+                          </Link>
+                          <p className="line-clamp-1 text-xs text-ink-500">{p.excerpt}</p>
+                          <p className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 font-mono text-[10px] text-ink-400">
+                            <span>/blog/{p.slug}</span>
+                            <span>· {countWords(p.body)} words</span>
+                            <span>· {readingMinutes(p.body)} min read</span>
+                            {p.featured && (
+                              <span className="inline-flex items-center gap-0.5 rounded bg-sun-50 px-1.5 py-0.5 font-sans text-[9px] font-extrabold uppercase tracking-wide text-sun-700">
+                                <Star className="h-2.5 w-2.5 fill-current" /> Featured
+                              </span>
+                            )}
+                          </p>
+                        </div>
+                      </div>
                     </td>
                     <td className="px-3 py-3">
                       <Badge tone={p.status === "published" ? "success" : "warning"}>{p.status === "published" ? "Published" : "Draft"}</Badge>

@@ -4,7 +4,7 @@ import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { Check, Loader2, Plus, ShoppingCart } from "lucide-react";
-import { addToCartAction } from "@/app/actions/cart";
+import { addItemsToCartAction } from "@/app/actions/cart";
 import { formatKES } from "@/lib/money";
 import { cn } from "@/lib/utils";
 import { buttonClasses } from "@/components/ui/Button";
@@ -44,25 +44,20 @@ export function FrequentlyBoughtTogether({ main, addons }: { main: FbtItem; addo
   };
 
   const addAll = () => {
-    if (count === 0) return;
+    if (count === 0 || pending) return;
     setMsg(null);
     startTransition(async () => {
-      const targets: { id: string; qty: number }[] = [];
-      if (mainSelectable) targets.push({ id: main.id, qty: 1 });
-      for (const a of chosenAddons) targets.push({ id: a.id, qty: 1 });
-      let okCount = 0;
-      let lastError = "";
-      for (const t of targets) {
-        const res = await addToCartAction(t.id, null, t.qty);
-        if (res.ok) okCount++;
-        else lastError = res.message;
+      const targets: { productId: string; quantity: number }[] = [];
+      if (mainSelectable) targets.push({ productId: main.id, quantity: 1 });
+      for (const a of chosenAddons) targets.push({ productId: a.id, quantity: 1 });
+      let res: Awaited<ReturnType<typeof addItemsToCartAction>>;
+      try {
+        res = await addItemsToCartAction(targets);
+      } catch {
+        res = { ok: false, message: "Could not add items to cart. Please try again." };
       }
-      if (okCount > 0) {
-        setMsg({ ok: true, text: `${okCount} item${okCount > 1 ? "s" : ""} added to cart` });
-        router.refresh();
-      } else {
-        setMsg({ ok: false, text: lastError || "Could not add items to cart" });
-      }
+      setMsg({ ok: res.ok, text: res.message || (res.ok ? "Items added to cart" : "Could not add items to cart") });
+      if (res.ok) router.refresh();
     });
   };
 

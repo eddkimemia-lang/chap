@@ -2,6 +2,7 @@ import "server-only";
 import { cache } from "react";
 import { randomBytes } from "node:crypto";
 import { cookies } from "next/headers";
+import { after } from "next/server";
 import type { Prisma } from "@prisma/client";
 import { db } from "@/lib/db";
 import { CART_COOKIE, getSessionUser } from "@/lib/auth";
@@ -229,10 +230,25 @@ async function getTokenCart(): Promise<{ id: string; token: string } | null> {
 
 export async function addItemToCart(productId: string, variantId: string | null, quantity: number): Promise<CartMutationResult> {
   const qty = Math.max(1, Math.min(10, Math.floor(quantity || 1)));
-  const product = await db.product.findUnique({
-    where: { id: productId },
-    include: { variants: { where: { active: true }, select: { id: true, stock: true, priceCents: true } } },
-  });
+  const store = await cookies();
+  const token = store.get(CART_COOKIE)?.value;
+
+  // Product validation and cart lookup are independent — fetch them in one round trip.
+  const [product, existingCart] = await Promise.all([
+    db.product.findUnique({
+      where: { id: productId },
+      select: {
+        id: true,
+        status: true,
+        stock: true,
+        priceCents: true,
+        variants: { where: { active: true }, select: { id: true, stock: true, priceCents: true } },
+      },
+    }),
+    token
+      ? db.cart.findFirst({ where: { token, status: "ACTIVE" }, select: { id: true, token: true, userId: true } })
+      : Promise.resolve(null),
+  ]);
   if (!product || product.status !== "ACTIVE") return { ok: false, message: "This product is not available" };
 
   let variant: { id: string; stock: number; priceCents: number | null } | null = null;
@@ -246,8 +262,26 @@ export async function addItemToCart(productId: string, variantId: string | null,
   const stock = variant ? variant.stock : product.stock;
   if (stock <= 0) return { ok: false, message: "Sorry, this item is out of stock" };
 
-  const cart = await getOrCreateCart();
-  const existing = await db.cartItem.findFirst({ where: { cartId: cart.id, productId, variantId: variant?.id ?? null } });
+  let cart = existingCart;
+  if (!cart) {
+    const user = await getSessionUser();
+    const newToken = randomBytes(24).toString("hex");
+    cart = await db.cart.create({
+      data: { token: newToken, userId: user?.id ?? null },
+      select: { id: true, token: true, userId: true },
+    });
+    store.set(CART_COOKIE, cart.token, cookieOptions());
+  } else if (!cart.userId) {
+    const user = await getSessionUser();
+    if (user) await db.cart.updateMany({ where: { id: cart.id, userId: null }, data: { userId: user.id } });
+  }
+  const cartId = cart.id;
+  const cartUserId = cart.userId ?? null;
+
+  const existing = await db.cartItem.findFirst({
+    where: { cartId, productId, variantId: variant?.id ?? null },
+    select: { id: true, quantity: true },
+  });
   const unitPriceCents = variant?.priceCents ?? product.priceCents;
 
   if (existing) {
@@ -255,22 +289,148 @@ export async function addItemToCart(productId: string, variantId: string | null,
     await db.cartItem.update({ where: { id: existing.id }, data: { quantity: nextQty, unitPriceCents } });
     return { ok: true, message: nextQty < existing.quantity + qty ? `Only ${stock} available — cart updated` : "Cart updated" };
   }
-  await db.cartItem.create({ data: { cartId: cart.id, productId, variantId: variant?.id ?? null, quantity: Math.min(qty, stock), unitPriceCents } });
-  try {
-    const [user, cookieStore] = await Promise.all([getSessionUser(), cookies()]);
-    await db.analyticsEvent.create({
-      data: {
-        type: "add_to_cart",
-        productId,
-        userId: user?.id ?? null,
-        sessionKey: cookieStore.get("chap_vid")?.value ?? null,
-        meta: { quantity: qty, variantId: variant?.id ?? null },
-      },
-    });
-  } catch {
-    /* non-critical */
-  }
+  await db.cartItem.create({
+    data: { cartId, productId, variantId: variant?.id ?? null, quantity: Math.min(qty, stock), unitPriceCents },
+  });
+
+  // Analytics is non-critical: write it after the action response so the button feels instant.
+  const sessionKey = store.get("chap_vid")?.value ?? null;
+  after(async () => {
+    try {
+      await db.analyticsEvent.create({
+        data: {
+          type: "add_to_cart",
+          productId,
+          userId: cartUserId,
+          sessionKey,
+          meta: { quantity: qty, variantId: variant?.id ?? null },
+        },
+      });
+    } catch {
+      /* non-critical */
+    }
+  });
   return { ok: true, message: "Added to cart" };
+}
+
+/**
+ * Add several (variant-less) products in a single server action round trip.
+ * Used by bundles and "Frequently bought together" so multi-item adds are fast.
+ */
+export async function addItemsToCart(items: { productId: string; quantity: number }[]): Promise<CartMutationResult> {
+  const qtyByProduct = new Map<string, number>();
+  for (const item of items ?? []) {
+    if (!item?.productId) continue;
+    const qty = Math.max(1, Math.min(10, Math.floor(Number(item.quantity) || 1)));
+    qtyByProduct.set(item.productId, Math.min(10, (qtyByProduct.get(item.productId) ?? 0) + qty));
+  }
+  if (qtyByProduct.size === 0) return { ok: false, message: "No items to add" };
+  const productIds = [...qtyByProduct.keys()];
+  const store = await cookies();
+  const token = store.get(CART_COOKIE)?.value;
+
+  const [products, existingCart] = await Promise.all([
+    db.product.findMany({
+      where: { id: { in: productIds }, status: "ACTIVE" },
+      select: {
+        id: true,
+        stock: true,
+        priceCents: true,
+        variants: { where: { active: true }, select: { id: true } },
+      },
+    }),
+    token
+      ? db.cart.findFirst({ where: { token, status: "ACTIVE" }, select: { id: true, token: true, userId: true } })
+      : Promise.resolve(null),
+  ]);
+  const byId = new Map(products.map((p) => [p.id, p]));
+  const valid: { productId: string; quantity: number; priceCents: number; stock: number }[] = [];
+  let skipped = 0;
+  let reason = "";
+  for (const [productId, quantity] of qtyByProduct) {
+    const product = byId.get(productId);
+    if (!product) {
+      skipped++;
+      reason ||= "Some items are unavailable";
+      continue;
+    }
+    if (product.variants.length > 0) {
+      skipped++;
+      reason ||= "Some items need an option selected";
+      continue;
+    }
+    if (product.stock <= 0) {
+      skipped++;
+      continue;
+    }
+    valid.push({ productId, quantity: Math.min(quantity, product.stock), priceCents: product.priceCents, stock: product.stock });
+  }
+  if (valid.length === 0) return { ok: false, message: reason || "Sorry, these items are out of stock" };
+
+  let cart = existingCart;
+  if (!cart) {
+    const user = await getSessionUser();
+    const newToken = randomBytes(24).toString("hex");
+    cart = await db.cart.create({
+      data: { token: newToken, userId: user?.id ?? null },
+      select: { id: true, token: true, userId: true },
+    });
+    store.set(CART_COOKIE, cart.token, cookieOptions());
+  } else if (!cart.userId) {
+    const user = await getSessionUser();
+    if (user) await db.cart.updateMany({ where: { id: cart.id, userId: null }, data: { userId: user.id } });
+  }
+  const cartId = cart.id;
+  const cartUserId = cart.userId ?? null;
+
+  const existingItems = await db.cartItem.findMany({
+    where: { cartId, variantId: null, productId: { in: valid.map((v) => v.productId) } },
+    select: { id: true, productId: true, quantity: true },
+  });
+  const existingByProduct = new Map(existingItems.map((item) => [item.productId, item]));
+  const ops: Prisma.PrismaPromise<unknown>[] = [];
+  let adjusted = false;
+  for (const item of valid) {
+    const existingItem = existingByProduct.get(item.productId);
+    if (existingItem) {
+      const wanted = existingItem.quantity + item.quantity;
+      const nextQty = Math.min(item.stock, wanted);
+      if (nextQty < wanted) adjusted = true;
+      ops.push(db.cartItem.update({ where: { id: existingItem.id }, data: { quantity: nextQty, unitPriceCents: item.priceCents } }));
+    } else {
+      ops.push(
+        db.cartItem.create({
+          data: { cartId, productId: item.productId, variantId: null, quantity: item.quantity, unitPriceCents: item.priceCents },
+        }),
+      );
+    }
+  }
+  if (ops.length) await db.$transaction(ops);
+
+  const sessionKey = store.get("chap_vid")?.value ?? null;
+  after(async () => {
+    try {
+      await db.analyticsEvent.createMany({
+        data: valid.map((item) => ({
+          type: "add_to_cart",
+          productId: item.productId,
+          userId: cartUserId,
+          sessionKey,
+          meta: { quantity: item.quantity, variantId: null },
+        })),
+      });
+    } catch {
+      /* non-critical */
+    }
+  });
+
+  if (skipped > 0) {
+    return { ok: true, message: `${valid.length} of ${qtyByProduct.size} items added to cart${reason ? ` — ${reason}` : ""}` };
+  }
+  return {
+    ok: true,
+    message: `${valid.length} item${valid.length === 1 ? "" : "s"} added to cart${adjusted ? " — quantities adjusted to available stock" : ""}`,
+  };
 }
 
 export async function updateCartItemQuantity(itemId: string, quantity: number): Promise<CartMutationResult> {

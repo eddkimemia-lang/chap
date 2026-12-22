@@ -1308,12 +1308,19 @@ model BlogPost {
   publishedAt    DateTime?
   seoTitle       String?
   seoDescription String?
+  seoKeywords    String?
+  featured       Boolean   @default(false)
+  ctaTitle       String?
+  ctaText        String?
+  ctaButtonLabel String?
+  ctaUrl         String?
   authorId       String?
   createdAt      DateTime  @default(now())
   updatedAt      DateTime  @updatedAt
   author         User?     @relation("PostAuthor", fields: [authorId], references: [id], onDelete: SetNull)
 
   @@index([status, publishedAt])
+  @@index([status, featured])
 }
 
 model FAQ {

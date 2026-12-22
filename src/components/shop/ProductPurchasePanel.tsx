@@ -59,8 +59,7 @@ export function ProductPurchasePanel({
   const [variantId, setVariantId] = useState<string | null>(firstAvailable?.id ?? null);
   const selected = variants.find((v) => v.id === variantId) ?? null;
   const [qty, setQty] = useState(1);
-  const [pending, startTransition] = useTransition();
-  const [busyMode, setBusyMode] = useState<"add" | "buy" | null>(null);
+  const [pendingAction, setPendingAction] = useState<"add" | "buy" | null>(null);
   const [message, setMessage] = useState<{ ok: boolean; text: string } | null>(null);
   const [wish, setWish] = useState(isWishlisted);
   const [wishPending, startWish] = useTransition();
@@ -93,7 +92,8 @@ export function ProductPurchasePanel({
       : `Hi CHAP! I'd like to order:\n\n• ${name}${selectedLabel}\n• Quantity: ${qty}\n• Total: ${formatKES(unitPrice * qty)}\n• Link: ${productUrl}\n\nPlease confirm availability, delivery and payment options.`,
   );
 
-  const submit = (buyNow: boolean) => {
+  const submit = async (buyNow: boolean) => {
+    if (pendingAction) return;
     setMessage(null);
     if (variants.length > 0 && !variantId) {
       setMessage({ ok: false, text: "Please choose an option first" });
@@ -103,22 +103,25 @@ export function ProductPurchasePanel({
       setMessage({ ok: false, text: "This option is out of stock" });
       return;
     }
-    setBusyMode(buyNow ? "buy" : "add");
-    startTransition(async () => {
-      const res = await addToCartAction(productId, variants.length > 0 ? variantId : null, qty);
-      if (res.ok) {
-        if (buyNow) {
-          setMessage({ ok: true, text: "Added — taking you to checkout…" });
-          router.push("/checkout");
-        } else {
-          setMessage({ ok: true, text: res.message });
-          router.refresh();
-        }
+    setPendingAction(buyNow ? "buy" : "add");
+    let res: Awaited<ReturnType<typeof addToCartAction>>;
+    try {
+      res = await addToCartAction(productId, variants.length > 0 ? variantId : null, qty);
+    } catch {
+      res = { ok: false, message: "Could not add to cart. Please try again." };
+    }
+    setPendingAction(null);
+    if (res.ok) {
+      if (buyNow) {
+        setMessage({ ok: true, text: "Added — taking you to checkout…" });
+        router.push("/checkout");
       } else {
-        setMessage({ ok: false, text: res.message });
+        setMessage({ ok: true, text: res.message });
+        router.refresh();
       }
-      setBusyMode(null);
-    });
+    } else {
+      setMessage({ ok: false, text: res.message });
+    }
   };
 
   const onWish = () => {
@@ -235,20 +238,20 @@ export function ProductPurchasePanel({
         <button
           type="button"
           onClick={() => submit(false)}
-          disabled={pending || out}
+          disabled={pendingAction !== null || out}
           className={buttonClasses("primary", "lg", "min-w-[160px] flex-1")}
         >
-          {pending && busyMode === "add" ? <Loader2 className="h-4 w-4 animate-spin" /> : <ShoppingCart className="h-4 w-4" />}
-          {out ? "Out of stock" : "Add to cart"}
+          {pendingAction === "add" ? <Loader2 className="h-4 w-4 animate-spin" /> : <ShoppingCart className="h-4 w-4" />}
+          {out ? "Out of stock" : pendingAction === "add" ? "Adding…" : "Add to cart"}
         </button>
         <button
           type="button"
           onClick={() => submit(true)}
-          disabled={pending || out}
+          disabled={pendingAction !== null || out}
           className={buttonClasses("sun", "lg", "min-w-[140px] flex-1 sm:flex-none")}
         >
-          {pending && busyMode === "buy" ? <Loader2 className="h-4 w-4 animate-spin" /> : <Zap className="h-4 w-4" />}
-          Buy now
+          {pendingAction === "buy" ? <Loader2 className="h-4 w-4 animate-spin" /> : <Zap className="h-4 w-4" />}
+          {pendingAction === "buy" ? "Taking you to checkout…" : "Buy now"}
         </button>
         <button
           type="button"
@@ -318,9 +321,9 @@ export function ProductPurchasePanel({
             <p className="truncate text-base font-black leading-none text-ink-900">{formatKES(unitPrice)}</p>
             {compareAt && compareAt > unitPrice && <p className="mt-1 text-[11px] text-ink-400 line-through">{formatKES(compareAt)}</p>}
           </div>
-          <button type="button" onClick={() => submit(false)} disabled={pending || out} className={buttonClasses("primary", "md", "flex-1")}>
-            {pending ? <Loader2 className="h-4 w-4 animate-spin" /> : <ShoppingCart className="h-4 w-4" />}
-            {out ? "Out of stock" : "Add to cart"}
+          <button type="button" onClick={() => submit(false)} disabled={pendingAction !== null || out} className={buttonClasses("primary", "md", "flex-1")}>
+            {pendingAction === "add" ? <Loader2 className="h-4 w-4 animate-spin" /> : <ShoppingCart className="h-4 w-4" />}
+            {out ? "Out of stock" : pendingAction === "add" ? "Adding…" : "Add to cart"}
           </button>
         </div>
       </div>

@@ -2,13 +2,16 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { cache } from "react";
-import { ArrowLeft, ArrowRight, Clock, Share2 } from "lucide-react";
+import { ArrowLeft, ArrowRight, Clock, Tag } from "lucide-react";
 import { db } from "@/lib/db";
+import { countWords, readingMinutes } from "@/lib/rich-text";
 import { formatDate } from "@/lib/utils";
 import { absoluteUrl, breadcrumbJsonLd, defaultOgImage, siteUrl } from "@/lib/seo";
-import { SimpleMarkdown } from "@/components/shop/SimpleMarkdown";
+import { RichContent } from "@/components/shop/RichContent";
 import { PhotoBackdrop } from "@/components/shop/PhotoBackdrop";
-import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
+import { ShareButtons } from "@/components/shop/ShareButtons";
+import { ContentSidebar } from "@/components/shop/ContentSidebar";
+import { NewsletterForm } from "@/components/shop/NewsletterForm";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -24,30 +27,49 @@ const getPost = cache(async (slug: string) => {
   }
 });
 
+function keywordList(seoKeywords: string | null, title: string): string[] {
+  const parsed = (seoKeywords ?? "")
+    .split(",")
+    .map((k) => k.trim())
+    .filter(Boolean)
+    .slice(0, 12);
+  return parsed.length ? parsed : [title, "CHAP Kenya", "Kenya shopping guide", "buying guide Kenya", "M-Pesa"];
+}
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const post = await getPost(slug);
   if (!post) return { title: "Article not found" };
-  const description = (post.seoDescription ?? post.excerpt).slice(0, 160);
+  const title = post.seoTitle?.trim() || post.title;
+  const description = (post.seoDescription?.trim() || post.excerpt).slice(0, 160);
   const image = post.coverUrl ? absoluteUrl(post.coverUrl) : defaultOgImage();
+  const keywords = keywordList(post.seoKeywords, post.title);
+  const url = `/blog/${post.slug}`;
   return {
-    title: post.seoTitle ?? post.title,
+    title,
     description,
-    keywords: [post.title, "CHAP Kenya", "Kenya shopping guide", "buying guide Kenya", "M-Pesa", "Lipa Mdogo Mdogo"],
-    alternates: { canonical: `/blog/${post.slug}` },
+    keywords,
+    alternates: { canonical: url },
     openGraph: {
       type: "article",
       locale: "en_KE",
       siteName: "CHAP Super Deals",
-      title: post.seoTitle ?? post.title,
+      title,
       description,
-      url: `/blog/${post.slug}`,
+      url,
       images: [{ url: image, alt: post.title }],
       publishedTime: (post.publishedAt ?? post.createdAt).toISOString(),
       modifiedTime: post.updatedAt.toISOString(),
       authors: [post.author?.name ?? "CHAP Editorial"],
+      section: "Buying Guides",
+      tags: keywords,
     },
-    twitter: { card: "summary_large_image", title: post.seoTitle ?? post.title, description, images: [image] },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [image],
+    },
   };
 }
 
@@ -56,35 +78,46 @@ export default async function BlogPostPage({ params }: Props) {
   const post = await getPost(slug);
   if (!post) notFound();
 
-  let related: Awaited<ReturnType<typeof getRelated>> = [];
-  try {
-    related = await getRelated(post.slug);
-  } catch {
-    related = [];
-  }
-
   const publishedAt = post.publishedAt ?? post.createdAt;
-  const words = post.body.trim().split(/\s+/).length;
-  const minutes = Math.max(1, Math.round(words / 200));
-  const shareText = encodeURIComponent(`${post.title} — ${absoluteUrl(`/blog/${post.slug}`)}`);
+  const words = countWords(post.body);
+  const minutes = readingMinutes(post.body);
+  const keywords = keywordList(post.seoKeywords, post.title);
+  const articleUrl = absoluteUrl(`/blog/${post.slug}`);
+  const shareTitle = encodeURIComponent(`${post.title} — ${articleUrl}`);
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Article",
     headline: post.title,
-    description: post.excerpt,
+    description: post.seoDescription?.trim() || post.excerpt,
     image: [post.coverUrl ? absoluteUrl(post.coverUrl) : absoluteUrl("/banners/blog-default.svg")],
     datePublished: publishedAt.toISOString(),
     dateModified: post.updatedAt.toISOString(),
     author: { "@type": "Person", name: post.author?.name ?? "CHAP Editorial" },
     publisher: { "@type": "Organization", name: "CHAP Kenya", logo: { "@type": "ImageObject", url: absoluteUrl("/logo/fav.png") } },
-    mainEntityOfPage: absoluteUrl(`/blog/${post.slug}`),
+    mainEntityOfPage: articleUrl,
     isPartOf: { "@type": "Blog", name: "CHAP Buying Guides", url: `${siteUrl()}/blog` },
+    articleSection: "Buying Guides",
+    keywords: keywords.join(", "),
+    wordCount: words,
+    timeRequired: `PT${minutes}M`,
+    inLanguage: "en-KE",
+    isAccessibleForFree: true,
+    about: keywords.slice(0, 5).map((name) => ({ "@type": "Thing", name })),
   };
   const crumbs = [
     { name: "Home", url: "/" },
     { name: "Blog", url: "/blog" },
     { name: post.title, url: `/blog/${post.slug}` },
   ];
+
+  const ctaTitle = post.ctaTitle?.trim() || "Ready to shop smart?";
+  const ctaText =
+    post.ctaText?.trim() || "Explore live Super Deals and genuine products delivered across all 47 counties.";
+  const ctaLabel = post.ctaButtonLabel?.trim() || "Shop Super Deals";
+  const ctaUrl = post.ctaUrl?.trim() || "/deals";
+  const ctaIsInternal = ctaUrl.startsWith("/") || ctaUrl.startsWith("#");
+  const ctaClass =
+    "inline-flex h-11 items-center gap-2 rounded-xl bg-sun-500 px-5 text-sm font-extrabold text-white transition hover:bg-sun-600";
 
   return (
     <div className="pb-12">
@@ -115,103 +148,110 @@ export default async function BlogPostPage({ params }: Props) {
         </div>
       </div>
 
-      <article className="container-chap mt-4 max-w-3xl">
-        <p className="text-[11px] font-extrabold uppercase tracking-widest text-brand-600">CHAP Guide</p>
-        <h1 className="mt-2 text-3xl font-black leading-tight tracking-tight text-ink-900 sm:text-4xl">{post.title}</h1>
-        <p className="mt-3 text-base leading-relaxed text-ink-500">{post.excerpt}</p>
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-y border-ink-100 py-3 text-xs text-ink-500">
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
-            <span className="font-bold text-ink-800">{post.author?.name ?? "CHAP Editorial"}</span>
-            <span>{formatDate(publishedAt)}</span>
-            <span className="inline-flex items-center gap-1">
-              <Clock className="h-3.5 w-3.5" /> {minutes} min read
-            </span>
+      <div className="container-chap mt-4 grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-8">
+        <article className="min-w-0">
+          <div className="flex flex-wrap items-center gap-2">
+            <p className="text-[11px] font-extrabold uppercase tracking-widest text-brand-600">CHAP Guide</p>
+            {post.featured && (
+              <span className="rounded-full bg-sun-50 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-sun-700">
+                Featured
+              </span>
+            )}
           </div>
-          <div className="flex items-center gap-2">
-            <Share2 className="h-3.5 w-3.5 text-ink-400" />
+          <h1 className="mt-2 text-3xl font-black leading-tight tracking-tight text-ink-900 sm:text-4xl">{post.title}</h1>
+          <p className="mt-3 text-base leading-relaxed text-ink-500">{post.excerpt}</p>
+
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-y border-ink-100 py-3 text-xs text-ink-500">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+              <span className="font-bold text-ink-800">{post.author?.name ?? "CHAP Editorial"}</span>
+              <span>{formatDate(publishedAt)}</span>
+              <span className="inline-flex items-center gap-1">
+                <Clock className="h-3.5 w-3.5" /> {minutes} min read · {words} words
+              </span>
+            </div>
+            <ShareButtons url={articleUrl} title={post.title} />
+          </div>
+
+          <div className="mt-6 overflow-hidden rounded-3xl border border-ink-100 bg-ink-50">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={post.coverUrl ?? "/banners/blog-default.svg"} alt={post.title} className="aspect-[16/9] w-full object-cover" />
+          </div>
+
+          <div className="mt-8">
+            <RichContent content={post.body} />
+          </div>
+
+          {keywords.length > 0 && (
+            <div className="mt-8 flex flex-wrap items-center gap-1.5 border-t border-ink-100 pt-4">
+              <span className="inline-flex items-center gap-1 text-[11px] font-extrabold uppercase tracking-wider text-ink-400">
+                <Tag className="h-3.5 w-3.5" /> Topics
+              </span>
+              {keywords.slice(0, 8).map((keyword) => (
+                <span key={keyword} className="rounded-full bg-ink-50 px-2.5 py-1 text-[11px] font-semibold text-ink-600">
+                  {keyword}
+                </span>
+              ))}
+            </div>
+          )}
+
+          {/* Marketing CTA — editable per article from the admin marketing fields */}
+          <div className="relative mt-8 overflow-hidden rounded-3xl bg-ink-950 p-6 text-white sm:p-8">
+            <PhotoBackdrop image="/banners/deals-header.jpg" variant="card" position="object-right" />
+            <div className="relative">
+              <p className="text-[11px] font-extrabold uppercase tracking-widest text-sun-400">Shop with CHAP</p>
+              <h2 className="mt-1.5 text-xl font-black tracking-tight sm:text-2xl">{ctaTitle}</h2>
+              <p className="mt-1.5 max-w-xl text-sm leading-relaxed text-ink-200">{ctaText}</p>
+              <div className="mt-4 flex flex-wrap gap-2">
+                {ctaIsInternal ? (
+                  <Link href={ctaUrl} className={ctaClass}>
+                    {ctaLabel} <ArrowRight className="h-4 w-4" />
+                  </Link>
+                ) : (
+                  <a href={ctaUrl} target="_blank" rel="noopener noreferrer" className={ctaClass}>
+                    {ctaLabel} <ArrowRight className="h-4 w-4" />
+                  </a>
+                )}
+                <Link
+                  href="/products"
+                  className="inline-flex h-11 items-center rounded-xl border border-white/20 px-5 text-sm font-bold text-white transition hover:bg-white/10"
+                >
+                  Browse all products
+                </Link>
+              </div>
+            </div>
+          </div>
+
+          {/* Lead capture for readers who finish the guide */}
+          <div className="mt-6 grid gap-5 rounded-3xl border border-ink-100 bg-ink-50/70 p-5 sm:grid-cols-[minmax(0,1fr)_280px] sm:p-6">
+            <div>
+              <p className="text-[11px] font-extrabold uppercase tracking-widest text-brand-600">Never miss a deal</p>
+              <h2 className="mt-1 text-lg font-extrabold tracking-tight text-ink-900">Get new guides and Super Deals first</h2>
+              <p className="mt-1.5 text-sm leading-relaxed text-ink-500">
+                Join Kenyan shoppers who get price drops, buying tips and early access to limited-time offers by email.
+              </p>
+            </div>
+            <div>
+              <NewsletterForm source={`blog-${post.slug}`} />
+            </div>
+          </div>
+
+          <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
+            <Link href="/blog" className="inline-flex items-center gap-1.5 text-sm font-bold text-brand-600 hover:text-brand-700">
+              <ArrowLeft className="h-4 w-4" /> Back to all guides
+            </Link>
             <a
-              href={`https://wa.me/?text=${shareText}`}
+              href={`https://wa.me/?text=${shareTitle}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 rounded-lg bg-emerald-50 px-2.5 py-1 font-bold text-emerald-700 hover:bg-emerald-100"
+              className="text-xs font-bold text-ink-500 underline underline-offset-2 hover:text-brand-600"
             >
-              <WhatsAppIcon className="h-3.5 w-3.5" /> WhatsApp
-            </a>
-            <a
-              href={`https://twitter.com/intent/tweet?text=${shareText}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="rounded-lg bg-ink-50 px-2.5 py-1 font-bold text-ink-700 hover:bg-ink-100"
-            >
-              X
+              Share this guide on WhatsApp
             </a>
           </div>
-        </div>
+        </article>
 
-        <div className="mt-6 overflow-hidden rounded-3xl border border-ink-100 bg-ink-50">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={post.coverUrl ?? "/banners/blog-default.svg"} alt={post.title} className="aspect-[16/9] w-full object-cover" />
-        </div>
-
-        <div className="mt-8">
-          <SimpleMarkdown content={post.body} />
-        </div>
-
-        <div className="relative mt-10 overflow-hidden rounded-3xl bg-ink-950 p-6 text-white sm:p-8">
-          <PhotoBackdrop image="/banners/deals-header.jpg" variant="card" position="object-right" />
-          <div className="relative">
-          <h2 className="text-xl font-black tracking-tight">Ready to shop smart?</h2>
-          <p className="mt-1.5 text-sm text-ink-200">Explore live Super Deals and genuine products delivered across all 47 counties.</p>
-          <div className="mt-4 flex flex-wrap gap-2">
-            <Link href="/deals" className="inline-flex h-11 items-center gap-2 rounded-xl bg-sun-500 px-5 text-sm font-extrabold text-white hover:bg-sun-600">
-              Shop Super Deals <ArrowRight className="h-4 w-4" />
-            </Link>
-            <Link href="/products" className="inline-flex h-11 items-center rounded-xl border border-white/20 px-5 text-sm font-bold text-white hover:bg-white/10">
-              Browse all products
-            </Link>
-          </div>
-          </div>
-        </div>
-
-        <div className="mt-6">
-          <Link href="/blog" className="inline-flex items-center gap-1.5 text-sm font-bold text-brand-600 hover:text-brand-700">
-            <ArrowLeft className="h-4 w-4" /> Back to all guides
-          </Link>
-        </div>
-      </article>
-
-      {related.length > 0 && (
-        <section className="container-chap mt-12">
-          <h2 className="text-xl font-extrabold tracking-tight text-ink-900">More guides</h2>
-          <div className="mt-4 grid gap-4 sm:grid-cols-3">
-            {related.map((r) => (
-              <Link
-                key={r.id}
-                href={`/blog/${r.slug}`}
-                className="group overflow-hidden rounded-2xl border border-ink-100 bg-white shadow-card transition hover:-translate-y-0.5 hover:shadow-pop"
-              >
-                <div className="aspect-[16/9] overflow-hidden bg-ink-50">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={r.coverUrl ?? "/banners/blog-default.svg"} alt={r.title} className="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
-                </div>
-                <div className="p-4">
-                  <h3 className="line-clamp-2 text-sm font-extrabold leading-snug text-ink-900 group-hover:text-brand-600">{r.title}</h3>
-                  <p className="mt-1.5 line-clamp-2 text-xs text-ink-500">{r.excerpt}</p>
-                </div>
-              </Link>
-            ))}
-          </div>
-        </section>
-      )}
+        <ContentSidebar currentPath={`/blog/${post.slug}`} currentSlug={post.slug} />
+      </div>
     </div>
   );
-}
-
-function getRelated(slug: string) {
-  return db.blogPost.findMany({
-    where: { status: "published", slug: { not: slug } },
-    orderBy: [{ publishedAt: "desc" }],
-    take: 3,
-    select: { id: true, slug: true, title: true, excerpt: true, coverUrl: true },
-  });
 }

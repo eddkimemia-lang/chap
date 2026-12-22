@@ -4,6 +4,7 @@ import { ArrowLeft, ExternalLink } from "lucide-react";
 import { requireRole, STAFF_ROLES } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { formatDate } from "@/lib/utils";
+import { countWords, readingMinutes } from "@/lib/rich-text";
 import { saveBlogPostAction, deleteBlogPostAction } from "@/app/actions/admin-marketing";
 import { blogPostFields } from "@/lib/content-fields";
 import { PageHeader, Notice } from "@/components/ui/Misc";
@@ -21,6 +22,8 @@ export default async function AdminBlogEditPage({ params }: Props) {
   const { id } = await params;
   const post = await db.blogPost.findUnique({ where: { id }, include: { author: { select: { name: true } } } });
   if (!post) notFound();
+  const words = countWords(post.body);
+  const wordsOk = words > 500;
 
   return (
     <div className="space-y-5">
@@ -47,8 +50,23 @@ export default async function AdminBlogEditPage({ params }: Props) {
         </section>
         <aside className="space-y-4">
           {post.publishedAt && <Notice tone="success" title="Published">First published {formatDate(post.publishedAt, true)}. Editing keeps this date.</Notice>}
-          <Notice tone="info" title="Formatting reminder">
-            “## Heading”, “- list item”, “1. numbered item”, “&gt; callout”, **bold**, *italic*, blank lines between paragraphs.
+          <Notice
+            tone={wordsOk ? "success" : post.status === "published" ? "danger" : "warning"}
+            title={`${words} words · ${readingMinutes(post.body)} min read`}
+          >
+            {wordsOk
+              ? "This article meets the 500+ word standard for long-form guides."
+              : post.status === "published"
+                ? "Published articles must be edited to more than 500 words (and saved) right away."
+                : "Published articles must be over 500 words. Keep saving as a draft while you expand the article."}
+          </Notice>
+          <Notice tone="info" title="Rich-text formatting">
+            Toolbar: headings H2/H3, bold, italic, underline, strikethrough, bullet/numbered lists, quotes, links, clear formatting and undo/redo. Pasting inserts plain text. Use
+            internal link paths like <code className="rounded bg-white/60 px-1 text-[11px]">/deals</code>.
+          </Notice>
+          <Notice tone="info" title="SEO & marketing">
+            Add a focus-keyword list, SEO title, meta description and a custom CTA (heading, text, button label, URL) so the article ranks in search and converts readers into
+            shoppers. Tick <strong>Feature this guide</strong> to pin it at the top of /blog.
           </Notice>
           <section className="card border-red-100 p-5">
             <h2 className="text-sm font-extrabold text-ink-900">Danger zone</h2>

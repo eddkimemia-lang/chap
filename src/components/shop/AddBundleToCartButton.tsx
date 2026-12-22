@@ -3,7 +3,7 @@
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { Check, Loader2, PackagePlus } from "lucide-react";
-import { addToCartAction } from "@/app/actions/cart";
+import { addItemsToCartAction } from "@/app/actions/cart";
 import { buttonClasses } from "@/components/ui/Button";
 import { cn } from "@/lib/utils";
 
@@ -20,21 +20,20 @@ export function AddBundleToCartButton({
   const blocked = items.some((i) => i.hasVariants);
 
   const add = () => {
-    if (blocked) return;
+    if (blocked || pending) return;
     setMsg(null);
     startTransition(async () => {
-      let ok = 0;
-      let error = "";
-      for (const item of items) {
-        const res = await addToCartAction(item.productId, null, item.quantity);
-        if (res.ok) ok++;
-        else error = res.message;
+      let res: Awaited<ReturnType<typeof addItemsToCartAction>>;
+      try {
+        res = await addItemsToCartAction(items.map((i) => ({ productId: i.productId, quantity: i.quantity })));
+      } catch {
+        res = { ok: false, message: "Some items could not be added. Please try again." };
       }
-      if (ok === items.length) {
-        setMsg({ ok: true, text: "Bundle added to cart" });
+      if (res.ok) {
+        setMsg({ ok: true, text: res.message || "Bundle added to cart" });
         router.refresh();
       } else {
-        setMsg({ ok: false, text: error || "Some items could not be added" });
+        setMsg({ ok: false, text: res.message || "Some items could not be added" });
       }
     });
   };
