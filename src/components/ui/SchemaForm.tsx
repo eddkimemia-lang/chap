@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { Field } from "./Form";
 import { SubmitButton } from "./SubmitButton";
 import { ImageUploader } from "./ImageUploader";
+import { PasswordInput } from "./PasswordInput";
 import type { ActionState } from "@/lib/form";
 import type { ButtonSize, ButtonVariant } from "./Button";
 import { cn } from "@/lib/utils";
@@ -138,6 +139,22 @@ export function SchemaForm({
             );
           }
 
+          if (f.type === "password") {
+            return (
+              <Field key={f.name} label={f.label ?? f.name} htmlFor={id} hint={f.hint} required={f.required} className={span}>
+                <PasswordInput
+                  id={id}
+                  name={f.name}
+                  defaultValue={def}
+                  placeholder={f.placeholder}
+                  required={f.required}
+                  disabled={f.disabled}
+                  autoComplete="new-password"
+                />
+              </Field>
+            );
+          }
+
           if (f.type === "textarea") {
             return (
               <Field key={f.name} label={f.label ?? f.name} htmlFor={id} hint={f.hint} required={f.required} className={span}>
@@ -169,7 +186,6 @@ export function SchemaForm({
                 min={f.min}
                 max={f.max}
                 className="input"
-                autoComplete={f.type === "password" ? "new-password" : undefined}
               />
             </Field>
           );

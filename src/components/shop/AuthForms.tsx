@@ -11,6 +11,7 @@ import {
   type AuthFormState,
 } from "@/app/actions/auth";
 import { Field } from "@/components/ui/Form";
+import { PasswordInput } from "@/components/ui/PasswordInput";
 import { SubmitButton } from "@/components/ui/SubmitButton";
 import { formatKES } from "@/lib/money";
 
@@ -48,7 +49,7 @@ export function LoginForm({ next, notice }: { next?: string; notice?: string }) 
         <input id="login-email" name="email" type="email" required autoComplete="email" placeholder="you@example.com" className="input" />
       </Field>
       <Field label="Password" htmlFor="login-password" required>
-        <input id="login-password" name="password" type="password" required autoComplete="current-password" placeholder="Your password" className="input" />
+        <PasswordInput id="login-password" name="password" required autoComplete="current-password" placeholder="Your password" />
       </Field>
       <div className="flex items-center justify-between text-sm">
         <Link href="/forgot-password" className="font-semibold text-brand-600 hover:text-brand-700">
@@ -106,10 +107,10 @@ export function RegisterForm({ next, offer }: { next?: string; offer?: RegisterO
       </div>
       <div className="grid gap-4 sm:grid-cols-2">
         <Field label="Password" htmlFor="reg-password" required hint="At least 8 characters, letters & numbers">
-          <input id="reg-password" name="password" type="password" required minLength={8} autoComplete="new-password" className="input" />
+          <PasswordInput id="reg-password" name="password" required minLength={8} autoComplete="new-password" placeholder="Create a password" />
         </Field>
         <Field label="Confirm password" htmlFor="reg-confirm" required>
-          <input id="reg-confirm" name="confirmPassword" type="password" required minLength={8} autoComplete="new-password" className="input" />
+          <PasswordInput id="reg-confirm" name="confirmPassword" required minLength={8} autoComplete="new-password" placeholder="Re-enter your password" />
         </Field>
       </div>
       <label className="flex items-start gap-2.5 text-sm text-ink-600">
@@ -183,10 +184,10 @@ export function ResetForm({ token }: { token: string }) {
       <input type="hidden" name="token" value={token} />
       {state && !state.ok && <ErrorBox message={state.message} />}
       <Field label="New password" htmlFor="reset-password" required hint="At least 8 characters, including letters and numbers.">
-        <input id="reset-password" name="password" type="password" required minLength={8} autoComplete="new-password" className="input" />
+        <PasswordInput id="reset-password" name="password" required minLength={8} autoComplete="new-password" placeholder="New password" />
       </Field>
       <Field label="Confirm new password" htmlFor="reset-confirm" required>
-        <input id="reset-confirm" name="confirmPassword" type="password" required minLength={8} autoComplete="new-password" className="input" />
+        <PasswordInput id="reset-confirm" name="confirmPassword" required minLength={8} autoComplete="new-password" placeholder="Confirm new password" />
       </Field>
       <SubmitButton className="w-full" size="lg" pendingText="Updating password…">
         Update password

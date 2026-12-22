@@ -257,8 +257,16 @@ export async function addItemToCart(productId: string, variantId: string | null,
   }
   await db.cartItem.create({ data: { cartId: cart.id, productId, variantId: variant?.id ?? null, quantity: Math.min(qty, stock), unitPriceCents } });
   try {
-    const user = await getSessionUser();
-    await db.analyticsEvent.create({ data: { type: "add_to_cart", productId, userId: user?.id ?? null, meta: { quantity: qty, variantId: variant?.id ?? null } } });
+    const [user, cookieStore] = await Promise.all([getSessionUser(), cookies()]);
+    await db.analyticsEvent.create({
+      data: {
+        type: "add_to_cart",
+        productId,
+        userId: user?.id ?? null,
+        sessionKey: cookieStore.get("chap_vid")?.value ?? null,
+        meta: { quantity: qty, variantId: variant?.id ?? null },
+      },
+    });
   } catch {
     /* non-critical */
   }

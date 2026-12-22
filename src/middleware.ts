@@ -3,6 +3,8 @@ import { NextResponse, type NextRequest } from "next/server";
 const SESSION_COOKIE = "chap_session";
 const REF_COOKIE = "chap_ref";
 const REF_MAX_AGE = 60 * 60 * 24 * 30; // 30 days, last-touch attribution
+const VISITOR_COOKIE = "chap_vid";
+const VISITOR_MAX_AGE = 60 * 60 * 24 * 365; // 1 year, anonymous analytics visitor id
 
 const PROTECTED_PREFIXES = ["/admin", "/supplier", "/reseller", "/account"];
 
@@ -58,6 +60,15 @@ export function middleware(request: NextRequest) {
 
   const res = NextResponse.next();
   applySecurityHeaders(res);
+  if (!pathname.startsWith("/api/") && !request.cookies.get(VISITOR_COOKIE)?.value) {
+    res.cookies.set(VISITOR_COOKIE, crypto.randomUUID(), {
+      path: "/",
+      maxAge: VISITOR_MAX_AGE,
+      sameSite: "lax",
+      httpOnly: true,
+      secure: process.env.NODE_ENV === "production",
+    });
+  }
   if (refToSet) {
     res.cookies.set(REF_COOKIE, refToSet, {
       path: "/",

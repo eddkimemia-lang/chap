@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import Link from "next/link";
 import { ChevronRight, Lock } from "lucide-react";
+import { after } from "next/server";
+import { cookies } from "next/headers";
 import { db } from "@/lib/db";
 import { getSessionUser } from "@/lib/auth";
 import { getSettings } from "@/lib/settings";
@@ -9,6 +11,7 @@ import { getMpesaAvailability } from "@/modules/payments/mpesa";
 import { LIPA_MIN_ORDER_CENTS, LIPA_TERM_WEEKS } from "@/modules/installments/plans";
 import { getCartSummary } from "@/modules/cart/service";
 import { maxRedeemablePoints } from "@/modules/loyalty/service";
+import { recordEvent } from "@/modules/analytics/service";
 import { CheckoutForm, type CheckoutZone } from "@/components/shop/CheckoutForm";
 
 export const metadata: Metadata = {
@@ -26,6 +29,18 @@ export default async function CheckoutPage() {
   const settings = await getSettings();
   const mpesa = getMpesaAvailability();
   const mpesaEnabled = mpesa.enabled;
+  const visitorId = (await cookies()).get("chap_vid")?.value ?? null;
+  after(() =>
+    recordEvent("checkout_started", {
+      userId: user?.id ?? null,
+      sessionKey: visitorId,
+      meta: {
+        itemCount: cart.count,
+        valueCents: Math.max(0, cart.subtotalCents - cart.couponDiscountCents),
+        productIds: cart.items.map((i) => i.productId),
+      },
+    }),
+  );
 
   const [zones, address, loyaltyAccount] = await Promise.all([
     db.deliveryZone.findMany({

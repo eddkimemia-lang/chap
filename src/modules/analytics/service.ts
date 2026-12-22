@@ -376,3 +376,295 @@ export async function getBiAlerts(): Promise<BiAlert[]> {
   const order = { high: 0, medium: 1, low: 2 };
   return alerts.sort((a, b) => order[a.severity] - order[b.severity]);
 }
+
+// ─── Site traffic analytics ──────────────────────────────────────────────────
+
+export type TrafficDay = {
+  date: string;
+  label: string;
+  pageViews: number;
+  productViews: number;
+  purchases: number;
+};
+
+export type SiteAnalytics = {
+  days: number;
+  pageViews: number;
+  uniqueVisitors: number;
+  productViews: number;
+  addToCart: number;
+  checkoutStarted: number;
+  purchases: number;
+  topPages: { path: string; views: number }[];
+  traffic: TrafficDay[];
+};
+
+function dayKey(date: Date): string {
+  return date.toISOString().slice(0, 10);
+}
+
+function lastNDays(now: Date, count: number) {
+  return Array.from({ length: count }, (_, i) => {
+    const d = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() - (count - 1 - i)));
+    return {
+      date: dayKey(d),
+      label: d.toLocaleDateString("en-KE", { day: "numeric", month: "short", timeZone: "UTC" }),
+    };
+  });
+}
+
+export async function getSiteAnalytics(days = 30): Promise<SiteAnalytics> {
+  const now = new Date();
+  const since = new Date(now.getTime() - days * 24 * 60 * 60 * 1000);
+  const trendDays = lastNDays(now, 14);
+  const trendStart = new Date(`${trendDays[0].date}T00:00:00.000Z`);
+
+  const [typeGroups, sessionGroups, pageEvents, trendEvents] = await Promise.all([
+    db.analyticsEvent.groupBy({
+      by: ["type"],
+      where: { createdAt: { gte: since } },
+      _count: { _all: true },
+      orderBy: { _count: { type: "desc" } },
+    }),
+    db.analyticsEvent.groupBy({
+      by: ["sessionKey"],
+      where: { createdAt: { gte: since }, sessionKey: { not: null } },
+      _count: { _all: true },
+    }),
+    db.analyticsEvent.findMany({
+      where: { type: "page_view", createdAt: { gte: since } },
+      select: { meta: true },
+    }),
+    db.analyticsEvent.findMany({
+      where: { type: { in: ["page_view", "product_view", "purchase"] }, createdAt: { gte: trendStart } },
+      select: { type: true, createdAt: true },
+    }),
+  ]);
+
+  const counts = new Map(typeGroups.map((g) => [g.type, g._count._all]));
+
+  const pageMap = new Map<string, number>();
+  for (const e of pageEvents) {
+    const meta = e.meta as { path?: unknown } | null;
+    const path = typeof meta?.path === "string" ? meta.path : null;
+    if (path) pageMap.set(path, (pageMap.get(path) ?? 0) + 1);
+  }
+  const topPages = [...pageMap.entries()]
+    .map(([path, views]) => ({ path, views }))
+    .sort((a, b) => b.views - a.views)
+    .slice(0, 8);
+
+  const traffic: TrafficDay[] = trendDays.map((d) => ({ ...d, pageViews: 0, productViews: 0, purchases: 0 }));
+  const byDate = new Map(traffic.map((t) => [t.date, t]));
+  for (const e of trendEvents) {
+    const bucket = byDate.get(dayKey(e.createdAt));
+    if (!bucket) continue;
+    if (e.type === "page_view") bucket.pageViews += 1;
+    else if (e.type === "product_view") bucket.productViews += 1;
+    else if (e.type === "purchase") bucket.purchases += 1;
+  }
+
+  return {
+    days,
+    pageViews: counts.get("page_view") ?? 0,
+    uniqueVisitors: sessionGroups.length,
+    productViews: counts.get("product_view") ?? 0,
+    addToCart: counts.get("add_to_cart") ?? 0,
+    checkoutStarted: counts.get("checkout_started") ?? 0,
+    purchases: counts.get("purchase") ?? 0,
+    topPages,
+    traffic,
+  };
+}
+
+// ─── Per-product analytics ───────────────────────────────────────────────────
+
+export type ProductAnalyticsDay = {
+  date: string;
+  label: string;
+  views: number;
+  unitsSold: number;
+  revenueCents: number;
+};
+
+export type ProductAnalytics = {
+  days: number;
+  product: {
+    id: string;
+    name: string;
+    slug: string;
+    status: string;
+    priceCents: number;
+    stock: number;
+    viewCount: number;
+    salesCount: number;
+    wishlistCount: number;
+    ratingAvg: number;
+    ratingCount: number;
+    categoryName: string | null;
+    brandName: string | null;
+    image: string | null;
+  };
+  views: number;
+  uniqueViewers: number;
+  addToCart: number;
+  addToCartRatePct: number;
+  periodOrders: number;
+  periodUnits: number;
+  periodRevenueCents: number;
+  periodProfitCents: number;
+  unitsSold: number;
+  paidOrders: number;
+  revenueCents: number;
+  profitCents: number;
+  conversionRatePct: number;
+  refunds: number;
+  traffic: ProductAnalyticsDay[];
+  recentOrders: {
+    orderId: string;
+    orderNumber: string;
+    placedAt: Date;
+    quantity: number;
+    revenueCents: number;
+  }[];
+};
+
+export async function getProductAnalytics(productId: string, days = 30): Promise<ProductAnalytics | null> {
+  const product = await db.product.findUnique({
+    where: { id: productId },
+    select: {
+      id: true,
+      name: true,
+      slug: true,
+      status: true,
+      priceCents: true,
+      stock: true,
+      viewCount: true,
+      salesCount: true,
+      wishlistCount: true,
+      ratingAvg: true,
+      ratingCount: true,
+      category: { select: { name: true } },
+      brand: { select: { name: true } },
+      images: { orderBy: { sortOrder: "asc" }, take: 1, select: { url: true } },
+    },
+  });
+  if (!product) return null;
+
+  const now = new Date();
+  const since = new Date(now.getTime() - days * 24 * 60 * 60 * 1000);
+  const trendDays = lastNDays(now, 14);
+  const trendStart = new Date(`${trendDays[0].date}T00:00:00.000Z`);
+
+  const [eventGroups, viewerGroups, viewEvents, paidItems, refundedRows] = await Promise.all([
+    db.analyticsEvent.groupBy({
+      by: ["type"],
+      where: { productId, createdAt: { gte: since } },
+      _count: { _all: true },
+    }),
+    db.analyticsEvent.groupBy({
+      by: ["sessionKey"],
+      where: { productId, type: "product_view", createdAt: { gte: since }, sessionKey: { not: null } },
+      _count: { _all: true },
+    }),
+    db.analyticsEvent.findMany({
+      where: { productId, type: "product_view", createdAt: { gte: trendStart } },
+      select: { createdAt: true },
+    }),
+    db.orderItem.findMany({
+      where: { productId, order: { paymentStatus: "PAID" } },
+      select: {
+        quantity: true,
+        totalCents: true,
+        unitCostCents: true,
+        order: { select: { id: true, orderNumber: true, placedAt: true } },
+      },
+    }),
+    db.orderItem.findMany({
+      where: {
+        productId,
+        order: { refunds: { some: { status: { in: ["REQUESTED", "APPROVED", "PROCESSED"] } } } },
+      },
+      distinct: ["orderId"],
+      select: { orderId: true },
+    }),
+  ]);
+
+  const counts = new Map(eventGroups.map((g) => [g.type, g._count._all]));
+  const views = counts.get("product_view") ?? 0;
+  const addToCart = counts.get("add_to_cart") ?? 0;
+
+  const periodItems = paidItems.filter((i) => i.order.placedAt >= since);
+  const periodOrders = new Set(periodItems.map((i) => i.order.id)).size;
+  const periodUnits = periodItems.reduce((s, i) => s + i.quantity, 0);
+  const periodRevenueCents = periodItems.reduce((s, i) => s + i.totalCents, 0);
+  const periodProfitCents = periodItems.reduce((s, i) => s + (i.totalCents - i.unitCostCents * i.quantity), 0);
+
+  const unitsSold = paidItems.reduce((s, i) => s + i.quantity, 0);
+  const paidOrderIds = new Set(paidItems.map((i) => i.order.id));
+  const revenueCents = paidItems.reduce((s, i) => s + i.totalCents, 0);
+  const profitCents = paidItems.reduce((s, i) => s + (i.totalCents - i.unitCostCents * i.quantity), 0);
+
+  const traffic: ProductAnalyticsDay[] = trendDays.map((d) => ({ ...d, views: 0, unitsSold: 0, revenueCents: 0 }));
+  const byDate = new Map(traffic.map((t) => [t.date, t]));
+  for (const e of viewEvents) {
+    const bucket = byDate.get(dayKey(e.createdAt));
+    if (bucket) bucket.views += 1;
+  }
+  for (const item of paidItems) {
+    const bucket = byDate.get(dayKey(item.order.placedAt));
+    if (!bucket) continue;
+    bucket.unitsSold += item.quantity;
+    bucket.revenueCents += item.totalCents;
+  }
+
+  const recentOrders = [...paidItems]
+    .sort((a, b) => b.order.placedAt.getTime() - a.order.placedAt.getTime())
+    .slice(0, 8)
+    .map((i) => ({
+      orderId: i.order.id,
+      orderNumber: i.order.orderNumber,
+      placedAt: i.order.placedAt,
+      quantity: i.quantity,
+      revenueCents: i.totalCents,
+    }));
+
+  const conversionRatePct = views > 0 ? Math.min(100, (periodOrders / views) * 100) : 0;
+  const addToCartRatePct = views > 0 ? Math.min(100, (addToCart / views) * 100) : 0;
+
+  return {
+    days,
+    product: {
+      id: product.id,
+      name: product.name,
+      slug: product.slug,
+      status: product.status,
+      priceCents: product.priceCents,
+      stock: product.stock,
+      viewCount: product.viewCount,
+      salesCount: product.salesCount,
+      wishlistCount: product.wishlistCount,
+      ratingAvg: product.ratingAvg,
+      ratingCount: product.ratingCount,
+      categoryName: product.category?.name ?? null,
+      brandName: product.brand?.name ?? null,
+      image: product.images[0]?.url ?? null,
+    },
+    views,
+    uniqueViewers: viewerGroups.length,
+    addToCart,
+    addToCartRatePct,
+    periodOrders,
+    periodUnits,
+    periodRevenueCents,
+    periodProfitCents,
+    unitsSold,
+    paidOrders: paidOrderIds.size,
+    revenueCents,
+    profitCents,
+    conversionRatePct,
+    refunds: refundedRows.length,
+    traffic,
+    recentOrders,
+  };
+}

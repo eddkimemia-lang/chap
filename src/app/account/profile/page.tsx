@@ -31,14 +31,14 @@ export default async function AccountProfilePage() {
       </div>
 
       <section className="rounded-2xl border border-ink-100 bg-white p-5 shadow-card sm:p-6">
-        <h2 className="text-base font-extrabold text-ink-900">Personal details</h2>
-        <p className="mb-4 mt-0.5 text-xs text-ink-500">Your email address is used to sign in and cannot be changed online.</p>
+        <h2 className="text-base font-extrabold text-ink-900">Profile name &amp; contact</h2>
+        <p className="mb-4 mt-0.5 text-xs text-ink-500">Your profile name appears in your account, reviews and order updates. Your email address is used to sign in and cannot be changed online.</p>
         <ProfileForm defaults={{ name: user.name, phone: user.phone ?? "" }} />
       </section>
 
       <section className="rounded-2xl border border-ink-100 bg-white p-5 shadow-card sm:p-6">
         <h2 className="text-base font-extrabold text-ink-900">Change password</h2>
-        <p className="mb-4 mt-0.5 text-xs text-ink-500">Choose a strong password you don&apos;t use on other sites.</p>
+        <p className="mb-4 mt-0.5 text-xs text-ink-500">Choose a strong password you don&apos;t use on other sites. Tap the eye icon to show or hide each password.</p>
         <PasswordForm />
       </section>
     </div>

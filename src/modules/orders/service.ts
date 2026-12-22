@@ -393,7 +393,12 @@ export async function createOrderFromCart(input: CreateOrderInput): Promise<Crea
 
     try {
       await db.analyticsEvent.create({
-        data: { type: "purchase", userId, meta: { orderId, totalCents, paymentMethod: input.paymentMethod } },
+        data: {
+          type: "purchase",
+          userId,
+          sessionKey: store.get("chap_vid")?.value ?? null,
+          meta: { orderId, orderNumber, totalCents, paymentMethod: input.paymentMethod },
+        },
       });
     } catch {
       /* non-critical */

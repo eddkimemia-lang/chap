@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { headers } from "next/headers";
+import { cookies, headers } from "next/headers";
 import { after } from "next/server";
 import {
   BadgeCheck,
@@ -95,7 +95,7 @@ export default async function ProductPage({ params, searchParams }: Props) {
   const { product, card, deal, reviews, ratingBreakdown, bundles, fbt, related } = detail;
   const lipaEligible = isLipaEligibleCategory(product.category);
 
-  const [wishlisted, h, settings] = await Promise.all([
+  const [wishlisted, h, settings, cookieStore] = await Promise.all([
     user
       ? db.wishlistItem
           .findUnique({ where: { userId_productId: { userId: user.id, productId: product.id } }, select: { id: true } })
@@ -103,11 +103,13 @@ export default async function ProductPage({ params, searchParams }: Props) {
       : Promise.resolve(false),
     headers(),
     getSettings(),
+    cookies(),
   ]);
 
   // Best-effort view tracking + referral click tracking run after the response is sent,
   // so these writes never delay product page TTFB.
-  after(() => recordProductView(product.id, user?.id ?? null));
+  const visitorId = cookieStore.get("chap_vid")?.value;
+  after(() => recordProductView(product.id, user?.id ?? null, visitorId));
   const ref = firstParam(sp.ref);
   if (ref) {
     const ip = getClientIp(h);

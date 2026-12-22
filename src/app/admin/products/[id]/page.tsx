@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { AlertTriangle, ArrowLeft, CheckCircle2, ExternalLink, Package, TrendingUp } from "lucide-react";
+import { AlertTriangle, ArrowLeft, ArrowRight, BarChart3, CheckCircle2, ExternalLink, Package, TrendingUp } from "lucide-react";
 import { requireRole, STAFF_ROLES } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { formatKES } from "@/lib/money";
@@ -8,6 +8,7 @@ import { getSettings } from "@/lib/settings";
 import { formatDate, cn } from "@/lib/utils";
 import { conditionLabel, orderStatusLabel, productStatusLabel, productStatusTone } from "@/lib/status";
 import { computePricing } from "@/modules/pricing/engine";
+import { getProductAnalytics } from "@/modules/analytics/service";
 import { adjustStockAction, saveProductAction, setProductPriceAction, setProductStatusAction } from "@/app/actions/admin";
 import { deleteVariantAction, saveVariantAction } from "@/app/actions/admin-catalog";
 import { productFormFields } from "@/lib/admin-forms";
@@ -92,6 +93,7 @@ export default async function AdminProductEditPage({ params, searchParams }: Pro
     getSettings(),
   ]);
   if (!product) notFound();
+  const analytics = await getProductAnalytics(product.id, 30);
 
   const costForPricing = product.costCents ?? product.offers[0]?.wholesaleCents ?? 0;
   const r = computePricing({
@@ -159,6 +161,9 @@ export default async function AdminProductEditPage({ params, searchParams }: Pro
                 <ExternalLink className="h-3.5 w-3.5" /> View on store
               </Link>
             )}
+            <Link href={`/admin/products/${product.id}/analytics`} className={buttonClasses("outline", "sm")}>
+              <BarChart3 className="h-3.5 w-3.5" /> Analytics
+            </Link>
             {product.status === "ACTIVE" ? (
               <ActionButton action={setProductStatusAction} payload={{ productId: product.id, status: "DISABLED" }} label="Disable" size="sm" variant="outline" />
             ) : (
@@ -399,38 +404,69 @@ export default async function AdminProductEditPage({ params, searchParams }: Pro
             </section>
           )}
 
-          {/* Activity */}
+          {/* Product analytics */}
           <section className="card p-5 text-xs text-ink-500">
-            <h2 className="text-sm font-extrabold text-ink-900">Activity</h2>
-            <ul className="mt-2 space-y-1.5">
-              <li className="flex justify-between">
-                <span>Units sold</span>
-                <span className="font-bold text-ink-800">{product.salesCount}</span>
-              </li>
-              <li className="flex justify-between">
-                <span>Product views</span>
-                <span className="font-bold text-ink-800">{product.viewCount}</span>
-              </li>
-              <li className="flex justify-between">
-                <span>Wishlist saves</span>
-                <span className="font-bold text-ink-800">{product.wishlistCount}</span>
-              </li>
-              <li className="flex justify-between">
-                <span>Rating</span>
-                <span className="font-bold text-ink-800">{product.ratingAvg.toFixed(1)} ({product.ratingCount})</span>
-              </li>
-              <li className="flex justify-between">
-                <span>Order lines</span>
-                <span className="font-bold text-ink-800">{product._count.orderItems}</span>
-              </li>
-              <li className="flex justify-between">
-                <span>Created</span>
-                <span className="font-bold text-ink-800">{formatDate(product.createdAt)}</span>
-              </li>
-            </ul>
-            <Link href={`/admin/pricing?focus=${product.id}`} className="mt-3 inline-flex items-center gap-1 font-bold text-brand-600 hover:underline">
-              <AlertTriangle className="h-3 w-3" /> Open in pricing engine
-            </Link>
+            <div className="flex items-center justify-between gap-2">
+              <h2 className="text-sm font-extrabold text-ink-900">Product analytics</h2>
+              <Link href={`/admin/products/${product.id}/analytics`} className="inline-flex items-center gap-1 font-bold text-brand-600 hover:underline">
+                Full report <ArrowRight className="h-3 w-3" />
+              </Link>
+            </div>
+            <p className="mt-0.5 text-[11px]">Last 30 days vs all-time performance</p>
+            {analytics ? (
+              <ul className="mt-2 space-y-1.5">
+                <li className="flex justify-between">
+                  <span>Views (30 days)</span>
+                  <span className="font-bold text-ink-800">{analytics.views.toLocaleString()} <span className="font-normal text-ink-400">· {analytics.uniqueViewers} unique</span></span>
+                </li>
+                <li className="flex justify-between">
+                  <span>Added to cart (30 days)</span>
+                  <span className="font-bold text-ink-800">{analytics.addToCart} <span className="font-normal text-ink-400">· {analytics.addToCartRatePct.toFixed(0)}%</span></span>
+                </li>
+                <li className="flex justify-between">
+                  <span>Paid orders (30 days)</span>
+                  <span className="font-bold text-ink-800">{analytics.periodOrders} <span className="font-normal text-ink-400">· {analytics.periodUnits} unit{analytics.periodUnits === 1 ? "" : "s"}</span></span>
+                </li>
+                <li className="flex justify-between">
+                  <span>Revenue (30 days)</span>
+                  <span className="font-bold text-ink-800">{formatKES(analytics.periodRevenueCents)}</span>
+                </li>
+                <li className="flex justify-between border-t border-ink-100 pt-1.5">
+                  <span>Units sold (all time)</span>
+                  <span className="font-bold text-ink-800">{analytics.unitsSold}</span>
+                </li>
+                <li className="flex justify-between">
+                  <span>Revenue (all time)</span>
+                  <span className="font-bold text-ink-800">{formatKES(analytics.revenueCents)}</span>
+                </li>
+                <li className="flex justify-between">
+                  <span>View → order conversion</span>
+                  <span className="font-bold text-ink-800">{analytics.conversionRatePct.toFixed(1)}%</span>
+                </li>
+                <li className="flex justify-between">
+                  <span>Wishlist saves</span>
+                  <span className="font-bold text-ink-800">{product.wishlistCount}</span>
+                </li>
+                <li className="flex justify-between">
+                  <span>Rating</span>
+                  <span className="font-bold text-ink-800">{product.ratingAvg.toFixed(1)} ({product.ratingCount})</span>
+                </li>
+                <li className="flex justify-between">
+                  <span>Order lines / created</span>
+                  <span className="font-bold text-ink-800">{product._count.orderItems} · {formatDate(product.createdAt)}</span>
+                </li>
+              </ul>
+            ) : (
+              <p className="mt-2">Analytics will appear once the product has activity.</p>
+            )}
+            <div className="mt-3 flex flex-wrap gap-3">
+              <Link href={`/admin/products/${product.id}/analytics`} className="inline-flex items-center gap-1 font-bold text-brand-600 hover:underline">
+                <BarChart3 className="h-3 w-3" /> Open product analytics
+              </Link>
+              <Link href={`/admin/pricing?focus=${product.id}`} className="inline-flex items-center gap-1 font-bold text-brand-600 hover:underline">
+                <AlertTriangle className="h-3 w-3" /> Open in pricing engine
+              </Link>
+            </div>
           </section>
         </aside>
       </div>

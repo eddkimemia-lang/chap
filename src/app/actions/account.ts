@@ -15,9 +15,9 @@ import { addTicketMessage, createSupportTicket } from "@/modules/support/service
 
 export async function updateProfileAction(_prev: ActionState, formData: FormData): Promise<ActionState> {
   const user = await requireUser("/account/profile");
-  const name = String(formData.get("name") ?? "").trim();
+  const name = String(formData.get("name") ?? "").replace(/\s+/g, " ").trim();
   const rawPhone = String(formData.get("phone") ?? "").trim();
-  if (name.length < 2 || name.length > 80) return { ok: false, message: "Enter your full name" };
+  if (name.length < 2 || name.length > 80) return { ok: false, message: "Enter your profile name (2–80 characters)" };
   let phone: string | null = null;
   if (rawPhone) {
     phone = normalizeKenyanPhone(rawPhone);
@@ -27,6 +27,7 @@ export async function updateProfileAction(_prev: ActionState, formData: FormData
   }
   await db.user.update({ where: { id: user.id }, data: { name, phone } });
   revalidatePath("/account", "layout");
+  revalidatePath("/", "layout");
   return { ok: true, message: "Profile updated" };
 }
 

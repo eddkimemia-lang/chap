@@ -16,6 +16,7 @@ import {
 } from "@/app/actions/account";
 import { toggleWishlistAction } from "@/app/actions/wishlist";
 import { Field } from "@/components/ui/Form";
+import { PasswordInput } from "@/components/ui/PasswordInput";
 import { SubmitButton } from "@/components/ui/SubmitButton";
 import { buttonClasses } from "@/components/ui/Button";
 import type { ActionState } from "@/lib/form";
@@ -44,8 +45,8 @@ export function ProfileForm({ defaults }: { defaults: { name: string; phone: str
     <form action={formAction} className="space-y-4">
       <Banner state={state} />
       <div className="grid gap-4 sm:grid-cols-2">
-        <Field label="Full name" htmlFor="pf-name" required>
-          <input id="pf-name" name="name" required defaultValue={defaults.name} className="input" />
+        <Field label="Profile name" htmlFor="pf-name" required hint="This is the name shown on your account and order updates">
+          <input id="pf-name" name="name" required minLength={2} maxLength={80} autoComplete="name" defaultValue={defaults.name} className="input" />
         </Field>
         <Field label="Phone number" htmlFor="pf-phone" hint="Used for delivery updates and M-Pesa">
           <input id="pf-phone" name="phone" type="tel" defaultValue={defaults.phone} placeholder="0712 345 678" className="input" />
@@ -62,14 +63,14 @@ export function PasswordForm() {
     <form action={formAction} className="space-y-4">
       <Banner state={state} />
       <Field label="Current password" htmlFor="cp-current" required>
-        <input id="cp-current" name="currentPassword" type="password" required autoComplete="current-password" className="input" />
+        <PasswordInput id="cp-current" name="currentPassword" required autoComplete="current-password" placeholder="Current password" />
       </Field>
       <div className="grid gap-4 sm:grid-cols-2">
         <Field label="New password" htmlFor="cp-new" required hint="At least 8 characters, letters & numbers">
-          <input id="cp-new" name="newPassword" type="password" required minLength={8} autoComplete="new-password" className="input" />
+          <PasswordInput id="cp-new" name="newPassword" required minLength={8} autoComplete="new-password" placeholder="New password" />
         </Field>
         <Field label="Confirm new password" htmlFor="cp-confirm" required>
-          <input id="cp-confirm" name="confirmPassword" type="password" required minLength={8} autoComplete="new-password" className="input" />
+          <PasswordInput id="cp-confirm" name="confirmPassword" required minLength={8} autoComplete="new-password" placeholder="Confirm new password" />
         </Field>
       </div>
       <SubmitButton variant="dark" pendingText="Updating…">

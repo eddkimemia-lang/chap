@@ -2,6 +2,7 @@ import { Header } from "@/components/shop/Header";
 import { Footer } from "@/components/shop/Footer";
 import { FloatingWhatsApp } from "@/components/shop/FloatingWhatsApp";
 import { MobileBottomNav } from "@/components/shop/MobileBottomNav";
+import { AnalyticsTracker } from "@/components/shop/AnalyticsTracker";
 import { getSessionUser, isStaff } from "@/lib/auth";
 import { getCartCount } from "@/modules/cart/service";
 
@@ -25,6 +26,7 @@ export default async function ShopLayout({ children }: { children: React.ReactNo
       <Footer />
       <FloatingWhatsApp />
       <MobileBottomNav cartCount={cartCount} accountHref={accountHref} staff={staff} />
+      <AnalyticsTracker />
     </div>
   );
 }
