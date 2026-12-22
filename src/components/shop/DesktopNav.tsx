@@ -6,12 +6,12 @@ import { usePathname } from "next/navigation";
 import { ArrowRight, ChevronDown, Flame, HandCoins, LayoutGrid } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-type NavCategory = { id: string; name: string; slug: string; children: { id: string; name: string; slug: string }[] };
+type NavCategory = { id: string; name: string; slug: string };
 
 /**
  * Desktop primary navigation with an "All Categories" mega menu.
- * Keeps the fixed bar short (no horizontal scrolling) while exposing every category
- * and subcategory in a full-width, multi-column panel.
+ * The bar is centred and stays short (no horizontal scrolling); hovering "All Categories"
+ * opens a full-width panel listing the main categories.
  */
 export function DesktopNav({ categories }: { categories: NavCategory[] }) {
   const [open, setOpen] = useState(false);
@@ -42,8 +42,8 @@ export function DesktopNav({ categories }: { categories: NavCategory[] }) {
   const linkClass = "shrink-0 whitespace-nowrap rounded-lg px-2.5 py-2 text-[13px] font-semibold text-ink-700 transition hover:bg-brand-50 hover:text-brand-700";
 
   return (
-    <div ref={rootRef} className="relative">
-      <div className="container-chap flex items-center gap-1 py-1.5">
+    <div ref={rootRef} className="relative" onMouseEnter={() => setOpen(true)} onMouseLeave={() => setOpen(false)}>
+      <div className="container-chap flex items-center justify-center gap-1 py-1.5">
         <Link href="/deals" className="mr-1 inline-flex shrink-0 items-center gap-1.5 rounded-md bg-brand-600 px-3 py-2 text-[13px] font-extrabold text-white hover:bg-brand-700">
           <Flame className="h-4 w-4" /> Super Deals
         </Link>
@@ -53,7 +53,7 @@ export function DesktopNav({ categories }: { categories: NavCategory[] }) {
 
         <button
           type="button"
-          onClick={() => setOpen((v) => !v)}
+          onClick={() => setOpen(true)}
           aria-expanded={open}
           aria-haspopup="true"
           aria-controls="category-mega-menu"
@@ -73,7 +73,7 @@ export function DesktopNav({ categories }: { categories: NavCategory[] }) {
         <Link href="/b2b" className={linkClass}>
           CHAP Business
         </Link>
-        <Link href="/resellers" className="ml-auto shrink-0 whitespace-nowrap rounded-lg px-2.5 py-2 text-[13px] font-bold text-emerald-700 hover:bg-emerald-50">
+        <Link href="/resellers" className="shrink-0 whitespace-nowrap rounded-lg px-2.5 py-2 text-[13px] font-bold text-emerald-700 hover:bg-emerald-50">
           Sell with Chap →
         </Link>
       </div>
@@ -98,35 +98,20 @@ export function DesktopNav({ categories }: { categories: NavCategory[] }) {
                 <Link href="/products?sort=newest" onClick={close} className="flex items-center justify-between rounded-lg px-3 py-2 text-xs font-semibold text-ink-200 hover:bg-white/10 hover:text-white">
                   New arrivals <ArrowRight className="h-3.5 w-3.5" />
                 </Link>
-                <Link href="/lipa-mdogo-mdogo" onClick={close} className="flex items-center justify-between rounded-lg px-3 py-2 text-xs font-semibold text-ink-200 hover:bg-white/10 hover:text-white">
-                  Lipa Mdogo Mdogo <ArrowRight className="h-3.5 w-3.5" />
-                </Link>
               </div>
             </div>
 
-            <div className="grid grid-cols-2 gap-x-8 gap-y-5 xl:grid-cols-3">
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
               {categories.map((c) => (
-                <div key={c.id} className="min-w-0">
-                  <Link
-                    href={`/category/${c.slug}`}
-                    onClick={close}
-                    className="group inline-flex items-center gap-1.5 text-sm font-extrabold text-ink-900 transition hover:text-brand-600"
-                  >
-                    {c.name}
-                    <ArrowRight className="h-3.5 w-3.5 text-ink-300 transition group-hover:translate-x-0.5 group-hover:text-brand-600" />
-                  </Link>
-                  {c.children.length > 0 && (
-                    <ul className="mt-2 space-y-1.5 border-l border-ink-100 pl-3">
-                      {c.children.map((sub) => (
-                        <li key={sub.id}>
-                          <Link href={`/category/${sub.slug}`} onClick={close} className="block text-xs font-medium text-ink-500 transition hover:text-brand-600">
-                            {sub.name}
-                          </Link>
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                </div>
+                <Link
+                  key={c.id}
+                  href={`/category/${c.slug}`}
+                  onClick={close}
+                  className="group flex items-center justify-between gap-2 rounded-xl border border-ink-100 bg-white px-4 py-3 text-sm font-bold text-ink-800 shadow-card transition hover:-translate-y-0.5 hover:border-brand-200 hover:bg-brand-50/40 hover:text-brand-700 hover:shadow-pop"
+                >
+                  <span className="line-clamp-1">{c.name}</span>
+                  <ArrowRight className="h-4 w-4 shrink-0 text-ink-300 transition group-hover:translate-x-0.5 group-hover:text-brand-600" />
+                </Link>
               ))}
               {categories.length === 0 && <p className="text-sm text-ink-500">Categories are being updated. Browse all products instead.</p>}
             </div>
