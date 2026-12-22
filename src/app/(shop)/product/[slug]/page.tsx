@@ -255,6 +255,7 @@ export default async function ProductPage({ params, searchParams }: Props) {
               lipa={{
                 enabled: settings.lipaMdogoEnabled,
                 depositPct: settings.lipaMdogoDepositPct,
+                interestPct: settings.lipaMdogoInterestPct,
                 maxCents: settings.lipaMdogoMaxCents,
                 minCents: LIPA_MIN_ORDER_CENTS,
               }}

@@ -16,12 +16,14 @@ export function ShareTools({
   code,
   compact = false,
   className,
+  codeTitle = "Copy code",
 }: {
   url: string;
   title: string;
   code?: string;
   compact?: boolean;
   className?: string;
+  codeTitle?: string;
 }) {
   const [copied, setCopied] = useState<"link" | "code" | null>(null);
 
@@ -85,7 +87,7 @@ export function ShareTools({
         {!compact && "Share"}
       </button>
       {code && (
-        <button type="button" onClick={() => copy(code, "code")} className={iconBtn} title="Copy your reseller code">
+        <button type="button" onClick={() => copy(code, "code")} className={iconBtn} title={codeTitle}>
           {copied === "code" ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
           {copied === "code" ? "Code copied!" : `Code ${code}`}
         </button>

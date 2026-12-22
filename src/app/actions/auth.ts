@@ -1,17 +1,20 @@
 "use server";
 
-import { headers } from "next/headers";
+import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 import type { Role } from "@prisma/client";
 import { db } from "@/lib/db";
-import { createSession, destroySession, getClientIp, hashPassword, isStaff, verifyPassword } from "@/lib/auth";
+import { createSession, destroySession, getClientIp, getSessionUser, hashPassword, isStaff, verifyPassword } from "@/lib/auth";
 import { rateLimit } from "@/lib/rate-limit";
 import { logAudit } from "@/lib/audit";
 import { notify, BRAND_SIGNATURE } from "@/lib/notify";
 import { siteUrl } from "@/lib/seo";
+import { getSettings } from "@/lib/settings";
 import { normalizeKenyanPhone } from "@/lib/utils";
 import { createResetToken, verifyResetToken } from "@/lib/reset-token";
 import { mergeCartsOnLogin } from "@/modules/cart/service";
+import { sendVerificationEmail } from "@/modules/auth/emails";
+import { generateUniqueCouponCode, generateUniqueReferralCode, resolveReferralCode } from "@/modules/referrals/service";
 
 export type AuthFormState = { ok: boolean; message: string } | null;
 
@@ -67,6 +70,8 @@ export async function registerAction(_prev: AuthFormState, formData: FormData): 
   const confirm = String(formData.get("confirmPassword") ?? "");
   const next = safeNext(String(formData.get("next") ?? ""));
   const optIn = formData.get("newsletter") === "on";
+  const cookieStore = await cookies();
+  const rawReferral = String(formData.get("ref") ?? "").trim() || cookieStore.get("chap_ref")?.value || "";
 
   if (name.length < 2 || name.length > 80) return { ok: false, message: "Enter your full name" };
   if (!EMAIL_RE.test(email)) return { ok: false, message: "Enter a valid email address" };
@@ -86,16 +91,60 @@ export async function registerAction(_prev: AuthFormState, formData: FormData): 
   }
 
   const passwordHash = await hashPassword(password);
+  const settings = await getSettings();
+  const referrer = settings.referralEnabled ? await resolveReferralCode(rawReferral) : null;
+  const welcomePct = referrer ? settings.referralFriendDiscountPct : settings.welcomeDiscountPct;
+  const now = new Date();
+  const referralCode = await generateUniqueReferralCode();
+  const welcomeCouponCode = welcomePct > 0 ? await generateUniqueCouponCode("WELCOME") : null;
+
   let userId: string;
   try {
-    const user = await db.user.create({
-      data: { name, email, phone, passwordHash, role: "CUSTOMER", status: "ACTIVE" },
-      select: { id: true },
+    const created = await db.$transaction(async (tx) => {
+      if (welcomeCouponCode) {
+        await tx.coupon.create({
+          data: {
+            code: welcomeCouponCode,
+            type: "PERCENT",
+            value: welcomePct,
+            description: `${referrer ? "Referred friend" : "New account"} welcome discount — ${email}`,
+            minSubtotalCents: settings.welcomeMinSubtotalCents,
+            maxDiscountCents: settings.welcomeMaxDiscountCents > 0 ? settings.welcomeMaxDiscountCents : null,
+            startsAt: now,
+            endsAt: new Date(now.getTime() + settings.welcomeCouponDays * 24 * 60 * 60_000),
+            usageLimit: 1,
+            perCustomerLimit: 1,
+            firstOrderOnly: true,
+            active: true,
+          },
+        });
+      }
+      const user = await tx.user.create({
+        data: {
+          name,
+          email,
+          phone,
+          passwordHash,
+          role: "CUSTOMER",
+          status: "ACTIVE",
+          referralCode,
+          welcomeCouponCode,
+        },
+        select: { id: true },
+      });
+      if (referrer) {
+        await tx.referral.create({
+          data: { referrerId: referrer.id, referredUserId: user.id, code: referrer.code, friendCouponCode: welcomeCouponCode },
+        });
+      }
+      return user;
     });
-    userId = user.id;
+    userId = created.id;
     await db.loyaltyAccount.create({ data: { userId } }).catch(() => undefined);
   } catch (err) {
     console.error("[auth] register failed", err);
+    const code = (err as { code?: string }).code;
+    if (code === "P2002") return { ok: false, message: "That email or phone number is already used by another account." };
     return { ok: false, message: "We couldn't create your account right now. Please try again." };
   }
 
@@ -111,18 +160,51 @@ export async function registerAction(_prev: AuthFormState, formData: FormData): 
 
   await createSession(userId);
   await mergeCartsOnLogin(userId);
-  await logAudit({ actor: { id: userId, name, role: "CUSTOMER" }, action: "auth.register", entity: "User", entityId: userId });
+  await logAudit({
+    actor: { id: userId, name, role: "CUSTOMER" },
+    action: "auth.register",
+    entity: "User",
+    entityId: userId,
+    meta: { referredBy: referrer?.id ?? null, welcomeCouponCode, welcomePct },
+  });
 
-  await notify({
-    channel: "EMAIL",
-    to: email,
-    subject: "Welcome to CHAP — Super Deals. Smart Shopping.",
-    body: `Hi ${name},\n\nWelcome to CHAP! Your account is ready. Shop Super Deals, track orders and earn loyalty points on every purchase.\n\nStart shopping: ${siteUrl()}/deals${BRAND_SIGNATURE}`,
-    template: "welcome",
-    userId,
-  }).catch(() => undefined);
+  // Registration verification email (also carries the welcome discount + referral link).
+  await sendVerificationEmail(
+    { id: userId, name, email, referralCode, welcomeCouponCode },
+    { referredByName: referrer?.name ?? null },
+  ).catch((err) => console.error("[auth] verification email failed", err));
 
-  redirect(next ?? "/account");
+  redirect(next ?? "/account?welcome=1");
+}
+
+// ─── Email verification ──────────────────────────────────────────────────────
+
+/** Re-send the verification link to a signed-in, unverified account. */
+export async function resendVerificationEmailAction(_prev: AuthFormState, _formData: FormData): Promise<AuthFormState> {
+  const user = await getSessionUser();
+  if (!user) return { ok: false, message: "Sign in to resend your verification email." };
+  if (user.emailVerifiedAt) return { ok: true, message: "Your email address is already verified." };
+
+  const limit = rateLimit(`verify-resend:${user.id}`, 3, 15 * 60_000);
+  if (!limit.ok) return { ok: false, message: "Too many requests. Please wait a few minutes before trying again." };
+
+  const row = await db.user.findUnique({
+    where: { id: user.id },
+    select: { id: true, name: true, email: true, referralCode: true, welcomeCouponCode: true, status: true },
+  });
+  if (!row || row.status !== "ACTIVE") return { ok: false, message: "This account is not active. Please contact support." };
+
+  const result = await sendVerificationEmail(row).catch((err) => {
+    console.error("[auth] resend verification failed", err);
+    return { ok: false, provider: "smtp", error: "send failed" };
+  });
+  await logAudit({ actor: user, action: "auth.verification_resent", entity: "User", entityId: user.id, meta: { provider: result.provider, ok: result.ok } });
+
+  if (!result.ok) return { ok: false, message: "We couldn't send the verification email right now. Please try again shortly." };
+  if (result.provider === "console") {
+    return { ok: true, message: "Verification email generated, but SMTP delivery is not configured in this environment. Ask the site owner to set the SMTP_* variables." };
+  }
+  return { ok: true, message: `Verification email sent to ${user.email}. Check your inbox and spam folder.` };
 }
 
 // ─── Logout ──────────────────────────────────────────────────────────────────

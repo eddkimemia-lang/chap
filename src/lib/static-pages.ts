@@ -167,7 +167,7 @@ CHAP is a Kenyan online retailer and marketplace operated by CHAP Kenya. CHAP se
 ## 5. Orders and payment
 - Placing an order is an offer to buy. An order is accepted when we confirm it and receive payment (or confirm cash-on-delivery eligibility).
 - We accept **M-Pesa** (STK Push), **Lipa Mdogo Mdogo** weekly installments, **pay on delivery** (cash on delivery) in approved zones, and **manual bank transfer** where offered. M-Pesa payments are processed through Safaricom's Daraja API; an order is only marked paid when we receive confirmed payment from the provider.
-- **Lipa Mdogo Mdogo** is an in-house installment plan: pay the stated deposit today (currently 30% of the order total) and the balance in weekly installments over the term you select at checkout (4, 8, 12 or 24 weeks) at 0% interest. Items are reserved and dispatched only after the final installment is confirmed paid. Weekly payments are collected via M-Pesa STK Push; missed payments may delay delivery and unpaid plans may be cancelled and the reservation released. Plans cancelled before dispatch are refunded for amounts paid, less any delivery costs already incurred.
+- **Lipa Mdogo Mdogo** is an in-house installment plan: pay the stated deposit today (currently 30% of the order total) and the remaining balance in weekly installments over the term you select at checkout (4, 8, 12 or 24 weeks). A flat interest rate of 10% applies to the financed balance (the order total less the deposit) and is included in the weekly installments; the deposit, interest and total payable are shown clearly at checkout. Items are reserved and dispatched only after the final installment is confirmed paid. Weekly payments are collected via M-Pesa STK Push; missed payments may delay delivery and unpaid plans may be cancelled and the reservation released. Plans cancelled before dispatch are refunded for amounts paid, less any delivery costs already incurred.
 - For **pay on delivery** orders, CHAP may call you to confirm the order before dispatch. High-value pay-on-delivery orders may require confirmation. Please inspect the goods before paying the rider.
 - We may cancel and refund an order if the item is unavailable, if payment is not completed, if the delivery address is outside our service area, or if we suspect fraud.
 
@@ -212,7 +212,7 @@ CHAP is a Kenyan online retailer and marketplace built to make smart shopping si
 ## What makes CHAP different
 - **Super Deals every day** — flash sales, payday offers and clearance prices with transparent countdowns.
 - **Verified marketplace partners** — trusted suppliers list products alongside CHAP's own catalogue, with one checkout and one customer promise.
-- **M-Pesa first, pay small small** — pay securely with M-Pesa STK Push, spread the cost with Lipa Mdogo Mdogo weekly installments (30% deposit, 0% interest), pay on delivery in approved zones, or use manual bank transfer.
+- **M-Pesa first, pay small small** — pay securely with M-Pesa STK Push, spread the cost with Lipa Mdogo Mdogo weekly installments (30% deposit, 10% interest on the financed balance), pay on delivery in approved zones, or use manual bank transfer.
 - **Delivered across all 47 counties** — doorstep, courier or pickup point options.
 - **Rewards that add up** — earn loyalty points on every paid order and redeem them at checkout.
 - **Earn with CHAP** — resellers earn commission sharing deals, and businesses get formal B2B quotations.

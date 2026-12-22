@@ -13,8 +13,8 @@ import { getActiveDealMap } from "@/modules/catalog/queries";
  */
 
 function lipaLine(cents: number, settings: StoreSettings): string {
-  const q = quoteLipaPlan(cents, 8, settings.lipaMdogoDepositPct);
-  return `${formatKES(q.depositCents)} deposit + ${formatKES(q.installmentCents)}/week × 8`;
+  const q = quoteLipaPlan(cents, 8, settings.lipaMdogoDepositPct, settings.lipaMdogoInterestPct);
+  return `${formatKES(q.depositCents)} deposit + ${formatKES(q.installmentCents)}/week × 8 (total ${formatKES(q.totalCents)}, incl. ${formatKES(q.interestCents)} interest)`;
 }
 
 function oneLine(text: string, max = 180): string {
@@ -87,7 +87,7 @@ export async function buildLlmsIndex(): Promise<string> {
     `- Currency: Kenyan Shillings (KES). Prices shown include VAT where applicable.`,
     `- Payment methods: M-Pesa STK Push (Safaricom Daraja, confirmed via verified callback), Lipa Mdogo Mdogo weekly installments, pay on delivery / cash on delivery in approved zones, and bank transfer / invoice.`,
     settings.lipaMdogoEnabled
-      ? `- Lipa Mdogo Mdogo ("pay small small"): pay a ${settings.lipaMdogoDepositPct}% deposit today, then weekly M-Pesa installments over 4, 8, 12 or 24 weeks at 0% interest. Available for orders up to ${formatKES(settings.lipaMdogoMaxCents)}. Items are reserved and dispatched once the plan is fully paid.`
+      ? `- Lipa Mdogo Mdogo ("pay small small"): pay a ${settings.lipaMdogoDepositPct}% deposit today, then weekly M-Pesa installments over 4, 8, 12 or 24 weeks with ${settings.lipaMdogoInterestPct}% flat interest on the financed balance. Available for orders up to ${formatKES(settings.lipaMdogoMaxCents)}. Items are reserved and dispatched once the plan is fully paid.`
       : "- Lipa Mdogo Mdogo: currently unavailable.",
     settings.codEnabled
       ? `- Pay on delivery (cash on delivery): available in approved counties up to ${formatKES(settings.codMaxCents)}; orders of ${formatKES(settings.codHighRiskCents)} or more are confirmed by phone before dispatch.`
@@ -144,13 +144,13 @@ export async function buildLlmsFull(): Promise<string> {
   const lines: string[] = [
     "# CHAP Kenya — Full store knowledge file",
     "",
-    `> ${settings.lipaMdogoEnabled ? `CHAP Super Deals sells genuine electronics, appliances and fashion across Kenya. Payment: M-Pesa STK Push, Lipa Mdogo Mdogo (${settings.lipaMdogoDepositPct}% deposit + weekly installments, 0% interest), pay on delivery in approved zones, or bank transfer.` : "CHAP Super Deals sells genuine electronics, appliances and fashion across Kenya with M-Pesa and bank transfer."}`,
+    `> ${settings.lipaMdogoEnabled ? `CHAP Super Deals sells genuine electronics, appliances and fashion across Kenya. Payment: M-Pesa STK Push, Lipa Mdogo Mdogo (${settings.lipaMdogoDepositPct}% deposit + weekly installments, ${settings.lipaMdogoInterestPct}% interest on the financed balance), pay on delivery in approved zones, or bank transfer.` : "CHAP Super Deals sells genuine electronics, appliances and fashion across Kenya with M-Pesa and bank transfer."}`,
     "",
     "## Contact & policies",
     `- Website: ${base}`,
     `- WhatsApp support: https://wa.me/${settings.whatsappNumber}`,
     `- Phone: ${settings.supportPhone} · Email: ${settings.supportEmail}`,
-    `- Lipa Mdogo Mdogo: ${settings.lipaMdogoEnabled ? `${settings.lipaMdogoDepositPct}% deposit, weekly payments over 4/8/12/24 weeks, 0% interest, orders up to ${formatKES(settings.lipaMdogoMaxCents)}.` : "Not available."}`,
+    `- Lipa Mdogo Mdogo: ${settings.lipaMdogoEnabled ? `${settings.lipaMdogoDepositPct}% deposit, weekly payments over 4/8/12/24 weeks, ${settings.lipaMdogoInterestPct}% flat interest on the financed balance, orders up to ${formatKES(settings.lipaMdogoMaxCents)}.` : "Not available."}`,
     `- Pay on delivery: ${settings.codEnabled ? `available in approved counties up to ${formatKES(settings.codMaxCents)}; call confirmation at ${formatKES(settings.codHighRiskCents)}+.` : "Not available."}`,
     `- Free delivery threshold: ${settings.freeDeliveryThresholdCents > 0 ? formatKES(settings.freeDeliveryThresholdCents) : "not applicable"}. Return window: ${settings.returnWindowDays} days.`,
     `- Pages: [Shipping](${base}/shipping) · [Returns](${base}/returns) · [FAQ](${base}/faq) · [Lipa Mdogo Mdogo](${base}/lipa-mdogo-mdogo) · [Pay on delivery](${base}/pay-on-delivery)`,

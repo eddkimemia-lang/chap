@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Gift, Heart, LifeBuoy, Package, PlusCircle, Sparkles, Star } from "lucide-react";
+import { ArrowRight, CheckCircle2, Gift, Heart, LifeBuoy, Package, PlusCircle, Sparkles, Star, Ticket, Users } from "lucide-react";
 import { requireUser } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { getSettings } from "@/lib/settings";
@@ -10,9 +10,12 @@ import { TIER_LABEL, earnMultiplierForTier, getOrCreateLoyaltyAccount, tierForLi
 import { Badge } from "@/components/ui/Badge";
 import { buttonClasses } from "@/components/ui/Button";
 
-export default async function AccountDashboardPage() {
+type Props = { searchParams: Promise<{ welcome?: string }> };
+
+export default async function AccountDashboardPage({ searchParams }: Props) {
   const user = await requireUser("/account");
-  const [orders, orderCount, wishlistCount, openTickets, loyalty, settings] = await Promise.all([
+  const sp = await searchParams;
+  const [orders, orderCount, wishlistCount, openTickets, loyalty, settings, welcomeCoupon] = await Promise.all([
     db.order.findMany({
       where: { userId: user.id },
       orderBy: { createdAt: "desc" },
@@ -24,7 +27,11 @@ export default async function AccountDashboardPage() {
     db.supportTicket.count({ where: { userId: user.id, status: { in: ["OPEN", "IN_PROGRESS"] } } }),
     getOrCreateLoyaltyAccount(user.id),
     getSettings(),
+    user.welcomeCouponCode
+      ? db.coupon.findUnique({ where: { code: user.welcomeCouponCode }, select: { code: true, value: true, minSubtotalCents: true, endsAt: true, active: true, usedCount: true, usageLimit: true } })
+      : Promise.resolve(null),
   ]);
+  const welcomeCouponAvailable = !!welcomeCoupon && welcomeCoupon.active && (!welcomeCoupon.endsAt || welcomeCoupon.endsAt.getTime() > Date.now()) && (welcomeCoupon.usageLimit == null || welcomeCoupon.usedCount < welcomeCoupon.usageLimit);
 
   const tier = tierForLifetimeSpent(loyalty.lifetimeSpentCents, settings);
   const multiplier = earnMultiplierForTier(tier, settings);
@@ -50,6 +57,20 @@ export default async function AccountDashboardPage() {
           <PlusCircle className="h-4 w-4" /> Continue shopping
         </Link>
       </div>
+
+      {sp.welcome === "1" && (
+        <div className="rounded-2xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-900">
+          <p className="flex items-center gap-2 font-extrabold">
+            <CheckCircle2 className="h-4 w-4" /> Welcome to CHAP! Your account is ready.
+          </p>
+          <p className="mt-1 text-xs leading-relaxed text-emerald-800">
+            {welcomeCouponAvailable && welcomeCoupon
+              ? `Your welcome discount code is ${welcomeCoupon.code} — ${welcomeCoupon.value}% off your first order (min. spend ${formatKES(welcomeCoupon.minSubtotalCents ?? 0)}). We've also emailed a verification link to ${user.email}.`
+              : `We've emailed a verification link to ${user.email}. Confirm it to secure your account.`}{" "}
+            <Link href="/account/referrals" className="font-bold underline">Invite friends to earn {formatKES(settings.referralRewardCents)}</Link>.
+          </p>
+        </div>
+      )}
 
       <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
         {stats.map((s) => (
@@ -138,6 +159,37 @@ export default async function AccountDashboardPage() {
                 <Sparkles className="h-4 w-4" /> View rewards
               </Link>
             </div>
+          </div>
+
+          {welcomeCoupon && welcomeCouponAvailable && (
+            <div className="rounded-2xl border border-brand-100 bg-white p-5 shadow-card">
+              <h3 className="flex items-center gap-2 text-sm font-extrabold text-ink-900">
+                <Ticket className="h-4 w-4 text-brand-600" /> Welcome discount
+              </h3>
+              <p className="mt-2 text-xs text-ink-500">Use this code on your first order:</p>
+              <p className="mt-2 rounded-xl border border-dashed border-brand-300 bg-brand-50/60 px-3 py-2 text-center font-mono text-base font-black tracking-wider text-ink-900">
+                {welcomeCoupon.code}
+              </p>
+              <p className="mt-2 text-[11px] text-ink-500">
+                {welcomeCoupon.value}% off · min. spend {formatKES(welcomeCoupon.minSubtotalCents ?? 0)}
+                {welcomeCoupon.endsAt ? ` · expires ${formatDate(welcomeCoupon.endsAt)}` : ""}
+              </p>
+              <Link href="/products" className={buttonClasses("primary", "sm", "mt-3 w-full")}>
+                Shop with my code <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+            </div>
+          )}
+
+          <div className="rounded-2xl border border-ink-100 bg-white p-5 shadow-card">
+            <h3 className="flex items-center gap-2 text-sm font-extrabold text-ink-900">
+              <Users className="h-4 w-4 text-brand-600" /> Invite friends, earn rewards
+            </h3>
+            <p className="mt-1.5 text-xs leading-relaxed text-ink-500">
+              Friends get {settings.referralFriendDiscountPct}% off their first order. You earn {formatKES(settings.referralRewardCents)} when their first order is delivered.
+            </p>
+            <Link href="/account/referrals" className={buttonClasses("outline", "sm", "mt-3 w-full")}>
+              Share my referral link <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
           </div>
 
           <div className="rounded-2xl border border-ink-100 bg-white p-5 shadow-card">

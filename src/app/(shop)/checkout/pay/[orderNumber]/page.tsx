@@ -67,11 +67,12 @@ export default async function PayOrderPage({ params }: Props) {
   const plan = order.installmentPlan;
   const planActive = !!plan && plan.status === "ACTIVE";
   const planTotals = plan ? lipaPlanTotals(plan) : null;
+  const totalDueCents = plan ? plan.depositCents + plan.financedCents : order.totalCents;
   const planNext = planActive ? plan.installments.find((i) => i.status === "PENDING") ?? null : null;
   const cancelled = order.status === "CANCELLED" || order.status === "RETURNED";
   const waSupportUrl = whatsappUrl(
     settings.whatsappNumber,
-    `Hi CHAP, I need help paying for order ${order.orderNumber} (${formatKES(order.totalCents)}).`,
+    `Hi CHAP, I need help paying for order ${order.orderNumber} (${formatKES(totalDueCents)}).`,
   );
   const mailUrl = `mailto:${settings.supportEmail}?subject=${encodeURIComponent(`Payment for order ${order.orderNumber}`)}`;
 
@@ -93,7 +94,8 @@ export default async function PayOrderPage({ params }: Props) {
         </h1>
         <p className="mt-1 text-sm text-ink-500">
           Order <strong className="text-ink-800">{order.orderNumber}</strong> · Total due{" "}
-          <strong className="text-ink-900">{formatKES(order.totalCents)}</strong>.{" "}
+          <strong className="text-ink-900">{formatKES(totalDueCents)}</strong>
+          {plan && plan.interestCents > 0 ? ` (incl. ${formatKES(plan.interestCents)} interest)` : ""}.{" "}
           {plan && planTotals ? (
             <>
               <strong className="text-ink-800">{formatKES(plan.paidCents)}</strong> paid ·{" "}

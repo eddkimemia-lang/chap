@@ -52,7 +52,7 @@ export function ProductPurchasePanel({
   stock: number;
   variants: PurchaseVariant[];
   isWishlisted: boolean;
-  lipa?: { enabled: boolean; depositPct: number; maxCents: number; minCents: number };
+  lipa?: { enabled: boolean; depositPct: number; interestPct: number; maxCents: number; minCents: number };
 }) {
   const router = useRouter();
   const firstAvailable = variants.find((v) => v.stock > 0) ?? variants[0] ?? null;
@@ -83,7 +83,7 @@ export function ProductPurchasePanel({
   const out = currentStock <= 0;
   const lipaQuote =
     lipa && lipa.enabled && unitPrice >= lipa.minCents && (lipa.maxCents <= 0 || unitPrice <= lipa.maxCents)
-      ? quoteLipaPlan(unitPrice, 8, lipa.depositPct)
+      ? quoteLipaPlan(unitPrice, 8, lipa.depositPct, lipa.interestPct)
       : null;
   const selectedLabel = selected ? ` — ${selected.name}` : "";
   const waOrderHref = whatsappUrl(
@@ -295,11 +295,12 @@ export function ProductPurchasePanel({
             <div className="min-w-0">
               <p className="flex flex-wrap items-center gap-2 text-sm font-extrabold text-ink-900">
                 Lipa Mdogo Mdogo
-                <span className="rounded-full bg-white px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-brand-700">0% interest</span>
+                <span className="rounded-full bg-white px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-brand-700">{lipaQuote.interestPct}% interest</span>
               </p>
               <p className="mt-1 text-xs leading-relaxed text-ink-600">
                 Own it today: pay a <strong className="text-ink-900">{formatKES(lipaQuote.depositCents)}</strong> deposit ({lipaQuote.depositPct}%), then{" "}
-                <strong className="text-ink-900">{formatKES(lipaQuote.installmentCents)}/week</strong> for {lipaQuote.weeks} weeks via M-Pesa. Choose{" "}
+                <strong className="text-ink-900">{formatKES(lipaQuote.installmentCents)}/week</strong> for {lipaQuote.weeks} weeks via M-Pesa. Total payable{" "}
+                <strong className="text-ink-900">{formatKES(lipaQuote.totalCents)}</strong> (incl. {formatKES(lipaQuote.interestCents)} interest). Choose{" "}
                 <strong className="text-ink-800">Lipa Mdogo Mdogo</strong> at checkout — we reserve your item and deliver once fully paid.
               </p>
               <Link href="/lipa-mdogo-mdogo" className="mt-1.5 inline-flex items-center gap-1 text-xs font-bold text-brand-700 hover:text-brand-800">

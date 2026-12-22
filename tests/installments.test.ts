@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   buildLipaSchedule,
   clampDepositPct,
+  clampInterestPct,
   isLipaTermWeeks,
   lipaPlanTotals,
   quoteLipaPlan,
@@ -9,44 +10,76 @@ import {
 } from "@/modules/installments/plans";
 
 describe("quoteLipaPlan", () => {
-  it("splits into a 30% deposit and equal weekly installments", () => {
-    const q = quoteLipaPlan(2_899_900, 8, 30);
+  it("splits into a 30% deposit plus weekly installments with 10% interest on the financed balance", () => {
+    const q = quoteLipaPlan(2_899_900, 8, 30); // KES 28,999
+    expect(q.depositPct).toBe(30);
+    expect(q.interestPct).toBe(10);
+    expect(q.orderTotalCents).toBe(2_899_900);
     expect(q.depositCents).toBe(870_000);
-    expect(q.financedCents).toBe(2_029_900);
-    expect(q.installmentCents).toBe(253_800);
+    expect(q.principalCents).toBe(2_029_900);
+    expect(q.interestCents).toBe(203_000);
+    expect(q.financedCents).toBe(2_232_900);
+    expect(q.installmentCents).toBe(279_200);
     expect(q.installments).toHaveLength(8);
-    expect(q.finalInstallmentCents).toBe(253_300);
+    expect(q.finalInstallmentCents).toBe(278_500);
     expect(q.installments.reduce((s, n) => s + n, 0)).toBe(q.financedCents);
+    expect(q.totalCents).toBe(3_102_900);
     expect(q.depositCents + q.installments.reduce((s, n) => s + n, 0)).toBe(q.totalCents);
+    expect(q.totalCents).toBe(q.orderTotalCents + q.interestCents);
   });
 
-  it("rounds the deposit to whole shillings and never charges interest", () => {
-    const q = quoteLipaPlan(3_499_00, 4, 30); // KES 3,499
+  it("charges 10% only on the balance after the deposit", () => {
+    const q = quoteLipaPlan(3_499_00, 4, 30, 10); // KES 3,499
     expect(q.depositCents).toBe(105_000);
-    expect(q.financedCents).toBe(244_900);
-    expect(q.installments).toEqual([61_300, 61_300, 61_300, 61_000]);
-    expect(q.installments.reduce((s, n) => s + n, 0)).toBe(q.financedCents);
+    expect(q.principalCents).toBe(244_900);
+    expect(q.interestCents).toBe(24_500);
+    expect(q.financedCents).toBe(269_400);
+    expect(q.installments).toEqual([67_400, 67_400, 67_400, 67_200]);
+    expect(q.totalCents).toBe(374_400);
+  });
+
+  it("preserves the old maths when the interest rate is 0%", () => {
+    const q = quoteLipaPlan(2_899_900, 8, 30, 0);
+    expect(q.depositCents).toBe(870_000);
+    expect(q.interestCents).toBe(0);
+    expect(q.financedCents).toBe(2_029_900);
+    expect(q.installmentCents).toBe(253_800);
+    expect(q.finalInstallmentCents).toBe(253_300);
+    expect(q.totalCents).toBe(2_899_900);
+
+    const fourWeek = quoteLipaPlan(3_499_00, 4, 30, 0);
+    expect(fourWeek.installments).toEqual([61_300, 61_300, 61_300, 61_000]);
   });
 
   it("works across every supported term", () => {
     for (const weeks of [4, 8, 12, 24]) {
-      const q = quoteLipaPlan(7_699_900, weeks, 30);
+      const q = quoteLipaPlan(7_699_900, weeks, 30, 10);
       expect(q.installments).toHaveLength(weeks);
       expect(q.installments.reduce((s, n) => s + n, 0)).toBe(q.financedCents);
       expect(q.depositCents + q.financedCents).toBe(q.totalCents);
       expect(q.depositCents).toBe(2_310_000);
+      expect(q.interestCents).toBe(539_000);
+      expect(q.totalCents).toBe(8_238_900);
     }
   });
 
-  it("clamps deposit percentages and term lengths to safe limits", () => {
+  it("clamps deposit and interest percentages to safe limits", () => {
     expect(clampDepositPct(5)).toBe(10);
     expect(clampDepositPct(250)).toBe(90);
     expect(clampDepositPct(Number.NaN)).toBe(30);
-    const q = quoteLipaPlan(1_000_000, 99, 95);
+    expect(clampInterestPct(-5)).toBe(0);
+    expect(clampInterestPct(250)).toBe(100);
+    expect(clampInterestPct(Number.NaN)).toBe(10);
+    expect(clampInterestPct(12.6)).toBe(13);
+    const q = quoteLipaPlan(1_000_000, 99, 95, 150);
     expect(q.weeks).toBe(24);
     expect(q.depositPct).toBe(90);
+    expect(q.interestPct).toBe(100);
     expect(q.depositCents).toBe(900_000);
-    expect(q.financedCents).toBe(100_000);
+    expect(q.principalCents).toBe(100_000);
+    expect(q.interestCents).toBe(100_000);
+    expect(q.financedCents).toBe(200_000);
+    expect(q.totalCents).toBe(1_100_000);
   });
 
   it("handles zero and tiny totals without negative amounts", () => {
@@ -54,15 +87,16 @@ describe("quoteLipaPlan", () => {
     expect(q.depositCents).toBe(0);
     expect(q.financedCents).toBe(0);
     expect(q.installments.every((n) => n === 0)).toBe(true);
-    const small = quoteLipaPlan(50, 4, 30);
+    const small = quoteLipaPlan(50, 4, 30, 10);
     expect(small.installments.reduce((s, n) => s + n, 0)).toBe(small.financedCents);
+    expect(small.totalCents).toBe(small.depositCents + small.financedCents);
   });
 });
 
 describe("buildLipaSchedule", () => {
   it("creates a deposit today and weekly installments afterwards", () => {
     const start = new Date("2026-01-01T09:00:00Z");
-    const q = quoteLipaPlan(2_899_900, 4, 30);
+    const q = quoteLipaPlan(2_899_900, 4, 30, 10);
     const rows = buildLipaSchedule(q, start);
     expect(rows).toHaveLength(5);
     expect(rows[0]).toMatchObject({ sequence: 0, amountCents: q.depositCents, dueAt: start });
@@ -88,6 +122,8 @@ describe("lipaPlanTotals", () => {
     termWeeks: 4,
     depositCents: 300_000,
     financedCents: 700_000,
+    interestPct: 10,
+    interestCents: 63_636,
     installmentCount: 4,
     installmentCents: 175_000,
     paidCents: 0,
@@ -107,6 +143,7 @@ describe("lipaPlanTotals", () => {
     plan.installments[0].status = "PAID";
     const totals = lipaPlanTotals(plan, new Date("2026-01-20T00:00:00Z"));
     expect(totals.totalDueCents).toBe(1_000_000);
+    expect(totals.interestCents).toBe(63_636);
     expect(totals.remainingCents).toBe(700_000);
     expect(totals.paidCount).toBe(1);
     expect(totals.progressPct).toBe(30);

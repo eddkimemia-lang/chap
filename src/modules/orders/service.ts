@@ -223,7 +223,7 @@ export async function createOrderFromCart(input: CreateOrderInput): Promise<Crea
       return { ok: false, error: `Lipa Mdogo Mdogo is available for orders up to ${formatKES(settings.lipaMdogoMaxCents)}.`, field: "payment" };
     }
     const weeks = isLipaTermWeeks(input.installmentWeeks) ? input.installmentWeeks : LIPA_DEFAULT_TERM_WEEKS;
-    lipaPlan = quoteLipaPlan(totalCents, weeks, settings.lipaMdogoDepositPct);
+    lipaPlan = quoteLipaPlan(totalCents, weeks, settings.lipaMdogoDepositPct, settings.lipaMdogoInterestPct);
   }
 
   // Reseller attribution (30-day last-click cookie set by middleware)
@@ -281,6 +281,8 @@ export async function createOrderFromCart(input: CreateOrderInput): Promise<Crea
               depositPct: lipaPlan.depositPct,
               depositCents: lipaPlan.depositCents,
               financedCents: lipaPlan.financedCents,
+              interestPct: lipaPlan.interestPct,
+              interestCents: lipaPlan.interestCents,
               installmentCount: lipaPlan.weeks,
               installmentCents: lipaPlan.installmentCents,
               startedAt,

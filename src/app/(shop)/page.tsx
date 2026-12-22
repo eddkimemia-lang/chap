@@ -29,6 +29,7 @@ import { getSessionUser } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { formatDate } from "@/lib/utils";
 import { getSettings } from "@/lib/settings";
+import { clampDepositPct, clampInterestPct } from "@/modules/installments/plans";
 import { SITE, defaultOgImage } from "@/lib/seo";
 import {
   getBestSellers,
@@ -180,6 +181,8 @@ export default async function HomePage() {
   const waHref = whatsappUrl(settings.whatsappNumber, "Hi CHAP! I'd like to place an order. Please help me choose the right deal.");
   const deals = dealResult.items;
   const dealCampaign = dealResult.campaign;
+  const lipaDepositPct = clampDepositPct(settings.lipaMdogoDepositPct);
+  const lipaInterestPct = clampInterestPct(settings.lipaMdogoInterestPct);
 
   return (
     <>
@@ -248,7 +251,7 @@ export default async function HomePage() {
           {[
             { icon: <Truck className="h-4 w-4" />, title: "47 counties", text: "Doorstep, courier & pickup" },
             { icon: <ShieldCheck className="h-4 w-4" />, title: "M-Pesa secured", text: "Verified STK Push payments" },
-            { icon: <CalendarClock className="h-4 w-4" />, title: "Lipa Mdogo Mdogo", text: `${settings.lipaMdogoDepositPct}% deposit · 0% interest` },
+            { icon: <CalendarClock className="h-4 w-4" />, title: "Lipa Mdogo Mdogo", text: `${lipaDepositPct}% deposit · ${lipaInterestPct}% interest` },
             { icon: <Wallet className="h-4 w-4" />, title: "Pay on delivery", text: "Cash or M-Pesa on arrival" },
             { icon: <BadgeCheck className="h-4 w-4" />, title: "Genuine products", text: "Verified suppliers & warranty" },
           ].map((item) => (
@@ -272,17 +275,19 @@ export default async function HomePage() {
             <div className="relative flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
               <div className="max-w-2xl">
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-[11px] font-extrabold uppercase tracking-widest text-white">
-                  <CalendarClock className="h-3.5 w-3.5 text-sun-300" /> Lipa Mdogo Mdogo · 0% interest
+                  <CalendarClock className="h-3.5 w-3.5 text-sun-300" /> Lipa Mdogo Mdogo · {lipaInterestPct}% interest
                 </span>
                 <h2 className="mt-2 text-2xl font-black leading-tight tracking-tight sm:text-3xl">
                   Don&apos;t wait to upgrade. <span className="text-sun-300">Lipa Mdogo Mdogo.</span>
                 </h2>
                 <p className="mt-1.5 max-w-xl text-sm leading-relaxed text-brand-100">
-                  Own the latest phones, laptops and home appliances from just a <strong className="text-white">{settings.lipaMdogoDepositPct}% deposit</strong> today.
-                  Pay the rest in easy weekly M-Pesa installments over 4, 8, 12 or 24 weeks. No credit checks. No hidden fees.
+                  Own the latest phones, laptops and home appliances from just a <strong className="text-white">{lipaDepositPct}% deposit</strong> today.
+                  Pay the rest in easy weekly M-Pesa installments over 4, 8, 12 or 24 weeks, with {lipaInterestPct}% interest on the financed balance.
+                  No credit checks. No hidden fees.
                 </p>
                 <div className="mt-2.5 flex flex-wrap gap-x-4 gap-y-1 text-[11px] font-semibold text-brand-100">
-                  <span>✓ {settings.lipaMdogoDepositPct}% deposit today</span>
+                  <span>✓ {lipaDepositPct}% deposit today</span>
+                  <span>✓ {lipaInterestPct}% interest on financed balance</span>
                   <span>✓ Weekly M-Pesa installments</span>
                   <span>✓ Reserved &amp; dispatched when fully paid</span>
                   <span>✓ Or pay on delivery in approved counties</span>

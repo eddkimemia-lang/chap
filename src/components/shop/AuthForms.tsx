@@ -12,6 +12,7 @@ import {
 } from "@/app/actions/auth";
 import { Field } from "@/components/ui/Form";
 import { SubmitButton } from "@/components/ui/SubmitButton";
+import { formatKES } from "@/lib/money";
 
 function ErrorBox({ message }: { message?: string | null }) {
   if (!message) return null;
@@ -64,12 +65,34 @@ export function LoginForm({ next, notice }: { next?: string; notice?: string }) 
 
 // ─── Register ────────────────────────────────────────────────────────────────
 
-export function RegisterForm({ next }: { next?: string }) {
+export type RegisterOffer = {
+  welcomePct: number;
+  minSpendCents: number;
+  maxDiscountCents: number;
+  referralCode?: string | null;
+  referrerName?: string | null;
+};
+
+export function RegisterForm({ next, offer }: { next?: string; offer?: RegisterOffer }) {
   const [state, formAction] = useActionState<AuthFormState, FormData>(registerAction, null);
+  const hasOffer = !!offer && offer.welcomePct > 0;
   return (
     <form action={formAction} className="space-y-4">
       {next && <input type="hidden" name="next" value={next} />}
+      {offer?.referralCode && <input type="hidden" name="ref" value={offer.referralCode} />}
       {state && !state.ok && <ErrorBox message={state.message} />}
+      {hasOffer && offer && (
+        <div className="rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-900">
+          <p className="font-extrabold">
+            {offer.referrerName ? `${offer.referrerName} invited you: ` : "Welcome offer: "}
+            {offer.welcomePct}% off your first order
+          </p>
+          <p className="mt-0.5 text-xs leading-relaxed text-emerald-800">
+            We&apos;ll email your personal one-time code right after sign-up. Minimum spend {formatKES(offer.minSpendCents)}
+            {offer.maxDiscountCents > 0 ? ` · max discount ${formatKES(offer.maxDiscountCents)}` : ""}. Valid on your first order.
+          </p>
+        </div>
+      )}
       <Field label="Full name" htmlFor="reg-name" required>
         <input id="reg-name" name="name" required autoComplete="name" placeholder="e.g. Jane Wanjiku" className="input" />
       </Field>

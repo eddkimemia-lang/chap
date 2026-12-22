@@ -54,7 +54,7 @@ export default async function CartPage() {
   const progress = threshold > 0 ? Math.min(100, Math.round((estimatedTotal / threshold) * 100)) : 0;
   const lipaQuote =
     settings.lipaMdogoEnabled && estimatedTotal >= LIPA_MIN_ORDER_CENTS && (settings.lipaMdogoMaxCents <= 0 || estimatedTotal <= settings.lipaMdogoMaxCents)
-      ? quoteLipaPlan(estimatedTotal, 8, settings.lipaMdogoDepositPct)
+      ? quoteLipaPlan(estimatedTotal, 8, settings.lipaMdogoDepositPct, settings.lipaMdogoInterestPct)
       : null;
   const whatsappOrderMessage = [
     "Hi CHAP! I'd like to order the items in my cart:",
@@ -178,7 +178,8 @@ export default async function CartPage() {
                 </p>
                 <p className="mt-1 leading-relaxed">
                   Pay <strong>{formatKES(lipaQuote.depositCents)}</strong> deposit today, then <strong>{formatKES(lipaQuote.installmentCents)}/week</strong> for {lipaQuote.weeks}{" "}
-                  weeks via M-Pesa. 0% interest.
+                  weeks via M-Pesa. {lipaQuote.interestPct}% interest on the financed balance ({formatKES(lipaQuote.interestCents)}); total payable{" "}
+                  <strong>{formatKES(lipaQuote.totalCents)}</strong>.
                 </p>
                 <Link href="/lipa-mdogo-mdogo" className="mt-1 inline-block font-bold underline underline-offset-2 hover:text-emerald-950">
                   How Lipa Mdogo Mdogo works

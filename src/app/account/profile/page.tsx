@@ -16,6 +16,9 @@ export default async function AccountProfilePage() {
         <div className="rounded-2xl border border-ink-100 bg-white p-4 shadow-card">
           <p className="text-[11px] font-bold uppercase tracking-wider text-ink-400">Email</p>
           <p className="mt-1 truncate text-sm font-extrabold text-ink-900">{user.email}</p>
+          <p className={`mt-1 text-[11px] font-bold ${user.emailVerifiedAt ? "text-emerald-700" : "text-amber-700"}`}>
+            {user.emailVerifiedAt ? "✓ Verified" : "Not verified yet"}
+          </p>
         </div>
         <div className="rounded-2xl border border-ink-100 bg-white p-4 shadow-card">
           <p className="text-[11px] font-bold uppercase tracking-wider text-ink-400">Account type</p>

@@ -12,18 +12,22 @@ export type MpesaConfig = {
   baseUrl: string;
   consumerKey: string;
   consumerSecret: string;
+  /** Business shortcode (also used with the passkey to build the STK password). */
   shortcode: string;
+  /** Buy Goods till number (PartyB). Empty = Paybill using the shortcode. */
+  tillNumber: string;
   passkey: string;
   callbackBase: string;
 };
 
 export function getMpesaConfig(): MpesaConfig {
   const env = process.env.MPESA_ENV === "production" ? "production" : "sandbox";
-  const consumerKey = process.env.MPESA_CONSUMER_KEY ?? "";
-  const consumerSecret = process.env.MPESA_CONSUMER_SECRET ?? "";
-  const shortcode = process.env.MPESA_SHORTCODE ?? "";
-  const passkey = process.env.MPESA_PASSKEY ?? "";
-  const callbackBase = (process.env.MPESA_CALLBACK_BASE || process.env.APP_URL || "").replace(/\/$/, "");
+  const consumerKey = (process.env.MPESA_CONSUMER_KEY ?? "").trim();
+  const consumerSecret = (process.env.MPESA_CONSUMER_SECRET ?? "").trim();
+  const shortcode = (process.env.MPESA_SHORTCODE ?? "").trim();
+  const tillNumber = (process.env.MPESA_TILL_NUMBER ?? "").trim();
+  const passkey = (process.env.MPESA_PASSKEY ?? "").trim();
+  const callbackBase = (process.env.MPESA_CALLBACK_BASE || process.env.APP_URL || "").trim().replace(/\/$/, "");
   return {
     configured: !!(consumerKey && consumerSecret && shortcode && passkey),
     env,
@@ -31,9 +35,27 @@ export function getMpesaConfig(): MpesaConfig {
     consumerKey,
     consumerSecret,
     shortcode,
+    tillNumber,
     passkey,
     callbackBase,
   };
+}
+
+export type MpesaTransaction = {
+  transactionType: "CustomerBuyGoodsOnline" | "CustomerPayBillOnline";
+  partyB: string;
+};
+
+/**
+ * Daraja STK Push transaction routing:
+ * - Buy Goods (Till): `TransactionType = CustomerBuyGoodsOnline`, `PartyB = till`,
+ *   while `BusinessShortCode` (and the password) stay on the business shortcode.
+ * - Paybill (no till configured): `CustomerPayBillOnline` with `PartyB = shortcode`.
+ */
+export function getMpesaTransaction(cfg: Pick<MpesaConfig, "shortcode" | "tillNumber">): MpesaTransaction {
+  const till = cfg.tillNumber.trim();
+  if (till) return { transactionType: "CustomerBuyGoodsOnline", partyB: till };
+  return { transactionType: "CustomerPayBillOnline", partyB: cfg.shortcode };
 }
 
 export type MpesaAvailability = {
@@ -149,6 +171,7 @@ export async function stkPush(params: {
   const timestamp = mpesaTimestamp();
   const password = mpesaPassword(cfg.shortcode, cfg.passkey, timestamp);
   const callbackUrl = params.callbackUrl ?? `${cfg.callbackBase}/api/mpesa/callback`;
+  const tx = getMpesaTransaction(cfg);
 
   try {
     const res = await fetch(`${cfg.baseUrl}/mpesa/stkpush/v1/processrequest`, {
@@ -161,14 +184,14 @@ export async function stkPush(params: {
         BusinessShortCode: cfg.shortcode,
         Password: password,
         Timestamp: timestamp,
-        TransactionType: "CustomerPayBillOnline",
+        TransactionType: tx.transactionType,
         Amount: Math.round(params.amountKes),
         PartyA: phone,
-        PartyB: cfg.shortcode,
+        PartyB: tx.partyB,
         PhoneNumber: phone,
         CallBackURL: callbackUrl,
         AccountReference: params.accountReference.slice(0, 12),
-        TransactionDesc: params.description.slice(0, 60),
+        TransactionDesc: params.description.slice(0, 13),
       }),
       cache: "no-store",
     });

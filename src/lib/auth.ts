@@ -94,6 +94,8 @@ export type SessionUser = {
   role: Role;
   status: "ACTIVE" | "SUSPENDED";
   emailVerifiedAt: Date | null;
+  referralCode: string | null;
+  welcomeCouponCode: string | null;
 };
 
 /** Current signed-in user (cached per request). Returns null when signed out. */
@@ -113,6 +115,8 @@ export const getSessionUser = cache(async (): Promise<SessionUser | null> => {
           role: true,
           status: true,
           emailVerifiedAt: true,
+          referralCode: true,
+          welcomeCouponCode: true,
         },
       },
     },

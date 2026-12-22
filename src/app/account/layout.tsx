@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { isStaff, requireUser } from "@/lib/auth";
 import { PortalShell } from "@/components/portal/PortalShell";
 import type { PortalNavGroup } from "@/components/portal/PortalNav";
+import { VerifyEmailBanner } from "@/components/account/VerifyEmailBanner";
 import { roleLabel } from "@/lib/status";
 
 export const metadata: Metadata = {
@@ -19,6 +20,7 @@ export default async function AccountLayout({ children }: { children: ReactNode 
     { href: "/account/wishlist", label: "Wishlist", icon: "Heart" },
     { href: "/account/addresses", label: "Addresses", icon: "MapPin" },
     { href: "/account/loyalty", label: "Loyalty & rewards", icon: "Gift" },
+    { href: "/account/referrals", label: "Invite & earn", icon: "Users" },
     { href: "/account/support", label: "Support tickets", icon: "LifeBuoy" },
     { href: "/account/profile", label: "Profile & security", icon: "User" },
   ];
@@ -38,6 +40,7 @@ export default async function AccountLayout({ children }: { children: ReactNode 
       userEmail={user.email}
       roleLabel={roleLabel[user.role] ?? user.role}
     >
+      {!user.emailVerifiedAt && <VerifyEmailBanner email={user.email} />}
       {children}
     </PortalShell>
   );

@@ -12,9 +12,21 @@ export type StoreSettings = {
   /** Lipa Mdogo Mdogo (pay-small-small weekly installments). */
   lipaMdogoEnabled: boolean;
   lipaMdogoDepositPct: number;
+  /** Flat interest (%) charged on the financed balance after the deposit. */
+  lipaMdogoInterestPct: number;
   lipaMdogoMaxCents: number;
   returnWindowDays: number;
   resellerMinPayoutCents: number;
+  /** New-account welcome discount and customer referral rewards. */
+  welcomeDiscountPct: number;
+  welcomeMinSubtotalCents: number;
+  welcomeMaxDiscountCents: number;
+  welcomeCouponDays: number;
+  referralEnabled: boolean;
+  referralFriendDiscountPct: number;
+  referralRewardCents: number;
+  referralRewardMinSpendCents: number;
+  referralRewardExpiryDays: number;
   pointsPerKes100: number;
   loyaltyPointValueCents: number;
   loyaltyMaxRedeemPct: number;
@@ -42,9 +54,19 @@ export const DEFAULT_SETTINGS: StoreSettings = {
   codHighRiskCents: 1_500_000, // KES 15,000 → phone confirmation required
   lipaMdogoEnabled: true,
   lipaMdogoDepositPct: 30, // 30% deposit today, balance weekly
+  lipaMdogoInterestPct: 10, // 10% flat interest on the financed balance
   lipaMdogoMaxCents: 30_000_000, // KES 300,000 max order value on a plan
   returnWindowDays: 7,
   resellerMinPayoutCents: 100_000, // KES 1,000
+  welcomeDiscountPct: 10,
+  welcomeMinSubtotalCents: 200_000, // KES 2,000 minimum spend
+  welcomeMaxDiscountCents: 100_000, // KES 1,000 maximum discount
+  welcomeCouponDays: 30,
+  referralEnabled: true,
+  referralFriendDiscountPct: 15,
+  referralRewardCents: 50_000, // KES 500 for the referrer
+  referralRewardMinSpendCents: 200_000, // KES 2,000 minimum spend on reward coupon
+  referralRewardExpiryDays: 60,
   pointsPerKes100: 1,
   loyaltyPointValueCents: 100, // 1 point = KES 1
   loyaltyMaxRedeemPct: 20,
@@ -109,6 +131,9 @@ export function getIntegrationStatus() {
       enabled: mpesaAvailability.enabled,
       env: mpesaCfg.env,
       shortcode: mpesaCfg.shortcode ? maskSecret(mpesaCfg.shortcode) : null,
+      tillNumber: mpesaCfg.tillNumber ? maskSecret(mpesaCfg.tillNumber) : null,
+      /** Buy Goods (Till) when MPESA_TILL_NUMBER is set, otherwise Paybill. */
+      mode: mpesaCfg.tillNumber ? ("Buy Goods / Till" as const) : ("Paybill" as const),
     },
     smtp: { configured: !!(e.SMTP_HOST && e.SMTP_USER && e.SMTP_PASSWORD), host: e.SMTP_HOST ?? null },
     sms: { configured: !!(e.AT_USERNAME && e.AT_API_KEY), provider: "Africa's Talking" },

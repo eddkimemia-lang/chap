@@ -7,6 +7,7 @@ import { getNavCategories } from "@/modules/catalog/queries";
 import { getSessionUser, isStaff } from "@/lib/auth";
 import { getCartCount } from "@/modules/cart/service";
 import { getSettings } from "@/lib/settings";
+import { clampDepositPct, clampInterestPct } from "@/modules/installments/plans";
 import { AnnouncementBar } from "./AnnouncementBar";
 import { SearchBar } from "./SearchBar";
 import { MobileMenu } from "./MobileMenu";
@@ -22,6 +23,8 @@ export async function Header() {
   const staff = isStaff(user?.role);
   const accountHref = !user ? "/login" : staff ? "/admin" : user.role === "SUPPLIER" ? "/supplier" : user.role === "RESELLER" ? "/reseller" : "/account";
   const accountLabel = !user ? "Sign in" : staff ? "Admin" : user.role === "SUPPLIER" ? "Supplier hub" : user.role === "RESELLER" ? "Reseller hub" : "Account";
+  const depositPct = clampDepositPct(settings.lipaMdogoDepositPct);
+  const interestPct = clampInterestPct(settings.lipaMdogoInterestPct);
   const whatsappUrl = buildWhatsAppUrl(settings.whatsappNumber, "Hi CHAP! I'd like to place an order or get help with an order.");
 
   return (
@@ -30,7 +33,7 @@ export async function Header() {
         <>
           <AnnouncementBar
             messages={[
-              "Lipa Mdogo Mdogo is here: 30% deposit today, then weekly M-Pesa installments — 0% interest!",
+              `Lipa Mdogo Mdogo: ${depositPct}% deposit today, weekly M-Pesa installments — ${interestPct}% interest on the financed balance.`,
               "Super Deals on phones, laptops & home essentials — pay with M-Pesa, on delivery or small small.",
               "Free delivery on eligible orders over KES 10,000. Delivered to all 47 counties.",
               "Own it today from a small deposit — choose Lipa Mdogo Mdogo at checkout. Shop more, save more!",

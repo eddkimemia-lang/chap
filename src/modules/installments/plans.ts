@@ -5,9 +5,11 @@ import { roundToShilling } from "@/lib/money";
  * preview (client) and order creation (server) so both always agree.
  *
  * Policy: a deposit (percentage of the order total, rounded to whole shillings)
- * is paid today, and the balance is split into equal weekly installments
- * (rounded up to whole shillings, with the final week adjusted to make the
- * installments add up exactly to the financed balance).
+ * is paid today. The remaining balance (the "financed balance") attracts a flat
+ * interest rate (10% by default, configurable in Admin → Settings), rounded to
+ * whole shillings. That total is split into equal weekly installments (rounded
+ * up to whole shillings, with the final week adjusted to make the installments
+ * add up exactly to the financed balance).
  */
 
 export const LIPA_TERM_WEEKS = [4, 8, 12, 24] as const;
@@ -18,6 +20,9 @@ export const LIPA_DEFAULT_TERM_WEEKS: LipaTermWeeks = 8;
 export const LIPA_MIN_ORDER_CENTS = 150_000;
 export const LIPA_MAX_TERM_WEEKS = 24;
 export const LIPA_WEEK_MS = 7 * 24 * 60 * 60 * 1000;
+/** Default flat interest charged on the financed balance (percentage). */
+export const LIPA_DEFAULT_INTEREST_PCT = 10;
+export const LIPA_MAX_INTEREST_PCT = 100;
 
 export function isLipaTermWeeks(value: unknown): value is LipaTermWeeks {
   return typeof value === "number" && (LIPA_TERM_WEEKS as readonly number[]).includes(value);
@@ -28,25 +33,47 @@ export function clampDepositPct(pct: number): number {
   return Math.min(90, Math.max(10, Math.round(pct)));
 }
 
+export function clampInterestPct(pct: number): number {
+  if (!Number.isFinite(pct)) return LIPA_DEFAULT_INTEREST_PCT;
+  return Math.min(LIPA_MAX_INTEREST_PCT, Math.max(0, Math.round(pct)));
+}
+
 export type LipaQuote = {
   weeks: number;
   depositPct: number;
+  interestPct: number;
+  /** Order total before plan interest (the cash price shown at checkout). */
+  orderTotalCents: number;
   depositCents: number;
+  /** Balance after deposit, before interest. */
+  principalCents: number;
+  /** Flat interest charged on the financed balance. */
+  interestCents: number;
+  /** Balance paid in weekly installments, including interest. */
   financedCents: number;
   /** Regular weekly installment (the final week may be slightly smaller). */
   installmentCents: number;
   finalInstallmentCents: number;
   /** Week 1..N amounts; always sums to financedCents. */
   installments: number[];
+  /** Total payable across deposit + weekly installments (order total + interest). */
   totalCents: number;
 };
 
-export function quoteLipaPlan(totalCents: number, weeks: number, depositPct: number): LipaQuote {
+export function quoteLipaPlan(
+  totalCents: number,
+  weeks: number,
+  depositPct: number,
+  interestPct: number = LIPA_DEFAULT_INTEREST_PCT,
+): LipaQuote {
   const safeTotal = Math.max(0, Math.round(totalCents));
   const pct = clampDepositPct(depositPct);
+  const rate = clampInterestPct(interestPct);
   const n = Math.max(1, Math.min(LIPA_MAX_TERM_WEEKS, Math.round(weeks) || 1));
   const depositCents = Math.min(safeTotal, roundToShilling((safeTotal * pct) / 100));
-  const financedCents = Math.max(0, safeTotal - depositCents);
+  const principalCents = Math.max(0, safeTotal - depositCents);
+  const interestCents = roundToShilling((principalCents * rate) / 100);
+  const financedCents = principalCents + interestCents;
   // Round each week up to a whole shilling so M-Pesa STK requests are never short.
   const regular = financedCents > 0 ? Math.ceil(financedCents / n / 100) * 100 : 0;
   const installments: number[] = [];
@@ -59,12 +86,16 @@ export function quoteLipaPlan(totalCents: number, weeks: number, depositPct: num
   return {
     weeks: n,
     depositPct: pct,
+    interestPct: rate,
+    orderTotalCents: safeTotal,
     depositCents,
+    principalCents,
+    interestCents,
     financedCents,
     installmentCents: Math.min(regular, financedCents),
     finalInstallmentCents: installments[n - 1] ?? 0,
     installments,
-    totalCents: safeTotal,
+    totalCents: depositCents + financedCents,
   };
 }
 
@@ -97,6 +128,8 @@ export type LipaPlanView = {
   termWeeks: number;
   depositCents: number;
   financedCents: number;
+  interestPct?: number;
+  interestCents?: number;
   installmentCount: number;
   installmentCents: number;
   paidCents: number;
@@ -122,6 +155,7 @@ export function lipaPlanTotals(plan: LipaPlanView, now: Date = new Date()) {
   const overdueCents = overdue.reduce((s, i) => s + i.amountCents, 0);
   return {
     totalDueCents,
+    interestCents: plan.interestCents ?? 0,
     remainingCents: Math.max(0, totalDueCents - plan.paidCents),
     paidCount,
     totalPayments: plan.installments.length,

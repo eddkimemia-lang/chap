@@ -81,7 +81,7 @@ export async function initiateMpesaPayment(orderId: string, phoneInput: string):
     amountKes,
     phone,
     accountReference: order.orderNumber,
-    description: `CHAP ${order.orderNumber}`,
+    description: "CHAP Order",
   });
 
   if (!push.ok) {
@@ -170,7 +170,7 @@ export async function initiateInstallmentPayment(
     amountKes,
     phone,
     accountReference: order.orderNumber,
-    description: `CHAP ${next.label}`.slice(0, 60),
+    description: "CHAP Lipa",
   });
   if (!push.ok) {
     await db.payment.update({ where: { id: payment.id }, data: { status: "FAILED", resultDesc: push.error } });

@@ -30,6 +30,8 @@ export function InstallmentPlanCard({
   const active = plan.status === "ACTIVE";
   const statusTone = plan.status === "COMPLETED" ? "success" : plan.status === "CANCELLED" ? "neutral" : "brand";
   const nextIsDeposit = next?.sequence === 0;
+  const interestCents = plan.interestCents ?? 0;
+  const interestPct = plan.interestPct ?? 0;
 
   return (
     <section className={cn("rounded-2xl border border-ink-100 bg-white p-5 shadow-card", className)} aria-label={title}>
@@ -40,6 +42,7 @@ export function InstallmentPlanCard({
           </h3>
           <p className="mt-0.5 text-xs text-ink-500">
             {plan.termWeeks} weekly installments · {formatKES(plan.depositCents)} deposit paid today
+            {interestCents > 0 ? ` · includes ${formatKES(interestCents)} interest (${interestPct}% on financed balance)` : ""}
             {orderNumber ? ` · order ${orderNumber}` : ""}
           </p>
         </div>

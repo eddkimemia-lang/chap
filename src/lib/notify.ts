@@ -7,15 +7,17 @@ export type NotifyInput = {
   to: string;
   subject?: string;
   body: string;
+  /** Optional HTML version for email clients; `body` stays the plain-text fallback. */
+  html?: string;
   template: string;
   userId?: string | null;
   orderId?: string | null;
 };
 
-type SendResult = { ok: boolean; provider: string; error?: string };
+export type SendResult = { ok: boolean; provider: string; error?: string };
 
-async function sendEmail(to: string, subject: string, body: string): Promise<SendResult> {
-  const { SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASSWORD, SMTP_FROM } = process.env;
+async function sendEmail(to: string, subject: string, body: string, html?: string): Promise<SendResult> {
+  const { SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASSWORD, SMTP_FROM, SMTP_SECURE } = process.env;
   if (!SMTP_HOST || !SMTP_USER || !SMTP_PASSWORD) {
     console.info(`[notify:email:console] to=${to} subject="${subject}"\n${body}`);
     return { ok: true, provider: "console" };
@@ -26,14 +28,18 @@ async function sendEmail(to: string, subject: string, body: string): Promise<Sen
     const transport = nodemailer.createTransport({
       host: SMTP_HOST,
       port,
-      secure: port === 465,
+      secure: SMTP_SECURE ? SMTP_SECURE === "true" : port === 465,
       auth: { user: SMTP_USER, pass: SMTP_PASSWORD },
+      connectionTimeout: 10_000,
+      greetingTimeout: 10_000,
+      socketTimeout: 15_000,
     });
     await transport.sendMail({
       from: SMTP_FROM || "CHAP <no-reply@chap.co.ke>",
       to,
       subject,
       text: body,
+      ...(html ? { html } : {}),
     });
     return { ok: true, provider: "smtp" };
   } catch (err) {
@@ -102,10 +108,10 @@ async function sendWhatsApp(to: string, body: string): Promise<SendResult> {
  * When a provider is not configured the message is logged to the server console
  * (provider = "console") so development flows remain observable.
  */
-export async function notify(input: NotifyInput): Promise<void> {
+export async function notify(input: NotifyInput): Promise<SendResult> {
   let result: SendResult = { ok: true, provider: "system" };
   if (input.channel === "EMAIL") {
-    result = await sendEmail(input.to, input.subject ?? "CHAP", input.body);
+    result = await sendEmail(input.to, input.subject ?? "CHAP", input.body, input.html);
   } else if (input.channel === "SMS") {
     result = await sendSms(input.to, input.body);
   } else if (input.channel === "WHATSAPP") {
@@ -131,6 +137,7 @@ export async function notify(input: NotifyInput): Promise<void> {
   } catch (err) {
     console.error("[notify] failed to persist notification", err);
   }
+  return result;
 }
 
 export const BRAND_SIGNATURE = "\n\n— CHAP | Super Deals. Smart Shopping.\nhttps://chap.co.ke";

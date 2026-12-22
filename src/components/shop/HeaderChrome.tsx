@@ -7,6 +7,8 @@ import { cn } from "@/lib/utils";
 const COLLAPSE_AFTER = 96;
 /** At or above this offset the page counts as back at the top and the rows return. */
 const TOP_ZONE = 12;
+/** Duration of the fold/reveal motion (ms) — matches the inline transitions below. */
+const FOLD_MS = 380;
 
 type HeaderChromeProps = {
   /** Announcement bar + desktop utility strip — the only rows that fold away on scroll down. */
@@ -18,25 +20,30 @@ type HeaderChromeProps = {
 };
 
 /**
- * Fixed site header that gently condenses while scrolling:
- * - once the page scrolls past COLLAPSE_AFTER, the announcement bar and desktop
- *   utility strip fold away, leaving the main bar and category nav pinned;
- * - they stay tucked away while you scroll around or back up, and only return
- *   when you reach the top of the page again (back inside TOP_ZONE).
+ * Fixed site header whose top rows (announcement bar + desktop utility strip)
+ * gently fold away once you scroll past COLLAPSE_AFTER, leaving the main bar
+ * and category nav pinned. They stay tucked away while you scroll around or
+ * back up, and only return when you reach the top of the page again.
  *
- * The folded rows are marked `inert` while hidden so keyboard focus and screen
- * readers skip them, and all motion is disabled for reduced-motion users.
- * A flow spacer reserves the expanded height so folding never shifts page
- * content. The live pinned height is published as `--chap-header-h` and the
- * fully expanded height as `--chap-header-full-h` on <html>, so in-page sticky
- * rails stay flush beneath the header.
+ * Smoothness details:
+ * - The top wrapper animates its measured pixel height (updated on resize)
+ *   instead of relying on grid-row interpolation, which is janky in some
+ *   browsers. The content also fades and slides for a soft reveal.
+ * - The folded rows are marked `inert` + `aria-hidden` while hidden so
+ *   keyboard focus and screen readers skip them; motion is disabled for
+ *   reduced-motion users.
+ * - A flow spacer reserves the fully expanded height so folding never shifts
+ *   page content. The live pinned height is published as `--chap-header-h` and
+ *   the fully expanded height as `--chap-header-full-h` on <html>, so in-page
+ *   sticky rails stay flush beneath the header.
  */
 export function HeaderChrome({ top, main, nav }: HeaderChromeProps) {
   const [collapsed, setCollapsed] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [topHeight, setTopHeight] = useState<number | null>(null);
 
   const headerRef = useRef<HTMLElement>(null);
-  const topRef = useRef<HTMLDivElement>(null);
+  const topInnerRef = useRef<HTMLDivElement>(null);
   const mainRef = useRef<HTMLDivElement>(null);
   const navRef = useRef<HTMLDivElement>(null);
 
@@ -77,28 +84,51 @@ export function HeaderChrome({ top, main, nav }: HeaderChromeProps) {
     };
   }, []);
 
+  // Measure the natural height of the foldable top rows for the height transition.
+  useEffect(() => {
+    const el = topInnerRef.current;
+    if (!el) return;
+    const publish = () => setTopHeight(Math.round(el.getBoundingClientRect().height));
+    publish();
+    const observer = typeof ResizeObserver !== "undefined" ? new ResizeObserver(publish) : null;
+    observer?.observe(el);
+    window.addEventListener("resize", publish);
+    window.addEventListener("load", publish);
+    return () => {
+      observer?.disconnect();
+      window.removeEventListener("resize", publish);
+      window.removeEventListener("load", publish);
+    };
+  }, []);
+
   // Publish the live pinned-header height for in-page sticky rails.
   useEffect(() => {
     const el = headerRef.current;
     if (!el) return;
     const root = document.documentElement;
+    let frame = 0;
     const publish = () => {
+      frame = 0;
       root.style.setProperty("--chap-header-h", `${Math.round(el.getBoundingClientRect().height)}px`);
     };
+    const schedule = () => {
+      if (!frame) frame = window.requestAnimationFrame(publish);
+    };
     publish();
-    const observer = typeof ResizeObserver !== "undefined" ? new ResizeObserver(publish) : null;
+    const observer = typeof ResizeObserver !== "undefined" ? new ResizeObserver(schedule) : null;
     observer?.observe(el);
-    window.addEventListener("resize", publish);
+    window.addEventListener("resize", schedule);
     return () => {
+      if (frame) window.cancelAnimationFrame(frame);
       observer?.disconnect();
-      window.removeEventListener("resize", publish);
+      window.removeEventListener("resize", schedule);
       root.style.removeProperty("--chap-header-h");
     };
   }, []);
 
   // Keep the flow spacer equal to the fully expanded header height.
   useEffect(() => {
-    const topEl = topRef.current;
+    const topEl = topInnerRef.current;
     const mainEl = mainRef.current;
     const navEl = navRef.current;
     if (!topEl || !mainEl || !navEl) return;
@@ -135,20 +165,23 @@ export function HeaderChrome({ top, main, nav }: HeaderChromeProps) {
           aria-hidden={collapsed || undefined}
           inert={collapsed}
           className={cn(
-            "grid transition-[grid-template-rows] duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none",
-            collapsed ? "grid-rows-[0fr]" : "grid-rows-[1fr]",
+            "overflow-hidden transition-[height,opacity] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
+            collapsed ? "opacity-0" : "opacity-100",
           )}
+          style={{
+            height: collapsed ? 0 : topHeight ?? undefined,
+            transitionDuration: `${FOLD_MS}ms`,
+          }}
         >
-          <div className="min-h-0 overflow-hidden">
-            <div
-              ref={topRef}
-              className={cn(
-                "transition-[opacity,transform] duration-300 ease-out motion-reduce:transition-none",
-                collapsed ? "-translate-y-2 opacity-0" : "translate-y-0 opacity-100",
-              )}
-            >
-              {top}
-            </div>
+          <div
+            ref={topInnerRef}
+            className={cn(
+              "transition-transform ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
+              collapsed ? "-translate-y-2" : "translate-y-0",
+            )}
+            style={{ transitionDuration: `${FOLD_MS}ms` }}
+          >
+            {top}
           </div>
         </div>
 

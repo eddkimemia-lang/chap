@@ -49,8 +49,8 @@ export type CheckoutFormProps = {
   zones: CheckoutZone[];
   mpesaEnabled: boolean;
   mpesaSimulated?: boolean;
-  /** Lipa Mdogo Mdogo policy (deposit %, eligible order range and terms in weeks). */
-  lipa: { enabled: boolean; depositPct: number; maxCents: number; minCents: number; terms: number[] };
+  /** Lipa Mdogo Mdogo policy (deposit %, interest %, eligible order range and terms in weeks). */
+  lipa: { enabled: boolean; depositPct: number; interestPct: number; maxCents: number; minCents: number; terms: number[] };
   codEnabled: boolean;
   codMaxCents: number;
   codHighRiskCents: number;
@@ -132,7 +132,7 @@ export function CheckoutForm(props: CheckoutFormProps) {
   else if (lipa.maxCents > 0 && total > lipa.maxCents) lipaReason = `Lipa Mdogo Mdogo is available for orders up to ${formatKES(lipa.maxCents)}.`;
   else if (!mpesaEnabled) lipaReason = "M-Pesa must be available to collect installment payments.";
   const lipaAvailable = lipaReason === null;
-  const lipaQuote = quoteLipaPlan(total, lipaWeeks, lipa.depositPct);
+  const lipaQuote = quoteLipaPlan(total, lipaWeeks, lipa.depositPct, lipa.interestPct);
 
   // Keep the selected payment method valid when the county / total changes
   useEffect(() => {
@@ -220,7 +220,7 @@ export function CheckoutForm(props: CheckoutFormProps) {
     {
       value: "INSTALLMENTS",
       title: "Lipa Mdogo Mdogo — pay small small",
-      description: `Own it today: pay a ${lipa.depositPct}% deposit now, then the balance in easy weekly M-Pesa installments. We reserve your item(s) and dispatch once fully paid. 0% interest.`,
+      description: `Own it today: pay a ${lipa.depositPct}% deposit now, then the balance in easy weekly M-Pesa installments at ${lipa.interestPct}% interest on the financed balance. We reserve your item(s) and dispatch once fully paid.`,
       icon: <CalendarClock className="h-5 w-5" />,
       disabled: !lipaAvailable,
       reason: !lipaAvailable ? lipaReason : null,
@@ -598,11 +598,11 @@ export function CheckoutForm(props: CheckoutFormProps) {
                 <p className="flex items-center gap-1.5 text-sm font-extrabold text-ink-900">
                   <CalendarClock className="h-4 w-4 text-brand-600" /> Choose your Lipa Mdogo Mdogo plan
                 </p>
-                <span className="text-[11px] font-semibold text-ink-500">{lipa.depositPct}% deposit today · weekly M-Pesa · 0% interest</span>
+                <span className="text-[11px] font-semibold text-ink-500">{lipa.depositPct}% deposit today · weekly M-Pesa · {lipa.interestPct}% interest</span>
               </div>
               <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
                 {terms.map((weeks) => {
-                  const q = quoteLipaPlan(total, weeks, lipa.depositPct);
+                  const q = quoteLipaPlan(total, weeks, lipa.depositPct, lipa.interestPct);
                   const active = weeks === lipaWeeks;
                   return (
                     <button
@@ -641,15 +641,17 @@ export function CheckoutForm(props: CheckoutFormProps) {
                   )}
                 </div>
                 <div className="rounded-xl bg-white px-3 py-2">
-                  <span className="block text-[10px] font-bold uppercase tracking-wide text-ink-400">Total price</span>
+                  <span className="block text-[10px] font-bold uppercase tracking-wide text-ink-400">Total payable</span>
                   <span className="text-sm font-extrabold text-ink-900">{formatKES(lipaQuote.totalCents)}</span>
-                  <span className="block text-[10px] text-ink-400">No interest · no hidden fees</span>
+                  <span className="block text-[10px] text-ink-400">
+                    {formatKES(lipaQuote.orderTotalCents)} + {formatKES(lipaQuote.interestCents)} interest ({lipaQuote.interestPct}%)
+                  </span>
                 </div>
               </div>
               <p className="mt-2.5 text-[11px] leading-relaxed text-ink-500">
                 How it works: pay the <strong className="text-ink-700">{formatKES(lipaQuote.depositCents)} deposit</strong> via M-Pesa today. We reserve your item(s) and
                 send an M-Pesa prompt for each weekly installment — pay from this page or your account. Your order is packed and dispatched as soon as the final
-                installment clears. Cancel anytime before dispatch for a refund of what you&apos;ve paid.
+                installment clears. Interest is {lipaQuote.interestPct}% of the balance after your deposit. Cancel anytime before dispatch for a refund of what you&apos;ve paid.
               </p>
             </div>
           )}
@@ -720,12 +722,20 @@ export function CheckoutForm(props: CheckoutFormProps) {
                 <span className="text-brand-700">{formatKES(lipaQuote.installmentCents)}/week</span>
               </p>
               <div className="mt-1.5 flex justify-between">
+                <span>Order total</span>
+                <span className="font-semibold text-ink-900">{formatKES(lipaQuote.orderTotalCents)}</span>
+              </div>
+              <div className="mt-1 flex justify-between">
                 <span>Deposit due today</span>
                 <span className="font-semibold text-ink-900">{formatKES(lipaQuote.depositCents)}</span>
               </div>
               <div className="mt-1 flex justify-between">
-                <span>Balance in {lipaWeeks} weekly installments</span>
-                <span className="font-semibold text-ink-900">{formatKES(lipaQuote.financedCents)}</span>
+                <span>Interest ({lipaQuote.interestPct}% on financed balance)</span>
+                <span className="font-semibold text-ink-900">{formatKES(lipaQuote.interestCents)}</span>
+              </div>
+              <div className="mt-1 flex justify-between border-t border-brand-100 pt-1 font-bold text-ink-900">
+                <span>Total payable</span>
+                <span>{formatKES(lipaQuote.totalCents)}</span>
               </div>
             </div>
           )}

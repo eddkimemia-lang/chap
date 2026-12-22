@@ -57,7 +57,7 @@ export default async function PayOnDeliveryPage() {
     },
     {
       q: "What if my order is above the pay-on-delivery limit?",
-      a: "You can pay instantly with M-Pesa STK Push, use Lipa Mdogo Mdogo (a small deposit today + weekly M-Pesa installments at 0% interest), or pay by bank transfer. All options are shown at checkout.",
+      a: `You can pay instantly with M-Pesa STK Push, use Lipa Mdogo Mdogo (a small deposit today + weekly M-Pesa installments with ${settings.lipaMdogoInterestPct}% interest on the financed balance), or pay by bank transfer. All options are shown at checkout.`,
     },
   ];
 

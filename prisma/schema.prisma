@@ -217,6 +217,12 @@ enum RefundStatus {
   PROCESSED
 }
 
+enum ReferralStatus {
+  PENDING
+  REWARDED
+  CANCELLED
+}
+
 enum QuoteStatus {
   NEW
   QUOTED
@@ -280,14 +286,18 @@ model User {
   phone           String?    @unique
   passwordHash    String
   name            String
-  role            Role       @default(CUSTOMER)
-  status          UserStatus @default(ACTIVE)
-  emailVerifiedAt DateTime?
-  lastLoginAt     DateTime?
-  createdAt       DateTime   @default(now())
-  updatedAt       DateTime   @updatedAt
+  role              Role       @default(CUSTOMER)
+  status            UserStatus @default(ACTIVE)
+  emailVerifiedAt   DateTime?
+  referralCode      String?    @unique
+  welcomeCouponCode String?
+  lastLoginAt       DateTime?
+  createdAt         DateTime   @default(now())
+  updatedAt         DateTime   @updatedAt
 
   sessions         Session[]
+  referralsMade    Referral[]       @relation("ReferralReferrer")
+  referralJoined   Referral?        @relation("ReferralReferred")
   addresses        Address[]
   orders           Order[]
   reviews          Review[]
@@ -306,6 +316,27 @@ model User {
   assignedTickets  SupportTicket[]  @relation("TicketAssignee")
   quotesHandled    QuoteRequest[]   @relation("QuoteHandler")
   settlementsPaid  SupplierSettlement[] @relation("SettlementProcessor")
+}
+
+/// Customer referral: a new account joined with an existing customer's code.
+/// The friend receives a boosted welcome coupon immediately; the referrer gets a
+/// reward coupon once the friend's first order is delivered.
+model Referral {
+  id               String         @id @default(cuid())
+  referrerId       String
+  referredUserId   String         @unique
+  code             String
+  status           ReferralStatus @default(PENDING)
+  friendCouponCode String?
+  rewardCouponCode String?
+  rewardCents      Int            @default(0)
+  createdAt        DateTime       @default(now())
+  rewardedAt       DateTime?
+  referrer         User           @relation("ReferralReferrer", fields: [referrerId], references: [id], onDelete: Cascade)
+  referredUser     User           @relation("ReferralReferred", fields: [referredUserId], references: [id], onDelete: Cascade)
+
+  @@index([referrerId, status])
+  @@index([code])
 }
 
 model Session {
@@ -849,6 +880,10 @@ model InstallmentPlan {
   depositPct       Int                   @default(30)
   depositCents     Int
   financedCents    Int
+  /// Flat interest rate (%) charged on the financed balance at plan creation.
+  interestPct      Int                   @default(0)
+  /// Interest amount (cents) included in financedCents.
+  interestCents    Int                   @default(0)
   installmentCount Int
   installmentCents Int
   paidCents        Int                   @default(0)

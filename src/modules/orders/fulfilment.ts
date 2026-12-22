@@ -6,6 +6,7 @@ import { createCommissionsForOrder, markCommissionsClearing } from "@/modules/co
 import { createSettlementsForOrder, refreshSupplierScore } from "@/modules/suppliers/settlements";
 import { sendDeliveredNotifications, sendSupplierOrderNotifications } from "@/modules/notifications/service";
 import { computeEarnedPoints, earnMultiplierForTier, tierForLifetimeSpent } from "@/modules/loyalty/service";
+import { rewardReferralForOrder } from "@/modules/referrals/service";
 
 type Actor = { id: string; name: string; role: "SUPER_ADMIN" | "OPS_MANAGER" | "PRODUCT_MANAGER" | "FINANCE_MANAGER" | "SUPPORT" } | null;
 
@@ -140,6 +141,9 @@ export async function markOrderDelivered(orderId: string, opts: { actor?: Actor 
     }
     await db.order.update({ where: { id: orderId }, data: { loyaltyPointsEarned: earned } });
   }
+
+  // Customer referral reward: if this buyer was referred, reward the referrer once on first delivery.
+  await rewardReferralForOrder(orderId).catch((err) => console.error("[referrals] reward failed", err));
 
   if (opts.actor) await logAudit({ actor: opts.actor, action: "order.delivered", entity: "Order", entityId: orderId, meta: { orderNumber: order.orderNumber } });
   await sendDeliveredNotifications(orderId);

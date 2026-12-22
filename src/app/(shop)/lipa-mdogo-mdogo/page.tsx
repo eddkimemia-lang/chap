@@ -19,37 +19,42 @@ import { getSettings } from "@/lib/settings";
 import { formatKES } from "@/lib/money";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { whatsappUrl } from "@/lib/whatsapp";
-import { LIPA_MIN_ORDER_CENTS, LIPA_TERM_WEEKS, quoteLipaPlan } from "@/modules/installments/plans";
+import { LIPA_MIN_ORDER_CENTS, LIPA_TERM_WEEKS, clampDepositPct, clampInterestPct, quoteLipaPlan } from "@/modules/installments/plans";
 import { getProductsByCategorySlugs } from "@/modules/catalog/queries";
 import { breadcrumbJsonLd, faqJsonLd, siteUrl } from "@/lib/seo";
 import { ProductRail } from "@/components/shop/ProductRail";
 import { PhotoBackdrop } from "@/components/shop/PhotoBackdrop";
 import { buttonClasses } from "@/components/ui/Button";
 
-export const metadata: Metadata = {
-  title: "Lipa Mdogo Mdogo — Buy Phones & Laptops on Weekly Installments in Kenya",
-  description:
-    "Own the latest phones, laptops and home appliances today with Lipa Mdogo Mdogo. Pay a 30% deposit via M-Pesa, then weekly installments over 4, 8, 12 or 24 weeks at 0% interest. No credit checks. Delivered across all 47 counties.",
-  keywords: [
-    "Lipa Mdogo Mdogo",
-    "Lipa Mdogo Mdogo phones Kenya",
-    "buy phones on installments Kenya",
-    "laptops on installments Kenya",
-    "buy now pay later Kenya",
-    "phones hire purchase Kenya",
-    "weekly M-Pesa installments",
-    "lipa mdogo mdogo CHAP",
-  ],
-  alternates: { canonical: "/lipa-mdogo-mdogo" },
-  openGraph: {
-    title: "Lipa Mdogo Mdogo — Own it today, pay small small | CHAP Kenya",
-    description:
-      "30% deposit today, weekly M-Pesa installments, 0% interest. Shop phones, laptops and home appliances on Lipa Mdogo Mdogo at CHAP Super Deals.",
-    url: "/lipa-mdogo-mdogo",
-    images: [{ url: "/banners/hero-payday.jpg", alt: "Lipa Mdogo Mdogo at CHAP Super Deals" }],
-  },
-  twitter: { card: "summary_large_image", title: "Lipa Mdogo Mdogo — pay small small | CHAP Kenya", description: "30% deposit + weekly M-Pesa installments at 0% interest." },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const settings = await getSettings();
+  const pct = clampDepositPct(settings.lipaMdogoDepositPct);
+  const interestPct = clampInterestPct(settings.lipaMdogoInterestPct);
+  const interestLine =
+    interestPct > 0 ? `${interestPct}% interest on the financed balance` : "0% interest";
+  return {
+    title: "Lipa Mdogo Mdogo — Buy Phones & Laptops on Weekly Installments in Kenya",
+    description: `Own the latest phones, laptops and home appliances today with Lipa Mdogo Mdogo. Pay a ${pct}% deposit via M-Pesa, then weekly installments over 4, 8, 12 or 24 weeks at ${interestLine}. No credit checks. Delivered across all 47 counties.`,
+    keywords: [
+      "Lipa Mdogo Mdogo",
+      "Lipa Mdogo Mdogo phones Kenya",
+      "buy phones on installments Kenya",
+      "laptops on installments Kenya",
+      "buy now pay later Kenya",
+      "phones hire purchase Kenya",
+      "weekly M-Pesa installments",
+      "lipa mdogo mdogo CHAP",
+    ],
+    alternates: { canonical: "/lipa-mdogo-mdogo" },
+    openGraph: {
+      title: "Lipa Mdogo Mdogo — Own it today, pay small small | CHAP Kenya",
+      description: `${pct}% deposit today, weekly M-Pesa installments, ${interestLine}. Shop phones, laptops and home appliances on Lipa Mdogo Mdogo at CHAP Super Deals.`,
+      url: "/lipa-mdogo-mdogo",
+      images: [{ url: "/banners/hero-payday.jpg", alt: "Lipa Mdogo Mdogo at CHAP Super Deals" }],
+    },
+    twitter: { card: "summary_large_image", title: "Lipa Mdogo Mdogo — pay small small | CHAP Kenya", description: `${pct}% deposit + weekly M-Pesa installments at ${interestLine}.` },
+  };
+}
 
 const EXAMPLE_PRICES = [299_900, 999_900, 2_799_900, 7_699_900]; // KES 2,999 · 9,999 · 27,999 · 76,999
 const SAMPLE_LABELS = ["From KES 2,999", "Around KES 9,999", "Around KES 27,999", "Around KES 76,999"];
@@ -59,23 +64,24 @@ export default async function LipaMdogoMdogoPage() {
     getSettings(),
     getProductsByCategorySlugs(["phones-tablets", "laptops-computers", "tv-audio", "electronics"], 10),
   ]);
-  const pct = Math.min(90, Math.max(10, Math.round(settings.lipaMdogoDepositPct)));
+  const pct = clampDepositPct(settings.lipaMdogoDepositPct);
+  const interestPct = clampInterestPct(settings.lipaMdogoInterestPct);
   const maxCents = settings.lipaMdogoMaxCents;
   const enabled = settings.lipaMdogoEnabled;
-  const example8 = quoteLipaPlan(2_799_900, 8, pct); // used in copy for a typical phone
+  const example8 = quoteLipaPlan(2_799_900, 8, pct, interestPct); // used in copy for a typical phone
 
   const faqs = [
     {
       q: "What is Lipa Mdogo Mdogo?",
-      a: `Lipa Mdogo Mdogo ("pay small small") is CHAP's interest-free installment plan. You pay a ${pct}% deposit today via M-Pesa and spread the balance over easy weekly M-Pesa installments — choose 4, 8, 12 or 24 weeks at checkout.`,
+      a: `Lipa Mdogo Mdogo ("pay small small") is CHAP's installment plan. You pay a ${pct}% deposit today via M-Pesa, the remaining balance attracts ${interestPct}% interest, and you spread the total over easy weekly M-Pesa installments — choose 4, 8, 12 or 24 weeks at checkout.`,
     },
     {
       q: "How much deposit do I pay today?",
-      a: `The deposit is ${pct}% of your order total, rounded to the nearest shilling. For example, a ${formatKES(2_799_900)} order needs a ${formatKES(example8.depositCents)} deposit, then ${formatKES(example8.installmentCents)} per week for 8 weeks.`,
+      a: `The deposit is ${pct}% of your order total, rounded to the nearest shilling. For example, a ${formatKES(2_799_900)} order needs a ${formatKES(example8.depositCents)} deposit today, then ${formatKES(example8.installmentCents)} per week for 8 weeks (total payable ${formatKES(example8.totalCents)}, including ${formatKES(example8.interestCents)} interest).`,
     },
     {
-      q: "Is there any interest or hidden fee?",
-      a: "No. Lipa Mdogo Mdogo is 0% interest with no hidden charges — you pay the same order total you see at checkout, just spread over weekly payments.",
+      q: "Does Lipa Mdogo Mdogo charge interest? Are there any hidden fees?",
+      a: `Lipa Mdogo Mdogo charges ${interestPct}% flat interest on the financed balance (the amount left after your deposit), with no hidden fees. Your deposit, interest and total payable are shown clearly at checkout before you confirm your plan. Plans are available for orders from KES 1,500 up to ${formatKES(maxCents)}.`,
     },
     {
       q: "How do I pay my weekly installments?",
@@ -123,15 +129,16 @@ export default async function LipaMdogoMdogoPage() {
             <span className="font-semibold text-white">Lipa Mdogo Mdogo</span>
           </nav>
           <span className="inline-flex items-center gap-1.5 rounded-full bg-sun-500 px-3 py-1 text-[11px] font-extrabold uppercase tracking-widest text-white">
-            <CalendarClock className="h-3.5 w-3.5" /> Lipa Mdogo Mdogo · 0% interest
+            <CalendarClock className="h-3.5 w-3.5" /> Lipa Mdogo Mdogo · {interestPct}% interest
           </span>
           <h1 className="mt-3 max-w-3xl text-3xl font-black leading-[1.08] tracking-tight sm:text-5xl">
             Own it today. <span className="text-sun-400">Pay small small.</span>
           </h1>
           <p className="mt-4 max-w-2xl text-sm leading-relaxed text-ink-200 sm:text-base">
-            Kenya&apos;s smartest way to buy phones, laptops, TVs and home appliances. Pay just{" "}
+            Kenya&apos;s smart way to buy phones, laptops, TVs and home appliances. Pay just{" "}
             <strong className="text-white">{pct}% deposit</strong> today via M-Pesa, then spread the rest over easy weekly installments for{" "}
-            <strong className="text-white">4, 8, 12 or 24 weeks</strong>. No credit checks. No interest. No hidden fees.
+            <strong className="text-white">4, 8, 12 or 24 weeks</strong>. No credit checks. Clear{" "}
+            <strong className="text-white">{interestPct}% interest</strong> on the financed balance. No hidden fees.
           </p>
           <div className="mt-4 flex flex-wrap gap-2 text-xs font-semibold text-ink-100">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1.5">
@@ -154,7 +161,7 @@ export default async function LipaMdogoMdogoPage() {
           </div>
           <p className="mt-4 text-[11px] text-ink-300">
             {enabled
-              ? `Choose "Lipa Mdogo Mdogo" at checkout. Example: a ${formatKES(2_799_900)} order = ${formatKES(example8.depositCents)} today + ${formatKES(example8.installmentCents)}/week × 8.`
+              ? `Choose "Lipa Mdogo Mdogo" at checkout. Example: a ${formatKES(2_799_900)} order = ${formatKES(example8.depositCents)} today + ${formatKES(example8.installmentCents)}/week × 8 (total ${formatKES(example8.totalCents)} incl. ${formatKES(example8.interestCents)} interest).`
               : "Lipa Mdogo Mdogo is temporarily unavailable — please check back soon or pay via M-Pesa / on delivery."}
           </p>
         </div>
@@ -164,7 +171,7 @@ export default async function LipaMdogoMdogoPage() {
       <section className="container-chap -mt-5 relative z-10">
         <div className="grid grid-cols-2 gap-2.5 rounded-2xl border border-ink-100 bg-white p-3 shadow-pop sm:grid-cols-4">
           {[
-            { icon: <CalendarClock className="h-4 w-4" />, title: "0% interest", text: "Same price, spread out" },
+            { icon: <CalendarClock className="h-4 w-4" />, title: `${interestPct}% interest`, text: "On the financed balance" },
             { icon: <Wallet className="h-4 w-4" />, title: `${pct}% deposit`, text: "Pay today via M-Pesa" },
             { icon: <Smartphone className="h-4 w-4" />, title: "Weekly M-Pesa", text: "STK Push in seconds" },
             { icon: <Truck className="h-4 w-4" />, title: "Reserved for you", text: "Dispatched once fully paid" },
@@ -209,7 +216,7 @@ export default async function LipaMdogoMdogoPage() {
           <div className="flex flex-wrap items-end justify-between gap-2 border-b border-ink-100 bg-ink-50/60 px-5 py-4">
             <div>
               <h2 className="text-lg font-extrabold tracking-tight text-ink-900">Real example plans</h2>
-              <p className="mt-0.5 text-xs text-ink-500">8-week Lipa Mdogo Mdogo plans at {pct}% deposit · 0% interest · exact prices confirmed at checkout.</p>
+              <p className="mt-0.5 text-xs text-ink-500">8-week Lipa Mdogo Mdogo plans at {pct}% deposit · {interestPct}% interest on the financed balance · exact prices confirmed at checkout.</p>
             </div>
             <Link href="/products" className="text-xs font-bold text-brand-600 hover:text-brand-700">
               Shop all products →
@@ -220,15 +227,16 @@ export default async function LipaMdogoMdogoPage() {
               <thead className="bg-ink-50/40 text-[11px] font-extrabold uppercase tracking-wider text-ink-500">
                 <tr>
                   <th className="px-5 py-3">Typical order</th>
-                  <th className="px-4 py-3 text-right">Total price</th>
+                  <th className="px-4 py-3 text-right">Order price</th>
                   <th className="px-4 py-3 text-right">Deposit today ({pct}%)</th>
                   <th className="px-4 py-3 text-right">Weekly × 8</th>
+                  <th className="px-4 py-3 text-right">Interest ({interestPct}%)</th>
                   <th className="px-5 py-3 text-right">Total you pay</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-ink-100">
                 {EXAMPLE_PRICES.map((cents, i) => {
-                  const q = quoteLipaPlan(cents, 8, pct);
+                  const q = quoteLipaPlan(cents, 8, pct, interestPct);
                   return (
                     <tr key={cents}>
                       <td className="px-5 py-3.5 font-semibold text-ink-800">{SAMPLE_LABELS[i]}</td>
@@ -237,6 +245,7 @@ export default async function LipaMdogoMdogoPage() {
                       <td className="px-4 py-3.5 text-right font-bold text-brand-700">
                         {formatKES(q.installmentCents)} <span className="text-[11px] font-semibold text-ink-400">× {q.weeks}</span>
                       </td>
+                      <td className="px-4 py-3.5 text-right font-semibold text-ink-600">{formatKES(q.interestCents)}</td>
                       <td className="px-5 py-3.5 text-right font-extrabold text-ink-900">{formatKES(q.totalCents)}</td>
                     </tr>
                   );
@@ -245,8 +254,8 @@ export default async function LipaMdogoMdogoPage() {
             </table>
           </div>
           <p className="border-t border-ink-100 px-5 py-3 text-[11px] text-ink-400">
-            Weekly amounts are rounded up to whole shillings; the final installment is adjusted so the installments add up to the balance exactly. Terms available:{" "}
-            {LIPA_TERM_WEEKS.join(", ")} weeks.
+            Interest is a flat {interestPct}% of the balance after your deposit. Weekly amounts are rounded up to whole shillings; the final installment is adjusted so
+            the installments add up to the financed balance exactly. Terms available: {LIPA_TERM_WEEKS.join(", ")} weeks.
           </p>
         </div>
       </section>
@@ -271,7 +280,7 @@ export default async function LipaMdogoMdogoPage() {
               {[
                 { icon: <BadgeCheck className="h-4 w-4" />, title: "Genuine gadgets, honest prices", text: "Phones, laptops and appliances sourced from authorised distributors and verified suppliers — with warranty." },
                 { icon: <ShieldCheck className="h-4 w-4" />, title: "M-Pesa secured", text: "Every installment is collected via a Safaricom STK Push and confirmed server-side. We never ask for your PIN." },
-                { icon: <Clock className="h-4 w-4" />, title: "Flexible weekly plan", text: `${pct}% deposit, then 4, 8, 12 or 24 weekly payments. Pay early or from your account whenever you like.` },
+                { icon: <Clock className="h-4 w-4" />, title: "Flexible weekly plan", text: `${pct}% deposit, ${interestPct}% interest on the financed balance, then 4, 8, 12 or 24 weekly payments. Pay early or from your account whenever you like.` },
                 { icon: <MapPin className="h-4 w-4" />, title: "Countrywide delivery", text: "Doorstep, courier or pickup point in all 47 counties once your plan is fully paid." },
               ].map((b) => (
                 <li key={b.title} className="flex gap-3 rounded-xl bg-ink-50/60 p-3.5">
@@ -347,7 +356,7 @@ export default async function LipaMdogoMdogoPage() {
           </div>
         </div>
         <p className="mt-3 text-center text-[11px] text-ink-400">
-          Lipa Mdogo Mdogo is a CHAP in-house installment plan. {pct}% deposit required; available for eligible orders between {formatKES(LIPA_MIN_ORDER_CENTS)} and{" "}
+          Lipa Mdogo Mdogo is a CHAP in-house installment plan. {pct}% deposit required, with {interestPct}% flat interest on the financed balance; available for eligible orders between {formatKES(LIPA_MIN_ORDER_CENTS)} and{" "}
           {formatKES(maxCents)}. Pay on delivery availability varies by county. See <Link href="/terms" className="underline">Terms</Link> and{" "}
           <Link href="/faq" className="underline">FAQs</Link>. {url.replace(/^https?:\/\//, "")}
         </p>

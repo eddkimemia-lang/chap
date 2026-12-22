@@ -29,6 +29,7 @@ export default async function AdminSettingsPage() {
     // Lipa Mdogo Mdogo (installments)
     { name: "lipaMdogoEnabled", label: "Enable Lipa Mdogo Mdogo (weekly installments)", type: "checkbox", defaultValue: s.lipaMdogoEnabled, hint: "Deposit today, then weekly M-Pesa installments. Goods ship once fully paid." },
     { name: "lipaMdogoDepositPct", label: "Lipa Mdogo Mdogo deposit (%)", type: "number", step: 1, min: 10, max: 90, defaultValue: s.lipaMdogoDepositPct, hint: "Percentage of the order total paid today as a deposit (10–90%)." },
+    { name: "lipaMdogoInterestPct", label: "Lipa Mdogo Mdogo interest (%)", type: "number", step: 1, min: 0, max: 100, defaultValue: s.lipaMdogoInterestPct, hint: "Flat interest charged on the financed balance (order total minus deposit). Applies to new plans; 0 = interest-free." },
     { name: "lipaMdogoMaxKes", label: "Lipa Mdogo Mdogo maximum order value (KES)", type: "number", step: "0.01", min: 0, defaultValue: kes(s.lipaMdogoMaxCents), hint: "Orders above this value cannot be placed on an installment plan." },
     { name: "freeDeliveryThresholdKes", label: "Free delivery over (KES)", type: "number", step: "0.01", min: 0, defaultValue: kes(s.freeDeliveryThresholdCents), hint: "Set to 0 to disable free-delivery threshold" },
     // Returns & fulfilment
@@ -41,6 +42,16 @@ export default async function AdminSettingsPage() {
     { name: "defaultResellerCommissionPct", label: "Default reseller commission (%)", type: "number", step: "0.1", min: 0, max: 50, defaultValue: s.defaultResellerCommissionPct, hint: "Applied when a product has no commission override" },
     { name: "resellerMinPayoutKes", label: "Reseller minimum withdrawal (KES)", type: "number", step: "0.01", min: 0, defaultValue: kes(s.resellerMinPayoutCents) },
     { name: "resellerCookieDays", label: "Referral attribution window (days)", type: "number", min: 1, max: 365, step: 1, defaultValue: s.resellerCookieDays, hint: "How long a reseller's link cookie lasts (last click wins)" },
+    // Welcome discount & customer referrals
+    { name: "welcomeDiscountPct", label: "New-account welcome discount (%)", type: "number", min: 0, max: 90, step: "0.1", defaultValue: s.welcomeDiscountPct, hint: "Personal one-time coupon emailed to every new customer. Set 0 to disable." },
+    { name: "welcomeMinSubtotalKes", label: "Welcome discount minimum spend (KES)", type: "number", min: 0, step: "0.01", defaultValue: kes(s.welcomeMinSubtotalCents) },
+    { name: "welcomeMaxDiscountKes", label: "Welcome discount cap (KES)", type: "number", min: 0, step: "0.01", defaultValue: kes(s.welcomeMaxDiscountCents), hint: "Maximum discount on a percentage welcome coupon. Set 0 for no cap." },
+    { name: "welcomeCouponDays", label: "Welcome coupon validity (days)", type: "number", min: 1, max: 365, step: 1, defaultValue: s.welcomeCouponDays },
+    { name: "referralEnabled", label: "Enable customer referral programme", type: "checkbox", defaultValue: s.referralEnabled, hint: "When on, new sign-ups can use a friend's referral code and referrers earn rewards.", full: true },
+    { name: "referralFriendDiscountPct", label: "Referred friend discount (%)", type: "number", min: 0, max: 90, step: "0.1", defaultValue: s.referralFriendDiscountPct, hint: "Boosts the welcome discount for customers who join via a referral link." },
+    { name: "referralRewardKes", label: "Referrer reward (KES)", type: "number", min: 0, step: "0.01", defaultValue: kes(s.referralRewardCents), hint: "Fixed-amount coupon issued when the referred friend's first order is delivered." },
+    { name: "referralRewardMinSpendKes", label: "Referrer reward minimum spend (KES)", type: "number", min: 0, step: "0.01", defaultValue: kes(s.referralRewardMinSpendCents) },
+    { name: "referralRewardExpiryDays", label: "Referrer reward validity (days)", type: "number", min: 1, max: 365, step: 1, defaultValue: s.referralRewardExpiryDays },
     // Loyalty
     { name: "pointsPerKes100", label: "Loyalty points per KES 100 spent", type: "number", min: 0, step: 0.1, defaultValue: s.pointsPerKes100 },
     { name: "loyaltyPointValueKes", label: "Value of 1 loyalty point (KES)", type: "number", min: 0, step: "0.01", defaultValue: kes(s.loyaltyPointValueCents) },
@@ -62,9 +73,9 @@ export default async function AdminSettingsPage() {
       detail: integrations.mpesa.simulated
         ? `Simulator mode — demo STK prompts feed the real callback pipeline. No real money moves.${integrations.mpesa.configured ? " (Daraja credentials present but MPESA_SIMULATOR is on)" : ""}`
         : integrations.mpesa.live
-          ? `Environment: ${integrations.mpesa.env} · callback configured${integrations.mpesa.shortcode ? ` · shortcode ${integrations.mpesa.shortcode}` : ""}`
-          : `Environment: ${integrations.mpesa.env} · credentials ${integrations.mpesa.configured ? "present" : "missing"} · callback ${integrations.mpesa.callbackConfigured ? "configured" : "not set"}${integrations.mpesa.shortcode ? ` · shortcode ${integrations.mpesa.shortcode}` : ""}`,
-      env: "MPESA_CONSUMER_KEY, MPESA_CONSUMER_SECRET, MPESA_SHORTCODE, MPESA_PASSKEY, MPESA_CALLBACK_BASE (or MPESA_SIMULATOR=1 for demo mode)",
+          ? `Environment: ${integrations.mpesa.env} · ${integrations.mpesa.mode}${integrations.mpesa.shortcode ? ` · shortcode ${integrations.mpesa.shortcode}` : ""}${integrations.mpesa.tillNumber ? ` · till ${integrations.mpesa.tillNumber}` : ""} · callback configured`
+          : `Environment: ${integrations.mpesa.env} · credentials ${integrations.mpesa.configured ? "present" : "missing"} · callback ${integrations.mpesa.callbackConfigured ? "configured" : "not set"}${integrations.mpesa.shortcode ? ` · shortcode ${integrations.mpesa.shortcode}` : ""}${integrations.mpesa.tillNumber ? ` · till ${integrations.mpesa.tillNumber}` : ""}`,
+      env: "MPESA_CONSUMER_KEY, MPESA_CONSUMER_SECRET, MPESA_SHORTCODE, MPESA_TILL_NUMBER (Buy Goods), MPESA_PASSKEY, MPESA_CALLBACK_BASE (or MPESA_SIMULATOR=1 for demo mode)",
     },
     { name: "Email (SMTP)", configured: integrations.smtp.configured, detail: integrations.smtp.configured ? `Sending via ${integrations.smtp.host}` : "Falls back to logging emails to the server console", env: "SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASSWORD, SMTP_FROM" },
     { name: "SMS (Africa's Talking)", configured: integrations.sms.configured, detail: integrations.sms.configured ? "Connected to Africa's Talking" : "Not configured — SMS notifications are skipped", env: "AT_USERNAME, AT_API_KEY, AT_SENDER_ID" },
@@ -78,7 +89,7 @@ export default async function AdminSettingsPage() {
     { label: "Support phone", value: s.supportPhone },
     { label: "WhatsApp number", value: s.whatsappNumber },
     { label: "Cash on delivery", value: s.codEnabled ? `Enabled up to ${formatKES(s.codMaxCents)} (call above ${formatKES(s.codHighRiskCents)})` : "Disabled" },
-    { label: "Lipa Mdogo Mdogo", value: s.lipaMdogoEnabled ? `Enabled · ${s.lipaMdogoDepositPct}% deposit · up to ${formatKES(s.lipaMdogoMaxCents)}` : "Disabled" },
+    { label: "Lipa Mdogo Mdogo", value: s.lipaMdogoEnabled ? `Enabled · ${s.lipaMdogoDepositPct}% deposit · ${s.lipaMdogoInterestPct}% interest · up to ${formatKES(s.lipaMdogoMaxCents)}` : "Disabled" },
     { label: "Free delivery threshold", value: s.freeDeliveryThresholdCents > 0 ? formatKES(s.freeDeliveryThresholdCents) : "Disabled" },
     { label: "Return window", value: `${s.returnWindowDays} days` },
     { label: "Supplier fulfilment deadline", value: `${s.supplierFulfilmentDeadlineHours} hours` },
@@ -86,6 +97,16 @@ export default async function AdminSettingsPage() {
     { label: "Default reseller commission", value: `${s.defaultResellerCommissionPct}%` },
     { label: "Reseller minimum withdrawal", value: formatKES(s.resellerMinPayoutCents) },
     { label: "Referral attribution window", value: `${s.resellerCookieDays} days` },
+    {
+      label: "New-account welcome discount",
+      value: s.welcomeDiscountPct > 0 ? `${s.welcomeDiscountPct}% off first order (min. ${formatKES(s.welcomeMinSubtotalCents)}, cap ${formatKES(s.welcomeMaxDiscountCents)}, ${s.welcomeCouponDays} days)` : "Disabled",
+    },
+    {
+      label: "Customer referral programme",
+      value: s.referralEnabled
+        ? `Friend gets ${s.referralFriendDiscountPct}% · referrer gets ${formatKES(s.referralRewardCents)} (min. spend ${formatKES(s.referralRewardMinSpendCents)}, ${s.referralRewardExpiryDays} days)`
+        : "Disabled",
+    },
     { label: "Loyalty earn rate", value: `${s.pointsPerKes100} pt per KES 100 · 1 pt = ${formatKES(s.loyaltyPointValueCents)}` },
     { label: "CHAP Plus / VIP thresholds", value: `${formatKES(s.tierPlusCents)} / ${formatKES(s.tierVipCents)}` },
     { label: "Payment fee assumption", value: `${s.paymentFeePct}%` },

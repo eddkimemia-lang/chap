@@ -8,7 +8,7 @@ import { orderStatusLabel } from "@/lib/status";
 async function loadOrder(orderId: string) {
   return db.order.findUnique({
     where: { id: orderId },
-    include: { items: true, subOrders: { include: { supplier: { select: { businessName: true, email: true, phone: true } } } } },
+    include: { items: true, installmentPlan: true, subOrders: { include: { supplier: { select: { businessName: true, email: true, phone: true } } } } },
   });
 }
 
@@ -53,11 +53,13 @@ export async function sendPaymentConfirmedNotifications(orderId: string): Promis
   const order = await loadOrder(orderId);
   if (!order) return;
   const hasSupplier = order.subOrders.length > 0;
+  // Lipa Mdogo Mdogo orders include plan interest on top of the cash price.
+  const paidCents = order.installmentPlan ? order.installmentPlan.depositCents + order.installmentPlan.financedCents : order.totalCents;
   await sendToCustomer(
     order,
     "payment_confirmed",
     `Payment confirmed for order ${order.orderNumber} — CHAP`,
-    `Hi,\n\nWe have confirmed your payment of ${formatKES(order.totalCents)} for order ${order.orderNumber}.\n\nYour order is now being processed. ${hasSupplier ? "Some items are fulfilled by our verified supplier partners and may arrive in separate deliveries." : "Our team is preparing your items for dispatch."}\n\nTrack your order: ${siteUrl()}/track?order=${order.orderNumber}`,
+    `Hi,\n\nWe have confirmed your payment of ${formatKES(paidCents)} for order ${order.orderNumber}.\n\nYour order is now being processed. ${hasSupplier ? "Some items are fulfilled by our verified supplier partners and may arrive in separate deliveries." : "Our team is preparing your items for dispatch."}\n\nTrack your order: ${siteUrl()}/track?order=${order.orderNumber}`,
     { sms: `CHAP: Payment for order ${order.orderNumber} confirmed. We are processing your order.` },
   );
 }
@@ -159,6 +161,11 @@ export async function sendInstallmentPlanOpenedNotification(orderId: string): Pr
   if (!order?.installmentPlan) return;
   const plan = order.installmentPlan;
   const payUrl = `${siteUrl()}/checkout/pay/${order.orderNumber}`;
+  const totalPayableCents = plan.depositCents + plan.financedCents;
+  const interestLine =
+    plan.interestCents > 0
+      ? `Includes interest: ${formatKES(plan.interestCents)} (${plan.interestPct}% on the financed balance)\n`
+      : "";
   const fmtDay = (d: Date) => d.toLocaleDateString("en-KE", { day: "numeric", month: "short", year: "numeric" });
   const schedule = plan.installments
     .map((i) => `• ${i.label}: ${formatKES(i.amountCents)} — due ${fmtDay(i.dueAt)}`)
@@ -167,8 +174,8 @@ export async function sendInstallmentPlanOpenedNotification(orderId: string): Pr
     order,
     "installment_plan_opened",
     `Your Lipa Mdogo Mdogo plan for order ${order.orderNumber} — CHAP`,
-    `Hi,\n\nGreat choice! Order ${order.orderNumber} (${formatKES(order.totalCents)}) is now on Lipa Mdogo Mdogo — pay small small.\n\nDeposit due today: ${formatKES(plan.depositCents)} (${plan.depositPct}%)\nBalance: ${formatKES(plan.financedCents)} over ${plan.installmentCount} weekly payments of about ${formatKES(plan.installmentCents)}.\n\nYour plan:\n${schedule}\n\nPay your deposit / next installment anytime: ${payUrl}\n\nYour items are reserved and will be packed and dispatched as soon as the plan is fully paid. Keep your phone reachable for M-Pesa prompts.\n\nTrack your order: ${siteUrl()}/track?order=${order.orderNumber}`,
-    { sms: `CHAP: Order ${order.orderNumber} (${formatKES(order.totalCents)}) is on Lipa Mdogo Mdogo. Pay ${formatKES(plan.depositCents)} deposit today: ${payUrl}` },
+    `Hi,\n\nGreat choice! Order ${order.orderNumber} (${formatKES(totalPayableCents)} total payable on your plan) is now on Lipa Mdogo Mdogo — pay small small.\n\nDeposit due today: ${formatKES(plan.depositCents)} (${plan.depositPct}%)\n${interestLine}Balance over ${plan.installmentCount} weekly payments: ${formatKES(plan.financedCents)} (about ${formatKES(plan.installmentCents)}/week).\n\nYour plan:\n${schedule}\n\nPay your deposit / next installment anytime: ${payUrl}\n\nYour items are reserved and will be packed and dispatched as soon as the plan is fully paid. Keep your phone reachable for M-Pesa prompts.\n\nTrack your order: ${siteUrl()}/track?order=${order.orderNumber}`,
+    { sms: `CHAP: Order ${order.orderNumber} (${formatKES(totalPayableCents)}) is on Lipa Mdogo Mdogo. Pay ${formatKES(plan.depositCents)} deposit today: ${payUrl}` },
   );
 }
 
