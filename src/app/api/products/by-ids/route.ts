@@ -4,13 +4,12 @@ import { getActiveDealMap } from "@/modules/catalog/queries";
 
 export const dynamic = "force-dynamic";
 
+// Product cards for "Recently viewed" are public and URL-addressable; let Vercel's edge cache serve repeats.
+const CACHE_HEADERS = { "Cache-Control": "public, s-maxage=60, stale-while-revalidate=300" };
+
 export async function GET(req: NextRequest) {
-  const ids = (req.nextUrl.searchParams.get("ids") ?? "")
-    .split(",")
-    .map((s) => s.trim())
-    .filter(Boolean)
-    .slice(0, 12);
-  if (ids.length === 0) return NextResponse.json({ items: [] });
+  const ids = [...new Set((req.nextUrl.searchParams.get("ids") ?? "").split(",").map((s) => s.trim()).filter(Boolean))].slice(0, 12);
+  if (ids.length === 0) return NextResponse.json({ items: [] }, { headers: CACHE_HEADERS });
 
   const [rows, deals] = await Promise.all([
     db.product.findMany({
@@ -45,5 +44,5 @@ export async function GET(req: NextRequest) {
       };
     });
 
-  return NextResponse.json({ items });
+  return NextResponse.json({ items }, { headers: CACHE_HEADERS });
 }

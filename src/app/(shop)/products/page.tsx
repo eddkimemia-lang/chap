@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { after } from "next/server";
 import { ChevronRight, Home } from "lucide-react";
 import { getSessionUser } from "@/lib/auth";
 import { getBrandFacets, getNavCategories, listProducts, recordSearch } from "@/modules/catalog/queries";
@@ -37,7 +38,9 @@ export default async function ProductsPage({ searchParams }: Props) {
     getSessionUser(),
   ]);
   if (params.q) {
-    await recordSearch(params.q, result.total, user?.id ?? null);
+    const term = params.q;
+    const userId = user?.id ?? null;
+    after(() => recordSearch(term, result.total, userId));
   }
 
   const q = params.q;

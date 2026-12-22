@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { cache } from "react";
 import { ChevronRight, Home } from "lucide-react";
 import { db } from "@/lib/db";
-import { getSessionUser } from "@/lib/auth";
 import { getBrandFacets, getNavCategories, listProducts } from "@/modules/catalog/queries";
 import { parseListingParams, type RawSearchParams } from "@/modules/catalog/params";
 import { CatalogView } from "@/components/shop/CatalogView";
@@ -15,9 +15,20 @@ type Props = {
   searchParams: Promise<RawSearchParams>;
 };
 
+/** Shared between generateMetadata() and the page so the category row is fetched once per request. */
+const getCategoryPageData = cache(async (slug: string) => {
+  return db.category.findUnique({
+    where: { slug },
+    include: {
+      parent: { select: { name: true, slug: true } },
+      children: { where: { active: true }, orderBy: { sortOrder: "asc" }, select: { id: true, name: true, slug: true, imageUrl: true } },
+    },
+  });
+});
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const category = await db.category.findUnique({ where: { slug } });
+  const category = await getCategoryPageData(slug);
   if (!category) return { title: "Category not found" };
   const title = category.seoTitle?.trim() || `${category.name} — Buy Online in Kenya | M-Pesa, Lipa Mdogo Mdogo & Pay on Delivery`;
   const description =
@@ -53,23 +64,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function CategoryPage({ params, searchParams }: Props) {
   const { slug } = await params;
   const sp = await searchParams;
-  const category = await db.category.findUnique({
-    where: { slug },
-    include: {
-      parent: { select: { name: true, slug: true } },
-      children: { where: { active: true }, orderBy: { sortOrder: "asc" }, select: { id: true, name: true, slug: true, imageUrl: true } },
-    },
-  });
+  const category = await getCategoryPageData(slug);
   if (!category || !category.active) notFound();
 
   const listingParams = { ...parseListingParams(sp), category: slug };
-  const [result, brands, categories, user] = await Promise.all([
+  const [result, brands, categories] = await Promise.all([
     listProducts(listingParams),
     getBrandFacets(slug),
     getNavCategories(),
-    getSessionUser(),
   ]);
-  void user;
 
   const crumbs = [
     { name: "Home", url: "/" },

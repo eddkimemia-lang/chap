@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { headers } from "next/headers";
+import { after } from "next/server";
 import {
   BadgeCheck,
   Check,
@@ -78,11 +79,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function ProductPage({ params, searchParams }: Props) {
   const [{ slug }, sp] = await Promise.all([params, searchParams]);
-  const detail = await getProductDetail(slug);
+  const [detail, user] = await Promise.all([getProductDetail(slug), getSessionUser()]);
   if (!detail) notFound();
 
   const { product, card, deal, reviews, ratingBreakdown, bundles, fbt, related } = detail;
-  const user = await getSessionUser();
 
   const [wishlisted, h, settings] = await Promise.all([
     user
@@ -94,16 +94,21 @@ export default async function ProductPage({ params, searchParams }: Props) {
     getSettings(),
   ]);
 
-  // Best-effort view tracking + referral click tracking
-  await recordProductView(product.id, user?.id ?? null);
+  // Best-effort view tracking + referral click tracking run after the response is sent,
+  // so these writes never delay product page TTFB.
+  after(() => recordProductView(product.id, user?.id ?? null));
   const ref = firstParam(sp.ref);
   if (ref) {
-    await recordReferralClick(ref, {
-      productId: product.id,
-      path: `/product/${slug}`,
-      ip: getClientIp(h),
-      userAgent: h.get("user-agent"),
-    });
+    const ip = getClientIp(h);
+    const userAgent = h.get("user-agent");
+    after(() =>
+      recordReferralClick(ref, {
+        productId: product.id,
+        path: `/product/${slug}`,
+        ip,
+        userAgent,
+      }).catch(() => false),
+    );
   }
 
   const crumbs = [

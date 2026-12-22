@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { cache } from "react";
 import { ArrowLeft, ArrowRight, Clock, Share2 } from "lucide-react";
 import { db } from "@/lib/db";
 import { formatDate } from "@/lib/utils";
@@ -11,7 +12,8 @@ import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 
 type Props = { params: Promise<{ slug: string }> };
 
-async function getPost(slug: string) {
+/** Cached per request so generateMetadata() and the page share one article query. */
+const getPost = cache(async (slug: string) => {
   try {
     return await db.blogPost.findFirst({
       where: { slug, status: "published" },
@@ -20,7 +22,7 @@ async function getPost(slug: string) {
   } catch {
     return null;
   }
-}
+});
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;

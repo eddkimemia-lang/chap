@@ -1,3 +1,4 @@
+import { cache } from "react";
 import { db } from "./db";
 import { getMpesaAvailability, getMpesaConfig } from "@/modules/payments/mpesa";
 
@@ -64,7 +65,11 @@ export const DEFAULT_SETTINGS: StoreSettings = {
 
 const SETTINGS_KEY = "store";
 
-export async function getSettings(): Promise<StoreSettings> {
+/**
+ * Store settings, deduplicated per request. A single page render calls this from the
+ * page, header, footer and floating widgets — without caching that was 4 identical DB queries.
+ */
+export const getSettings = cache(async (): Promise<StoreSettings> => {
   try {
     const row = await db.setting.findUnique({ where: { key: SETTINGS_KEY } });
     if (!row) return DEFAULT_SETTINGS;
@@ -72,7 +77,7 @@ export async function getSettings(): Promise<StoreSettings> {
   } catch {
     return DEFAULT_SETTINGS;
   }
-}
+});
 
 export async function updateSettings(patch: Partial<StoreSettings>): Promise<StoreSettings> {
   const current = await getSettings();

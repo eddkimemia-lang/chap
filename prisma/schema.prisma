@@ -462,6 +462,7 @@ model Product {
 
   @@index([status, categoryId])
   @@index([status, salesCount])
+  @@index([brandId, status])
   @@index([createdAt])
   @@index([name])
 }
@@ -738,6 +739,7 @@ model Order {
 
   @@index([status])
   @@index([userId])
+  @@index([userId, createdAt])
   @@index([createdAt])
   @@index([phone])
 }
@@ -1306,6 +1308,7 @@ model AnalyticsEvent {
 
   @@index([type, createdAt])
   @@index([productId])
+  @@index([userId, type, createdAt])
 }
 
 model SearchLog {
@@ -1316,4 +1319,5 @@ model SearchLog {
   createdAt  DateTime @default(now())
 
   @@index([term])
+  @@index([createdAt])
 }
