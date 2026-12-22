@@ -14,6 +14,7 @@ import { sendInstallmentPlanOpenedNotification, sendOrderPlacedNotifications, se
 import { reverseCommissionsForOrder } from "@/modules/commissions/service";
 import { cancelInstallmentPlanForOrder } from "@/modules/payments/service";
 import { LIPA_MIN_ORDER_CENTS, buildLipaSchedule, isLipaTermWeeks, LIPA_DEFAULT_TERM_WEEKS, quoteLipaPlan } from "@/modules/installments/plans";
+import { LIPA_INELIGIBLE_REASON, isLipaEligibleCategory } from "@/modules/installments/eligibility";
 import { startFulfilment, markOrderDelivered, restoreOwnedStock } from "./fulfilment";
 
 export type PaymentMethodChoice = "MPESA" | "COD" | "MANUAL" | "INSTALLMENTS";
@@ -68,6 +69,7 @@ export async function createOrderFromCart(input: CreateOrderInput): Promise<Crea
             include: {
               images: { orderBy: { sortOrder: "asc" }, take: 1, select: { url: true } },
               offers: { where: { status: "ACTIVE" }, orderBy: [{ isPrimary: "desc" }], take: 1, select: { wholesaleCents: true } },
+              category: { select: { slug: true, parent: { select: { slug: true } } } },
             },
           },
           variant: true,
@@ -107,6 +109,7 @@ export async function createOrderFromCart(input: CreateOrderInput): Promise<Crea
     supplierId: string | null;
   }[] = [];
 
+  const lipaIneligibleNames: string[] = [];
   for (const item of cart.items) {
     const p = item.product;
     const v = item.variant;
@@ -116,6 +119,7 @@ export async function createOrderFromCart(input: CreateOrderInput): Promise<Crea
     if (item.quantity > stock) {
       return { ok: false, error: `Only ${stock} unit(s) of "${p.name}"${v ? ` (${v.name})` : ""} available. Please update your cart.` };
     }
+    if (!isLipaEligibleCategory(p.category)) lipaIneligibleNames.push(p.name);
     const deal = deals.get(p.id);
     const unitPriceCents = v?.priceCents ?? (deal && deal.dealPriceCents < p.priceCents ? deal.dealPriceCents : p.priceCents);
     const unitCostCents = v?.costCents ?? p.costCents ?? p.offers[0]?.wholesaleCents ?? 0;
@@ -215,6 +219,13 @@ export async function createOrderFromCart(input: CreateOrderInput): Promise<Crea
   if (isInstallments) {
     if (!settings.lipaMdogoEnabled) {
       return { ok: false, error: "Lipa Mdogo Mdogo is currently unavailable. Please choose another payment method.", field: "payment" };
+    }
+    if (lipaIneligibleNames.length > 0) {
+      return {
+        ok: false,
+        error: `${LIPA_INELIGIBLE_REASON} (${lipaIneligibleNames.slice(0, 3).join(", ")}${lipaIneligibleNames.length > 3 ? "…" : ""})`,
+        field: "payment",
+      };
     }
     if (totalCents < LIPA_MIN_ORDER_CENTS) {
       return { ok: false, error: `Lipa Mdogo Mdogo is available for orders from ${formatKES(LIPA_MIN_ORDER_CENTS)}.`, field: "payment" };

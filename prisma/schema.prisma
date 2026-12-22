@@ -510,6 +510,17 @@ model ProductImage {
   @@index([productId])
 }
 
+/// Uploaded media stored in the database when no S3-compatible bucket is configured.
+/// Served publicly (immutable, long-cached) from /api/media/[id].
+model MediaAsset {
+  id        String   @id @default(cuid())
+  filename  String?
+  mimeType  String
+  size      Int
+  data      Bytes
+  createdAt DateTime @default(now())
+}
+
 model ProductVariant {
   id            String  @id @default(cuid())
   productId     String

@@ -73,7 +73,7 @@ export default async function LipaMdogoMdogoPage() {
   const faqs = [
     {
       q: "What is Lipa Mdogo Mdogo?",
-      a: `Lipa Mdogo Mdogo ("pay small small") is CHAP's installment plan. You pay a ${pct}% deposit today via M-Pesa, the remaining balance attracts ${interestPct}% interest, and you spread the total over easy weekly M-Pesa installments — choose 4, 8, 12 or 24 weeks at checkout.`,
+      a: `Lipa Mdogo Mdogo ("pay small small") is CHAP's installment plan for eligible electronics — phones, tablets, laptops, computers, TVs, audio, gaming and home appliances. You pay a ${pct}% deposit today via M-Pesa, the remaining balance attracts ${interestPct}% interest, and you spread the total over easy weekly M-Pesa installments — choose 4, 8, 12 or 24 weeks at checkout. Fashion, beauty, groceries and other non-electronic items are not eligible.`,
     },
     {
       q: "How much deposit do I pay today?",
@@ -138,7 +138,8 @@ export default async function LipaMdogoMdogoPage() {
             Kenya&apos;s smart way to buy phones, laptops, TVs and home appliances. Pay just{" "}
             <strong className="text-white">{pct}% deposit</strong> today via M-Pesa, then spread the rest over easy weekly installments for{" "}
             <strong className="text-white">4, 8, 12 or 24 weeks</strong>. No credit checks. Clear{" "}
-            <strong className="text-white">{interestPct}% interest</strong> on the financed balance. No hidden fees.
+            <strong className="text-white">{interestPct}% interest</strong> on the financed balance. No hidden fees. Available on eligible
+            electronics only — not fashion, beauty or groceries.
           </p>
           <div className="mt-4 flex flex-wrap gap-2 text-xs font-semibold text-ink-100">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1.5">
@@ -356,7 +357,7 @@ export default async function LipaMdogoMdogoPage() {
           </div>
         </div>
         <p className="mt-3 text-center text-[11px] text-ink-400">
-          Lipa Mdogo Mdogo is a CHAP in-house installment plan. {pct}% deposit required, with {interestPct}% flat interest on the financed balance; available for eligible orders between {formatKES(LIPA_MIN_ORDER_CENTS)} and{" "}
+          Lipa Mdogo Mdogo is a CHAP in-house installment plan for eligible electronics (phones, tablets, laptops, computers, TVs, audio, gaming and home appliances). {pct}% deposit required, with {interestPct}% flat interest on the financed balance; available for eligible orders between {formatKES(LIPA_MIN_ORDER_CENTS)} and{" "}
           {formatKES(maxCents)}. Pay on delivery availability varies by county. See <Link href="/terms" className="underline">Terms</Link> and{" "}
           <Link href="/faq" className="underline">FAQs</Link>. {url.replace(/^https?:\/\//, "")}
         </p>

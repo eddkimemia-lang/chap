@@ -3,6 +3,7 @@ import { ArrowLeft, Info } from "lucide-react";
 import { requireRole, STAFF_ROLES } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { getSettings } from "@/lib/settings";
+import { formatKES } from "@/lib/money";
 import { saveProductAction } from "@/app/actions/admin";
 import { productFormFields } from "@/lib/admin-forms";
 import { PageHeader, Notice } from "@/components/ui/Misc";
@@ -30,28 +31,28 @@ export default async function NewProductPage() {
       </Link>
       <PageHeader title="New product" description="Create a product for CHAP-owned stock or supplier dropshipping. Pricing below the profit floor is blocked unless a Super Admin explicitly approves it." />
 
-      <div className="grid gap-6 xl:grid-cols-[1fr_320px]">
+      <div className="grid grid-cols-1 gap-6 xl:grid-cols-[1fr_320px]">
         <section className="card p-5 sm:p-6">
           <SchemaForm action={saveProductAction} fields={fields} submitLabel="Create product" pendingText="Saving…" refreshOnSuccess={false} />
         </section>
 
-        <aside className="space-y-4">
+        <aside className="min-w-0 space-y-4">
           <Notice tone="info" title="Pricing guardrails">
-            Every product is checked by the profitability engine on save. It accounts for payment fees ({settings.paymentFeePct}%), the reseller commission (default{" "}
-            {settings.defaultResellerCommissionPct}% or product override), delivery subsidy ({`KES ${(settings.deliverySubsidyCents / 100).toLocaleString()}`}) and the category&apos;s
-            minimum margin. Enter a cost and selling price — if the price is below the floor you&apos;ll get the recommended minimum so you can correct it.
+            Every product is checked for profitability on save. The check includes payment fees ({settings.paymentFeePct}%), reseller commission (default{" "}
+            {settings.defaultResellerCommissionPct}% or product override), delivery subsidy ({formatKES(settings.deliverySubsidyCents)}) and the category&apos;s minimum
+            margin. If the price is below the minimum, you&apos;ll see the recommended price so you can correct it.
+          </Notice>
+          <Notice tone="info" title="Product gallery">
+            Upload up to 8 images for the product page gallery. The first image is the main photo shown on product cards, search results and the top of the product page.
           </Notice>
           <Notice tone="info" title="After creating">
-            You&apos;ll be taken to the product&apos;s edit page where you can review its profitability breakdown, quickly adjust price or stock, and manage variants and supplier
-            offers.
+            You&apos;ll be taken to the product&apos;s edit page where you can review profitability, quickly adjust price or stock, and manage options and supplier offers.
           </Notice>
           <div className="rounded-2xl bg-ink-950 p-5 text-xs leading-relaxed text-ink-300">
             <p className="flex items-center gap-1.5 font-extrabold text-white">
-              <Info className="h-4 w-4" /> Private data reminder
+              <Info className="h-4 w-4" /> Internal costs
             </p>
-            <p className="mt-1.5">
-              Cost price, margins and supplier wholesale prices are stored privately and are never returned by customer-facing product queries, the public API or the sitemap.
-            </p>
+            <p className="mt-1.5">Cost prices and margins are visible to staff only.</p>
           </div>
         </aside>
       </div>

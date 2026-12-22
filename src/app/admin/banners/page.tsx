@@ -53,11 +53,11 @@ export default async function AdminBannersPage({ searchParams }: Props) {
     <div className="space-y-6">
       <PageHeader
         title="Banners & homepage placements"
-        description="Control the hero carousel, promo strips and category banners. Every banner has an editable destination URL, schedule and call-to-action — no developer needed for merchandising."
+        description="Control the hero carousel, promo strips and category banners. Every banner has an editable destination URL, schedule and call-to-action."
       />
 
-      <div className="grid gap-6 xl:grid-cols-[1fr_380px]">
-        <section className="space-y-4">
+      <div className="grid grid-cols-1 gap-6 xl:grid-cols-[1fr_380px]">
+        <section className="min-w-0 space-y-4">
           {banners.length === 0 ? (
             <div className="card p-5">
               <EmptyState icon={<ImageIcon className="h-5 w-5" />} title="No banners yet" description="Add a hero banner on the right to feature a campaign, deal or category at the top of the homepage." />
@@ -70,7 +70,7 @@ export default async function AdminBannersPage({ searchParams }: Props) {
               const state = !b.active ? "Inactive" : live ? "Live" : upcoming ? "Scheduled" : ended ? "Expired" : "Inactive";
               return (
                 <article key={b.id} className={cn("card overflow-hidden", !b.active && "opacity-80", editing?.id === b.id && "ring-2 ring-brand-500/40")}>
-                  <div className="grid gap-0 sm:grid-cols-[180px_1fr]">
+                  <div className="grid grid-cols-1 gap-0 sm:grid-cols-[180px_1fr]">
                     <div className="relative aspect-[16/9] bg-ink-100 sm:aspect-auto sm:min-h-[120px]">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img src={b.imageUrl} alt={b.title} className="absolute inset-0 h-full w-full object-cover" />

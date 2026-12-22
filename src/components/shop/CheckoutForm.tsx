@@ -50,7 +50,7 @@ export type CheckoutFormProps = {
   mpesaEnabled: boolean;
   mpesaSimulated?: boolean;
   /** Lipa Mdogo Mdogo policy (deposit %, interest %, eligible order range and terms in weeks). */
-  lipa: { enabled: boolean; depositPct: number; interestPct: number; maxCents: number; minCents: number; terms: number[] };
+  lipa: { enabled: boolean; eligible: boolean; depositPct: number; interestPct: number; maxCents: number; minCents: number; terms: number[] };
   codEnabled: boolean;
   codMaxCents: number;
   codHighRiskCents: number;
@@ -128,6 +128,7 @@ export function CheckoutForm(props: CheckoutFormProps) {
   // Lipa Mdogo Mdogo availability
   let lipaReason: string | null = null;
   if (!lipa.enabled) lipaReason = "Lipa Mdogo Mdogo is currently unavailable.";
+  else if (!lipa.eligible) lipaReason = "Lipa Mdogo Mdogo is only available for electronics — phones, tablets, laptops, computers, TVs, audio, gaming and home appliances.";
   else if (total < lipa.minCents) lipaReason = `Lipa Mdogo Mdogo is available for orders from ${formatKES(lipa.minCents)}.`;
   else if (lipa.maxCents > 0 && total > lipa.maxCents) lipaReason = `Lipa Mdogo Mdogo is available for orders up to ${formatKES(lipa.maxCents)}.`;
   else if (!mpesaEnabled) lipaReason = "M-Pesa must be available to collect installment payments.";
@@ -220,7 +221,7 @@ export function CheckoutForm(props: CheckoutFormProps) {
     {
       value: "INSTALLMENTS",
       title: "Lipa Mdogo Mdogo — pay small small",
-      description: `Own it today: pay a ${lipa.depositPct}% deposit now, then the balance in easy weekly M-Pesa installments at ${lipa.interestPct}% interest on the financed balance. We reserve your item(s) and dispatch once fully paid.`,
+      description: `Available on electronics only. Pay a ${lipa.depositPct}% deposit now, then the balance in easy weekly M-Pesa installments at ${lipa.interestPct}% interest on the financed balance. We reserve your item(s) and dispatch once fully paid.`,
       icon: <CalendarClock className="h-5 w-5" />,
       disabled: !lipaAvailable,
       reason: !lipaAvailable ? lipaReason : null,

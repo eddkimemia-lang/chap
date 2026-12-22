@@ -139,8 +139,8 @@ export function getIntegrationStatus() {
     sms: { configured: !!(e.AT_USERNAME && e.AT_API_KEY), provider: "Africa's Talking" },
     whatsapp: { configured: !!(e.WHATSAPP_PHONE_NUMBER_ID && e.WHATSAPP_ACCESS_TOKEN), provider: "Meta WhatsApp Cloud API" },
     storage: {
-      configured: !!(e.S3_BUCKET && e.S3_ACCESS_KEY_ID && e.S3_SECRET_ACCESS_KEY),
-      provider: e.S3_BUCKET ? `S3 (${e.S3_BUCKET})` : "local /public/uploads",
+      configured: true,
+      provider: e.S3_BUCKET ? `S3 (${e.S3_BUCKET})` : "CHAP media library",
     },
     cron: { configured: !!e.CRON_SECRET },
   };

@@ -27,7 +27,7 @@ export default async function ResellerLeaderboardPage() {
         description="Celebrating the CHAP resellers driving the most delivered sales. Rankings are based on cleared (delivered) orders — last click wins attribution."
       />
 
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard label="Your rank" value={myRank > 0 ? `#${myRank}` : "Unranked"} hint={myRank > 0 ? "Among the top 25 resellers" : "Make a cleared sale to enter the board"} icon={<Crown className="h-5 w-5" />} tone="brand" />
         <StatCard label="Cleared sales" value={reseller.totalSales} hint="Distinct delivered orders referred" icon={<TrendingUp className="h-5 w-5" />} tone="success" />
         <StatCard label="Total clicks" value={reseller.totalClicks} hint="Tracked visits through your links" icon={<MousePointerClick className="h-5 w-5" />} tone="info" />
@@ -40,7 +40,7 @@ export default async function ResellerLeaderboardPage() {
         </Notice>
       )}
 
-      <div className="grid gap-6 xl:grid-cols-[1.6fr_1fr]">
+      <div className="grid grid-cols-1 gap-6 xl:grid-cols-[1.6fr_1fr]">
         <section className="card overflow-hidden">
           <div className="border-b border-ink-100 px-5 py-4">
             <h2 className="text-base font-extrabold text-ink-900">Top 25 resellers</h2>

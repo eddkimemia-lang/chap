@@ -102,7 +102,7 @@ export default async function SupplierOrdersPage() {
                       </div>
                     </div>
 
-                    <div className="grid gap-5 p-5 lg:grid-cols-[1.2fr_0.8fr]">
+                    <div className="grid grid-cols-1 gap-5 p-5 lg:grid-cols-[1.2fr_0.8fr]">
                       <div>
                         <p className="text-[11px] font-extrabold uppercase tracking-wider text-ink-400">Items to fulfil</p>
                         <ul className="mt-2 divide-y divide-ink-100 rounded-xl border border-ink-100">

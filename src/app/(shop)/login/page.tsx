@@ -25,7 +25,6 @@ export default async function LoginPage({ searchParams }: Props) {
 
   const next = sp.next && sp.next.startsWith("/") && !sp.next.startsWith("//") ? sp.next : undefined;
   const notice = sp.reset === "1" ? "Your password has been reset. Sign in with your new password." : undefined;
-  const showDemo = process.env.NODE_ENV !== "production";
 
   return (
     <AuthShell
@@ -41,25 +40,6 @@ export default async function LoginPage({ searchParams }: Props) {
       }
     >
       <LoginForm next={next} notice={notice} />
-      {showDemo && (
-        <div className="mt-5 rounded-xl border border-dashed border-ink-200 bg-ink-50/60 p-3.5 text-xs text-ink-500">
-          <p className="font-bold text-ink-700">Demo accounts (created by the seed)</p>
-          <ul className="mt-1.5 space-y-0.5">
-            <li>
-              Customer: <code className="rounded bg-white px-1 py-0.5">john.kamau@gmail.com</code> · password <code className="rounded bg-white px-1 py-0.5">Customer@2026</code>
-            </li>
-            <li>
-              Admin: <code className="rounded bg-white px-1 py-0.5">admin@chap.co.ke</code> · password <code className="rounded bg-white px-1 py-0.5">Admin@2026</code>
-            </li>
-            <li>
-              Supplier: <code className="rounded bg-white px-1 py-0.5">orders@sokonited.co.ke</code> · password <code className="rounded bg-white px-1 py-0.5">Supplier@2026</code>
-            </li>
-            <li>
-              Reseller: <code className="rounded bg-white px-1 py-0.5">grace.wanjiku.reseller@gmail.com</code> · password <code className="rounded bg-white px-1 py-0.5">Reseller@2026</code>
-            </li>
-          </ul>
-        </div>
-      )}
     </AuthShell>
   );
 }

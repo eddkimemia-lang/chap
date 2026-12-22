@@ -70,7 +70,7 @@ export default async function SupplierDashboardPage() {
         </Notice>
       )}
 
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard label="Live products" value={liveCount} hint={pendingCount > 0 ? `${pendingCount} awaiting CHAP review` : "Visible in the CHAP store"} icon={<Package className="h-5 w-5" />} tone="success" />
         <StatCard label="Open orders" value={openCount} hint="Awaiting confirm, dispatch or delivery" icon={<Truck className="h-5 w-5" />} tone="brand" />
         <StatCard label="Available balance" value={formatKES(summary.availableCents)} hint={`${formatKES(summary.reservedCents)} reserved for payout requests`} icon={<Wallet className="h-5 w-5" />} tone="success" />
@@ -84,7 +84,7 @@ export default async function SupplierDashboardPage() {
         </Notice>
       )}
 
-      <div className="grid gap-6 xl:grid-cols-[1.4fr_1fr]">
+      <div className="grid grid-cols-1 gap-6 xl:grid-cols-[1.4fr_1fr]">
         {/* Recent orders */}
         <section className="card overflow-hidden">
           <div className="flex items-center justify-between border-b border-ink-100 px-5 py-4">
@@ -185,7 +185,7 @@ export default async function SupplierDashboardPage() {
         </section>
       </div>
 
-      <section className="grid gap-4 sm:grid-cols-3">
+      <section className="grid grid-cols-1 gap-4 sm:grid-cols-3">
         <Link href="/supplier/orders" className="card flex items-center gap-3 p-4 transition hover:border-brand-200 hover:shadow-pop">
           <span className="grid h-10 w-10 place-items-center rounded-xl bg-brand-50 text-brand-600">
             <Truck className="h-5 w-5" />

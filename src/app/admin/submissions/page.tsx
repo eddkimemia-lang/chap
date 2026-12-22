@@ -89,7 +89,7 @@ export default async function AdminSubmissionsPage({ searchParams }: Props) {
             const belowFloor = r.flags.hasCost && (r.flags.lossMaking || r.flags.belowMinMargin);
             return (
               <article key={p.id} className="card overflow-hidden">
-                <div className="grid gap-0 lg:grid-cols-[1fr_360px]">
+                <div className="grid grid-cols-1 gap-0 lg:grid-cols-[1fr_360px]">
                   {/* Details */}
                   <div className="p-5">
                     <div className="flex items-start gap-4">
@@ -119,7 +119,7 @@ export default async function AdminSubmissionsPage({ searchParams }: Props) {
 
                     <div className="mt-4 grid gap-3 sm:grid-cols-2">
                       <div className="rounded-xl bg-ink-50 p-3 text-xs">
-                        <p className="font-extrabold uppercase tracking-wide text-ink-400">Supplier pricing (private)</p>
+                        <p className="font-extrabold uppercase tracking-wide text-ink-400">Supplier pricing</p>
                         <p className="mt-1.5 flex justify-between">
                           <span className="text-ink-600">Wholesale cost</span>
                           <strong className="text-ink-900">{formatKES(wholesale)}</strong>

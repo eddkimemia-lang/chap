@@ -124,7 +124,7 @@ export default async function AdminPricingPage({ searchParams }: Props) {
         </div>
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard label="Loss-making products" value={counts.loss} hint="Contribution profit is below zero at current price" icon={<TrendingDown className="h-5 w-5" />} tone={counts.loss > 0 ? "danger" : "success"} />
         <StatCard label="Below / low margin" value={counts.below + counts.low} hint={`${counts.below} below the floor · ${counts.low} within 4 pts of the floor`} icon={<AlertTriangle className="h-5 w-5" />} tone={counts.below + counts.low > 0 ? "warning" : "success"} />
         <StatCard label="Avg contribution margin" value={`${avgContributionMarginPct.toFixed(1)}%`} hint={`${counts.healthy} of ${counts.all} products healthy`} icon={<TrendingUp className="h-5 w-5" />} tone="brand" />
@@ -150,7 +150,7 @@ export default async function AdminPricingPage({ searchParams }: Props) {
               </Link>
             </div>
           </div>
-          <div className="grid gap-6 p-5 lg:grid-cols-[1.2fr_1fr]">
+          <div className="grid grid-cols-1 gap-6 p-5 lg:grid-cols-[1.2fr_1fr]">
             <dl className="space-y-1.5 text-sm">
               <div className="flex justify-between">
                 <dt className="text-ink-600">Current selling price</dt>
@@ -201,7 +201,7 @@ export default async function AdminPricingPage({ searchParams }: Props) {
               <h3 className="text-sm font-extrabold text-ink-900">Apply a new price</h3>
               <p className="mb-3 mt-0.5 text-[11px] text-ink-500">
                 Max safe discount at the current price: <strong className="text-ink-800">{focused.r.maxSafeDiscountPct}%</strong>. Below-floor prices need a Super Admin override and are
-                audit-logged.
+                recorded in the audit log.
               </p>
               <SchemaForm
                 action={setProductPriceAction}

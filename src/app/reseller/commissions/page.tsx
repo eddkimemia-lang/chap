@@ -64,7 +64,7 @@ export default async function ResellerCommissionsPage({ searchParams }: Props) {
         description={`Every commission you've earned from referred orders. Commissions clear after delivery and the ${settings.returnWindowDays}-day return window.`}
       />
 
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard label="Available to withdraw" value={formatKES(available)} hint={`Approved ${formatKES(balance.approvedCents)} − reserved ${formatKES(reserved)}`} icon={<Wallet className="h-5 w-5" />} tone="success" />
         <StatCard label="Clearing" value={formatKES(balance.clearingCents)} hint="Delivered — waiting for return window" icon={<Clock className="h-5 w-5" />} tone="info" />
         <StatCard label="Pending" value={formatKES(balance.pendingCents)} hint="Order paid — awaiting delivery" icon={<Percent className="h-5 w-5" />} tone="warning" />

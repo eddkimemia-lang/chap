@@ -145,16 +145,16 @@ export default async function AdminOrdersPage({ searchParams }: Props) {
           </div>
         ) : (
           <div className="overflow-x-auto">
-            <table className="w-full min-w-[860px] text-sm">
+            <table className="w-full min-w-[600px] text-sm lg:min-w-[860px]">
               <thead className="bg-ink-50/70 text-left text-[11px] font-extrabold uppercase tracking-wider text-ink-500">
                 <tr>
                   <th className="px-5 py-3">Order</th>
                   <th className="px-3 py-3">Customer</th>
-                  <th className="px-3 py-3">Items</th>
+                  <th className="hidden px-3 py-3 lg:table-cell">Items</th>
                   <th className="px-3 py-3 text-right">Total</th>
                   <th className="px-3 py-3">Payment</th>
                   <th className="px-3 py-3">Fulfilment</th>
-                  <th className="px-5 py-3 text-right">Placed</th>
+                  <th className="hidden px-5 py-3 text-right xl:table-cell">Placed</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-ink-100">
@@ -179,7 +179,7 @@ export default async function AdminOrdersPage({ searchParams }: Props) {
                         {o.phone} · {o.town}, {o.county}
                       </p>
                     </td>
-                    <td className="px-3 py-3 text-xs text-ink-600">
+                    <td className="hidden px-3 py-3 text-xs text-ink-600 lg:table-cell">
                       {o._count.items} item{o._count.items === 1 ? "" : "s"}
                       {o._count.subOrders > 0 && <span className="block text-[11px] text-ink-400">{o._count.subOrders} supplier sub-order{o._count.subOrders === 1 ? "" : "s"}</span>}
                     </td>
@@ -190,7 +190,7 @@ export default async function AdminOrdersPage({ searchParams }: Props) {
                     <td className="px-3 py-3">
                       <Badge tone={orderStatusTone[o.status]}>{orderStatusLabel[o.status]}</Badge>
                     </td>
-                    <td className="px-5 py-3 text-right text-xs text-ink-500">
+                    <td className="hidden px-5 py-3 text-right text-xs text-ink-500 xl:table-cell">
                       {formatDate(o.placedAt)}
                       <span className="block text-[11px] text-ink-400">{formatDate(o.placedAt, true).split(",").pop()?.trim()}</span>
                     </td>

@@ -16,7 +16,7 @@ export default async function AdminBlogNewPage() {
         <ArrowLeft className="h-3.5 w-3.5" /> All articles
       </Link>
       <PageHeader title="New article" description="Write a buying guide or deal announcement. Save as draft while you work, then switch to Published to make it live on /blog." />
-      <div className="grid gap-6 xl:grid-cols-[1fr_320px]">
+      <div className="grid grid-cols-1 gap-6 xl:grid-cols-[1fr_320px]">
         <section className="card p-5 sm:p-6">
           <SchemaForm action={saveBlogPostAction} fields={blogPostFields()} submitLabel="Save article" pendingText="Saving…" refreshOnSuccess={false} />
         </section>

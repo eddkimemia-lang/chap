@@ -29,7 +29,7 @@ export default async function AdminFaqsPage({ searchParams }: Props) {
         description="Manage the questions shown on /faq and used for FAQ structured data in Google search. Group by category and reorder freely."
       />
 
-      <div className="grid gap-6 xl:grid-cols-[1fr_380px]">
+      <div className="grid grid-cols-1 gap-6 xl:grid-cols-[1fr_380px]">
         <section className="card overflow-hidden">
           <div className="border-b border-ink-100 px-5 py-4">
             <h2 className="text-base font-extrabold text-ink-900">FAQs ({faqs.length})</h2>

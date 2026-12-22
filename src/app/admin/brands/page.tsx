@@ -84,15 +84,15 @@ export default async function AdminBrandsPage({ searchParams }: Props) {
         }
       />
 
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard label="Brands" value={totalBrands} hint={`${brandsWithProducts} linked to products`} icon={<Tags className="h-5 w-5" />} tone="brand" />
         <StatCard label="Products with a brand" value={linkedProducts} hint={`${unassignedProducts} product${unassignedProducts === 1 ? "" : "s"} have no brand yet`} icon={<Tags className="h-5 w-5" />} tone={unassignedProducts > 0 ? "warning" : "success"} />
         <StatCard label="Largest brand" value={topBrand && topBrand._count.products > 0 ? topBrand.name : "—"} hint={topBrand && topBrand._count.products > 0 ? `${topBrand._count.products} product${topBrand._count.products === 1 ? "" : "s"}` : "No products linked yet"} tone="info" icon={<Tags className="h-5 w-5" />} />
         <StatCard label="Showing" value={brands.length} hint={q ? `Search results for “${q}”` : "All brands in the directory"} tone="default" icon={<Tags className="h-5 w-5" />} />
       </div>
 
-      <div className="grid gap-6 xl:grid-cols-[1fr_360px]">
-        <div className="space-y-4">
+      <div className="grid grid-cols-1 gap-6 xl:grid-cols-[1fr_360px]">
+        <div className="min-w-0 space-y-4">
           <div className="card p-4">
             <form method="get" className="flex flex-col gap-2 sm:flex-row">
               {editId && <input type="hidden" name="edit" value={editId} />}

@@ -8,6 +8,7 @@ import {
   quoteLipaPlan,
   type LipaPlanView,
 } from "@/modules/installments/plans";
+import { isLipaEligibleCategory } from "@/modules/installments/eligibility";
 
 describe("quoteLipaPlan", () => {
   it("splits into a 30% deposit plus weekly installments with 10% interest on the financed balance", () => {
@@ -90,6 +91,22 @@ describe("quoteLipaPlan", () => {
     const small = quoteLipaPlan(50, 4, 30, 10);
     expect(small.installments.reduce((s, n) => s + n, 0)).toBe(small.financedCents);
     expect(small.totalCents).toBe(small.depositCents + small.financedCents);
+  });
+});
+
+describe("Lipa Mdogo Mdogo eligibility", () => {
+  it("allows electronics categories and their sub-categories only", () => {
+    for (const slug of ["phones-tablets", "laptops-computers", "electronics", "home-appliances", "smart-home-security", "gaming-entertainment"]) {
+      expect(isLipaEligibleCategory({ slug })).toBe(true);
+    }
+    expect(isLipaEligibleCategory({ slug: "smartphones", parent: { slug: "phones-tablets" } })).toBe(true);
+    expect(isLipaEligibleCategory({ slug: "tvs", parent: { slug: "electronics" } })).toBe(true);
+    for (const slug of ["sneakers-footwear", "fashion-accessories", "beauty-care", "sports-outdoor", "kitchen-dining", "office-productivity"]) {
+      expect(isLipaEligibleCategory({ slug })).toBe(false);
+      expect(isLipaEligibleCategory({ slug: "child", parent: { slug } })).toBe(false);
+    }
+    expect(isLipaEligibleCategory(null)).toBe(false);
+    expect(isLipaEligibleCategory({ slug: "" })).toBe(false);
   });
 });
 

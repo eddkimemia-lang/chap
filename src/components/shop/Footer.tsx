@@ -35,7 +35,7 @@ export async function Footer() {
         <div className="container-chap grid grid-cols-2 gap-4 py-6 lg:grid-cols-4">
           {[
             { icon: <Truck className="h-5 w-5" />, title: "Nationwide delivery", text: "All 47 counties — doorstep, courier or pickup" },
-            { icon: <ShieldCheck className="h-5 w-5" />, title: "M-Pesa & Lipa Mdogo Mdogo", text: "Instant STK Push or weekly installments from 30% deposit" },
+            { icon: <ShieldCheck className="h-5 w-5" />, title: "M-Pesa & Lipa Mdogo Mdogo", text: "Instant STK Push or weekly installments on eligible electronics" },
             { icon: <Wallet className="h-5 w-5" />, title: "Pay on delivery", text: "Cash or M-Pesa on arrival in approved counties" },
             { icon: <WhatsAppIcon className="h-5 w-5" />, title: "Real human support", text: "WhatsApp & tickets, 7 days a week" },
           ].map((item) => (

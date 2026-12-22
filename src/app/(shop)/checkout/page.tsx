@@ -13,7 +13,7 @@ import { CheckoutForm, type CheckoutZone } from "@/components/shop/CheckoutForm"
 
 export const metadata: Metadata = {
   title: "Secure Checkout — M-Pesa, Lipa Mdogo Mdogo or Pay on Delivery",
-  description: "Complete your CHAP order in seconds — pay with M-Pesa STK Push, Lipa Mdogo Mdogo weekly installments (30% deposit, 10% interest on the financed balance), pay on delivery or bank transfer.",
+  description: "Complete your CHAP order in seconds — pay with M-Pesa STK Push, Lipa Mdogo Mdogo weekly installments on eligible electronics (30% deposit, 10% interest on the financed balance), pay on delivery or bank transfer.",
   robots: { index: false, follow: false },
 };
 
@@ -56,6 +56,7 @@ export default async function CheckoutPage() {
     : { points: 0, valueCents: 0 };
 
   const weightGrams = cart.items.reduce((s, i) => s + i.weightGrams * i.quantity, 0);
+  const lipaEligible = cart.items.every((i) => i.lipaEligible);
   const addressCountyValid = address && serializedZones.some((z) => z.county === address.county);
   const prefill = {
     name: user?.name ?? "",
@@ -119,6 +120,7 @@ export default async function CheckoutPage() {
         mpesaSimulated={mpesa.simulated}
         lipa={{
           enabled: settings.lipaMdogoEnabled,
+          eligible: lipaEligible,
           depositPct: settings.lipaMdogoDepositPct,
           interestPct: settings.lipaMdogoInterestPct,
           maxCents: settings.lipaMdogoMaxCents,

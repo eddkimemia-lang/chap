@@ -3,6 +3,7 @@ import { formatKES } from "./money";
 import { getSettings, type StoreSettings } from "./settings";
 import { siteUrl } from "./seo";
 import { quoteLipaPlan } from "@/modules/installments/plans";
+import { isLipaEligibleCategory } from "@/modules/installments/eligibility";
 import { getActiveDealMap } from "@/modules/catalog/queries";
 
 /**
@@ -40,7 +41,7 @@ export async function buildLlmsIndex(): Promise<string> {
         where: { status: "ACTIVE" },
         orderBy: [{ salesCount: "desc" }, { featured: "desc" }],
         take: 12,
-        select: { name: true, slug: true, priceCents: true, stock: true },
+        select: { name: true, slug: true, priceCents: true, stock: true, category: { select: { slug: true, parent: { select: { slug: true } } } } },
       }),
     ]);
     const stats = new Map(grouped.map((g) => [g.categoryId, g]));
@@ -69,7 +70,10 @@ export async function buildLlmsIndex(): Promise<string> {
       (r) => `- [${r.c.name}](${siteUrl()}/category/${r.c.slug}): ${r.count} product${r.count === 1 ? "" : "s"}, from ${formatKES(r.minPrice)}`,
     );
     popularLines = popular.map((p) => {
-      const lipa = settings.lipaMdogoEnabled && p.priceCents >= 150_000 && p.priceCents <= settings.lipaMdogoMaxCents ? ` · Lipa Mdogo Mdogo: ${lipaLine(p.priceCents, settings)}` : "";
+      const lipa =
+        settings.lipaMdogoEnabled && isLipaEligibleCategory(p.category) && p.priceCents >= 150_000 && p.priceCents <= settings.lipaMdogoMaxCents
+          ? ` · Lipa Mdogo Mdogo: ${lipaLine(p.priceCents, settings)}`
+          : "";
       return `- [${p.name}](${siteUrl()}/product/${p.slug}) — ${formatKES(p.priceCents)}${p.stock > 0 ? "" : " (out of stock)"}${lipa}`;
     });
   } catch (err) {
@@ -87,8 +91,9 @@ export async function buildLlmsIndex(): Promise<string> {
     `- Currency: Kenyan Shillings (KES). Prices shown include VAT where applicable.`,
     `- Payment methods: M-Pesa STK Push (Safaricom Daraja, confirmed via verified callback), Lipa Mdogo Mdogo weekly installments, pay on delivery / cash on delivery in approved zones, and bank transfer / invoice.`,
     settings.lipaMdogoEnabled
-      ? `- Lipa Mdogo Mdogo ("pay small small"): pay a ${settings.lipaMdogoDepositPct}% deposit today, then weekly M-Pesa installments over 4, 8, 12 or 24 weeks with ${settings.lipaMdogoInterestPct}% flat interest on the financed balance. Available for orders up to ${formatKES(settings.lipaMdogoMaxCents)}. Items are reserved and dispatched once the plan is fully paid.`
+      ? `- Lipa Mdogo Mdogo ("pay small small"): pay a ${settings.lipaMdogoDepositPct}% deposit today, then weekly M-Pesa installments over 4, 8, 12 or 24 weeks with ${settings.lipaMdogoInterestPct}% flat interest on the financed balance. Available for eligible electronics only (phones, tablets, laptops, computers, TVs, audio, gaming and home appliances) up to ${formatKES(settings.lipaMdogoMaxCents)}. Items are reserved and dispatched once the plan is fully paid.`
       : "- Lipa Mdogo Mdogo: currently unavailable.",
+    "- Lipa Mdogo Mdogo is not available for fashion, beauty, groceries, furniture, stationery or other non-electronic items.",
     settings.codEnabled
       ? `- Pay on delivery (cash on delivery): available in approved counties up to ${formatKES(settings.codMaxCents)}; orders of ${formatKES(settings.codHighRiskCents)} or more are confirmed by phone before dispatch.`
       : "- Pay on delivery: currently unavailable.",
@@ -150,7 +155,7 @@ export async function buildLlmsFull(): Promise<string> {
     `- Website: ${base}`,
     `- WhatsApp support: https://wa.me/${settings.whatsappNumber}`,
     `- Phone: ${settings.supportPhone} · Email: ${settings.supportEmail}`,
-    `- Lipa Mdogo Mdogo: ${settings.lipaMdogoEnabled ? `${settings.lipaMdogoDepositPct}% deposit, weekly payments over 4/8/12/24 weeks, ${settings.lipaMdogoInterestPct}% flat interest on the financed balance, orders up to ${formatKES(settings.lipaMdogoMaxCents)}.` : "Not available."}`,
+    `- Lipa Mdogo Mdogo: ${settings.lipaMdogoEnabled ? `${settings.lipaMdogoDepositPct}% deposit, weekly payments over 4/8/12/24 weeks, ${settings.lipaMdogoInterestPct}% flat interest on the financed balance, available on eligible electronics only up to ${formatKES(settings.lipaMdogoMaxCents)}.` : "Not available."}`,
     `- Pay on delivery: ${settings.codEnabled ? `available in approved counties up to ${formatKES(settings.codMaxCents)}; call confirmation at ${formatKES(settings.codHighRiskCents)}+.` : "Not available."}`,
     `- Free delivery threshold: ${settings.freeDeliveryThresholdCents > 0 ? formatKES(settings.freeDeliveryThresholdCents) : "not applicable"}. Return window: ${settings.returnWindowDays} days.`,
     `- Pages: [Shipping](${base}/shipping) · [Returns](${base}/returns) · [FAQ](${base}/faq) · [Lipa Mdogo Mdogo](${base}/lipa-mdogo-mdogo) · [Pay on delivery](${base}/pay-on-delivery)`,
@@ -194,7 +199,7 @@ export async function buildLlmsFull(): Promise<string> {
         const cond = p.condition !== "NEW" ? `, ${p.condition.toLowerCase()}` : "";
         const warranty = p.warrantyMonths > 0 ? `, ${p.warrantyMonths}-month warranty` : "";
         const lipa =
-          settings.lipaMdogoEnabled && priceCents >= 150_000 && priceCents <= settings.lipaMdogoMaxCents
+          settings.lipaMdogoEnabled && isLipaEligibleCategory(c) && priceCents >= 150_000 && priceCents <= settings.lipaMdogoMaxCents
             ? ` Lipa Mdogo Mdogo: ${lipaLine(priceCents, settings)}.`
             : "";
         lines.push(

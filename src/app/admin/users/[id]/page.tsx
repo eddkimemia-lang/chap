@@ -116,7 +116,7 @@ export default async function AdminUserDetailPage({ params }: Props) {
         </Notice>
       )}
 
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard label="Orders placed" value={user._count.orders} hint={`${paidOrders} paid order${paidOrders === 1 ? "" : "s"} · avg ${formatKES(avgOrder)}`} icon={<ShoppingCart className="h-5 w-5" />} tone="brand" />
         <StatCard label="Lifetime paid revenue" value={formatKES(paidRevenue)} hint={`${user._count.orders - paidOrders} unpaid / cancelled`} icon={<Banknote className="h-5 w-5" />} tone="success" />
         <StatCard
@@ -129,7 +129,7 @@ export default async function AdminUserDetailPage({ params }: Props) {
         <StatCard label="Support tickets" value={user._count.tickets} hint={`${user._count.reviews} review${user._count.reviews === 1 ? "" : "s"} · ${user._count.wishlistItems} wishlist save${user._count.wishlistItems === 1 ? "" : "s"}`} icon={<LifeBuoy className="h-5 w-5" />} tone={user._count.tickets > 0 ? "warning" : "default"} />
       </div>
 
-      <div className="grid gap-6 xl:grid-cols-[1.55fr_1fr]">
+      <div className="grid grid-cols-1 gap-6 xl:grid-cols-[1.55fr_1fr]">
         <div className="space-y-6">
           {/* Recent orders */}
           <section className="card overflow-hidden">
@@ -197,7 +197,7 @@ export default async function AdminUserDetailPage({ params }: Props) {
             {user.addresses.length === 0 ? (
               <p className="px-5 py-4 text-sm text-ink-500">No saved addresses. Past delivery addresses are always available on the order records.</p>
             ) : (
-              <ul className="grid gap-0 divide-y divide-ink-100 sm:grid-cols-2 sm:divide-y-0">
+              <ul className="grid grid-cols-1 gap-0 divide-y divide-ink-100 sm:grid-cols-2 sm:divide-y-0">
                 {user.addresses.map((a, i) => (
                   <li key={a.id} className={`p-5 ${i % 2 === 0 ? "sm:border-r sm:border-ink-100" : ""} ${i >= 2 ? "sm:border-t sm:border-ink-100" : ""}`}>
                     <p className="flex flex-wrap items-center gap-2 text-sm font-bold text-ink-900">

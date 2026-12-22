@@ -81,7 +81,7 @@ export default async function AdminProductsPage({ searchParams }: Props) {
     <div className="space-y-5">
       <PageHeader
         title="Products"
-        description="Create, price, discount and publish products. Cost and margin data is private and never exposed to customers."
+        description="Create, price, discount and publish products. Use the image uploader on each product to build its gallery."
         actions={
           <>
             <a href="/api/admin/export?type=products" className={buttonClasses("outline", "sm")}>
@@ -148,14 +148,14 @@ export default async function AdminProductsPage({ searchParams }: Props) {
           </div>
         ) : (
           <div className="overflow-x-auto">
-            <table className="w-full min-w-[1040px] text-sm">
+            <table className="w-full min-w-[600px] text-sm lg:min-w-[1040px]">
               <thead className="bg-ink-50/70 text-left text-[11px] font-extrabold uppercase tracking-wider text-ink-500">
                 <tr>
                   <th className="px-5 py-3">Product</th>
-                  <th className="px-3 py-3">Category / source</th>
+                  <th className="hidden px-3 py-3 lg:table-cell">Category / source</th>
                   <th className="px-3 py-3 text-right">Price</th>
-                  <th className="px-3 py-3 text-right">Cost (private)</th>
-                  <th className="px-3 py-3 text-right">Gross margin</th>
+                  <th className="hidden px-3 py-3 text-right lg:table-cell">Unit cost</th>
+                  <th className="hidden px-3 py-3 text-right lg:table-cell">Gross margin</th>
                   <th className="px-3 py-3 text-center">Stock</th>
                   <th className="px-3 py-3">Status</th>
                   <th className="px-5 py-3 text-right">Actions</th>
@@ -188,7 +188,7 @@ export default async function AdminProductsPage({ searchParams }: Props) {
                           </div>
                         </div>
                       </td>
-                      <td className="px-3 py-3 text-xs text-ink-600">
+                      <td className="hidden px-3 py-3 text-xs text-ink-600 lg:table-cell">
                         {p.category.name}
                         <span className="mt-1 block">
                           {p.source === "SUPPLIER" ? (
@@ -202,8 +202,8 @@ export default async function AdminProductsPage({ searchParams }: Props) {
                         <p className="font-extrabold text-ink-900">{formatKES(p.priceCents)}</p>
                         {p.compareAtCents && p.compareAtCents > p.priceCents && <p className="text-[11px] text-ink-400 line-through">{formatKES(p.compareAtCents)}</p>}
                       </td>
-                      <td className="px-3 py-3 text-right text-ink-600">{p.costCents != null ? formatKES(p.costCents) : "—"}</td>
-                      <td className="px-3 py-3 text-right">
+                      <td className="hidden px-3 py-3 text-right text-ink-600 lg:table-cell">{p.costCents != null ? formatKES(p.costCents) : "—"}</td>
+                      <td className="hidden px-3 py-3 text-right lg:table-cell">
                         {margin === null ? (
                           <span className="text-xs text-ink-400">Not set</span>
                         ) : (

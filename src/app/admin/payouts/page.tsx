@@ -85,7 +85,7 @@ export default async function AdminPayoutsPage({ searchParams }: Props) {
         }
       />
 
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard label="Awaiting approval" value={formatKES(requested?._sum.amountCents ?? 0)} hint={`${requested?._count._all ?? 0} new request${(requested?._count._all ?? 0) === 1 ? "" : "s"}`} icon={<Clock className="h-5 w-5" />} tone={(requested?._count._all ?? 0) > 0 ? "warning" : "success"} />
         <StatCard label="Approved / processing" value={formatKES(inProgress)} hint={`${inProgressCount} payout${inProgressCount === 1 ? "" : "s"} ready to send`} icon={<Wallet className="h-5 w-5" />} tone="info" />
         <StatCard label="Paid to date" value={formatKES(paid?._sum.amountCents ?? 0)} hint={`${paid?._count._all ?? 0} completed payout${(paid?._count._all ?? 0) === 1 ? "" : "s"}`} icon={<Banknote className="h-5 w-5" />} tone="success" />

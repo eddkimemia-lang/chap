@@ -62,7 +62,7 @@ export default async function SupplierEditProductPage({ params }: Props) {
     { name: "warrantyMonths", label: "Warranty (months)", type: "number", min: 0, defaultValue: product.warrantyMonths },
     { name: "warrantyInfo", label: "Warranty details", type: "text", defaultValue: product.warrantyInfo ?? "" },
     { name: "weightGrams", label: "Weight (grams)", type: "number", min: 0, defaultValue: product.weightGrams },
-    { name: "imageUrl", label: "Main image URL", type: "url", full: true, defaultValue: product.images[0]?.url ?? "" },
+    { name: "imageUrl", label: "Product image", type: "images", single: true, full: true, defaultValue: product.images[0]?.url ?? "", hint: "Upload a replacement photo or keep the current image. JPG, PNG, WebP, GIF or AVIF up to 4 MB." },
   ];
 
   return (

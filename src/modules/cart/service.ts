@@ -1,10 +1,12 @@
 import "server-only";
+import { cache } from "react";
 import { randomBytes } from "node:crypto";
 import { cookies } from "next/headers";
 import type { Prisma } from "@prisma/client";
 import { db } from "@/lib/db";
 import { CART_COOKIE, getSessionUser } from "@/lib/auth";
 import { getActiveDealMap } from "@/modules/catalog/queries";
+import { isLipaEligibleCategory } from "@/modules/installments/eligibility";
 import { validateCouponForCart } from "@/modules/marketing/service";
 
 const cartInclude = {
@@ -15,7 +17,7 @@ const cartInclude = {
         include: {
           images: { orderBy: { sortOrder: "asc" as const }, take: 1, select: { url: true, alt: true } },
           supplier: { select: { businessName: true } },
-          category: { select: { id: true, name: true } },
+          category: { select: { id: true, name: true, slug: true, parent: { select: { slug: true } } } },
         },
       },
       variant: true,
@@ -40,6 +42,8 @@ export type CartLine = {
   stock: number;
   categoryId: string;
   categoryName: string | null;
+  /** Lipa Mdogo Mdogo is only offered on electronics categories. */
+  lipaEligible: boolean;
   weightGrams: number;
   fulfilmentType: "OWNED" | "SUPPLIER";
   supplierName: string | null;
@@ -127,6 +131,7 @@ async function buildSummary(cart: CartWithItems | null, ctx: { userId: string | 
       stock: v ? v.stock : p.stock,
       categoryId: p.category.id,
       categoryName: p.category.name,
+      lipaEligible: isLipaEligibleCategory(p.category),
       weightGrams: p.weightGrams,
       fulfilmentType: p.source === "SUPPLIER" && p.supplierId ? "SUPPLIER" : "OWNED",
       supplierName: p.source === "SUPPLIER" ? p.supplier?.businessName ?? null : null,
@@ -179,7 +184,8 @@ export async function getCartSummary(): Promise<CartSummary> {
   return buildSummary(cart, { userId: user?.id ?? null, email: user?.email ?? null });
 }
 
-export async function getCartCount(): Promise<number> {
+/** Request-level cached so the header, layout bottom nav and pages share one count query. */
+export const getCartCount = cache(async (): Promise<number> => {
   const store = await cookies();
   const token = store.get(CART_COOKIE)?.value;
   if (!token) return 0;
@@ -190,7 +196,7 @@ export async function getCartCount(): Promise<number> {
   });
   if (!cart || cart.status !== "ACTIVE") return 0;
   return cart.items.reduce((s, i) => s + i.quantity, 0);
-}
+});
 
 // ─── Write side (server actions) ─────────────────────────────────────────────
 

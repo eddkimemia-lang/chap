@@ -91,7 +91,7 @@ export default async function AdminUsersPage({ searchParams }: Props) {
         }
       />
 
-      <div className="grid gap-4 sm:grid-cols-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-4">
         <div className="card p-4">
           <p className="text-xs font-semibold uppercase tracking-wide text-ink-500">All accounts</p>
           <p className="mt-1 text-2xl font-extrabold text-ink-900">{countTab("")}</p>
@@ -110,8 +110,8 @@ export default async function AdminUsersPage({ searchParams }: Props) {
         </div>
       </div>
 
-      <div className="grid gap-6 xl:grid-cols-[1fr_340px]">
-        <div className="space-y-4">
+      <div className="grid grid-cols-1 gap-6 xl:grid-cols-[1fr_340px]">
+        <div className="min-w-0 space-y-4">
           <div className="card p-4">
             <div className="flex flex-wrap gap-1.5">
               {ROLE_TABS.map((t) => (
@@ -124,17 +124,17 @@ export default async function AdminUsersPage({ searchParams }: Props) {
                 </Link>
               ))}
             </div>
-            <form method="get" className="mt-3 flex gap-2">
+            <form method="get" className="mt-3 flex flex-wrap gap-2">
               {roleTab && <input type="hidden" name="role" value={roleTab} />}
-              <div className="relative flex-1">
+              <div className="relative min-w-0 flex-1">
                 <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-400" />
                 <input name="q" defaultValue={q} placeholder="Search name, email or phone" className="input pl-9" aria-label="Search users" />
               </div>
-              <button type="submit" className="inline-flex h-11 items-center justify-center rounded-xl bg-ink-900 px-4 text-sm font-bold text-white hover:bg-ink-800">
+              <button type="submit" className="inline-flex h-11 shrink-0 items-center justify-center rounded-xl bg-ink-900 px-4 text-sm font-bold text-white hover:bg-ink-800">
                 Search
               </button>
               {q && (
-                <Link href={tabHref(roleTab)} className="inline-flex h-11 items-center justify-center rounded-xl border border-ink-200 px-4 text-sm font-bold text-ink-700 hover:bg-ink-50">
+                <Link href={tabHref(roleTab)} className="inline-flex h-11 shrink-0 items-center justify-center rounded-xl border border-ink-200 px-4 text-sm font-bold text-ink-700 hover:bg-ink-50">
                   Clear
                 </Link>
               )}
@@ -299,7 +299,7 @@ export default async function AdminUsersPage({ searchParams }: Props) {
               <li><strong className="text-ink-800">Finance Manager</strong> — payments, refunds, payouts, settlements and finance exports.</li>
               <li><strong className="text-ink-800">Support</strong> — orders view/notes, support tickets, reviews, quotes and customer accounts.</li>
             </ul>
-            <p className="mt-3 text-[11px] text-ink-400">Every admin mutation is enforced server-side by role, regardless of what the UI shows.</p>
+            <p className="mt-3 text-[11px] text-ink-400">Each team member only sees the tools and data their role allows.</p>
           </section>
         </aside>
       </div>

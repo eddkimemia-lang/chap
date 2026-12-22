@@ -52,7 +52,7 @@ export function ProductPurchasePanel({
   stock: number;
   variants: PurchaseVariant[];
   isWishlisted: boolean;
-  lipa?: { enabled: boolean; depositPct: number; interestPct: number; maxCents: number; minCents: number };
+  lipa?: { enabled: boolean; eligible?: boolean; depositPct: number; interestPct: number; maxCents: number; minCents: number };
 }) {
   const router = useRouter();
   const firstAvailable = variants.find((v) => v.stock > 0) ?? variants[0] ?? null;
@@ -82,7 +82,7 @@ export function ProductPurchasePanel({
   const maxQty = Math.max(1, Math.min(10, currentStock));
   const out = currentStock <= 0;
   const lipaQuote =
-    lipa && lipa.enabled && unitPrice >= lipa.minCents && (lipa.maxCents <= 0 || unitPrice <= lipa.maxCents)
+    lipa && lipa.enabled && lipa.eligible !== false && unitPrice >= lipa.minCents && (lipa.maxCents <= 0 || unitPrice <= lipa.maxCents)
       ? quoteLipaPlan(unitPrice, 8, lipa.depositPct, lipa.interestPct)
       : null;
   const selectedLabel = selected ? ` — ${selected.name}` : "";
@@ -283,7 +283,7 @@ export function ProductPurchasePanel({
         <li className="flex items-center gap-2"><ShieldCheck className="h-4 w-4 text-emerald-600" /> Genuine product with warranty</li>
         <li className="flex items-center gap-2"><Truck className="h-4 w-4 text-brand-600" /> Delivery to all 47 counties</li>
         <li className="flex items-center gap-2"><Undo2 className="h-4 w-4 text-ink-500" /> Easy returns within the return window</li>
-        <li className="flex items-center gap-2"><Check className="h-4 w-4 text-emerald-600" /> Pay with M-Pesa, Lipa Mdogo Mdogo or on delivery</li>
+        <li className="flex items-center gap-2"><Check className="h-4 w-4 text-emerald-600" /> Pay with M-Pesa{lipaQuote ? ", Lipa Mdogo Mdogo" : ""} or on delivery</li>
       </ul>
 
       {lipaQuote && (
@@ -312,7 +312,7 @@ export function ProductPurchasePanel({
       )}
 
       {/* Sticky mobile bar */}
-      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-ink-100 bg-white/95 p-3 lg:hidden">
+      <div className="fixed inset-x-0 bottom-[calc(var(--chap-bottom-nav-h)+env(safe-area-inset-bottom))] z-30 border-t border-ink-100 bg-white/95 p-3 shadow-[0_-6px_18px_-14px_rgba(16,24,40,0.45)] backdrop-blur lg:hidden">
         <div className="mx-auto flex max-w-xl items-center gap-3">
           <div className="min-w-0">
             <p className="truncate text-base font-black leading-none text-ink-900">{formatKES(unitPrice)}</p>

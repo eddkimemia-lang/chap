@@ -1,14 +1,30 @@
 import { Header } from "@/components/shop/Header";
 import { Footer } from "@/components/shop/Footer";
 import { FloatingWhatsApp } from "@/components/shop/FloatingWhatsApp";
+import { MobileBottomNav } from "@/components/shop/MobileBottomNav";
+import { getSessionUser, isStaff } from "@/lib/auth";
+import { getCartCount } from "@/modules/cart/service";
 
-export default function ShopLayout({ children }: { children: React.ReactNode }) {
+export default async function ShopLayout({ children }: { children: React.ReactNode }) {
+  const [user, cartCount] = await Promise.all([getSessionUser(), getCartCount()]);
+  const staff = isStaff(user?.role);
+  const accountHref = !user
+    ? "/login"
+    : staff
+      ? "/admin"
+      : user.role === "SUPPLIER"
+        ? "/supplier"
+        : user.role === "RESELLER"
+          ? "/reseller"
+          : "/account";
+
   return (
-    <div className="flex min-h-screen flex-col">
+    <div className="flex min-h-screen flex-col pb-[calc(var(--chap-bottom-nav-h)+env(safe-area-inset-bottom))] lg:pb-0">
       <Header />
       <main className="flex-1">{children}</main>
       <Footer />
       <FloatingWhatsApp />
+      <MobileBottomNav cartCount={cartCount} accountHref={accountHref} staff={staff} />
     </div>
   );
 }

@@ -52,8 +52,9 @@ export default async function CartPage() {
   const threshold = settings.freeDeliveryThresholdCents;
   const remainingForFree = threshold > 0 && !cart.freeShipping ? Math.max(0, threshold - estimatedTotal) : 0;
   const progress = threshold > 0 ? Math.min(100, Math.round((estimatedTotal / threshold) * 100)) : 0;
+  const lipaEligible = cart.items.every((i) => i.lipaEligible);
   const lipaQuote =
-    settings.lipaMdogoEnabled && estimatedTotal >= LIPA_MIN_ORDER_CENTS && (settings.lipaMdogoMaxCents <= 0 || estimatedTotal <= settings.lipaMdogoMaxCents)
+    lipaEligible && settings.lipaMdogoEnabled && estimatedTotal >= LIPA_MIN_ORDER_CENTS && (settings.lipaMdogoMaxCents <= 0 || estimatedTotal <= settings.lipaMdogoMaxCents)
       ? quoteLipaPlan(estimatedTotal, 8, settings.lipaMdogoDepositPct, settings.lipaMdogoInterestPct)
       : null;
   const whatsappOrderMessage = [
@@ -185,6 +186,11 @@ export default async function CartPage() {
                   How Lipa Mdogo Mdogo works
                 </Link>
               </div>
+            )}
+            {!lipaQuote && settings.lipaMdogoEnabled && !lipaEligible && (
+              <p className="mt-3 rounded-xl border border-ink-200 bg-ink-50 px-3 py-2 text-[11px] leading-relaxed text-ink-500">
+                Lipa Mdogo Mdogo is available on electronics only — phones, tablets, laptops, computers, TVs, audio, gaming and home appliances.
+              </p>
             )}
 
             <Link href="/checkout" className={buttonClasses("primary", "lg", "mt-4 w-full")}>

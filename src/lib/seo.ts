@@ -3,7 +3,7 @@ export const SITE = {
   legalName: "CHAP Kenya",
   tagline: "Super Deals. Smart Shopping.",
   description:
-    "Shop genuine phones, laptops, TVs, home appliances & fashion in Kenya at CHAP Super Deals. Pay with M-Pesa, Lipa Mdogo Mdogo weekly installments (30% deposit) or on delivery. Delivered to all 47 counties.",
+    "Shop genuine phones, laptops, TVs, home appliances & fashion in Kenya at CHAP Super Deals. Pay with M-Pesa, Lipa Mdogo Mdogo weekly installments on eligible electronics (30% deposit) or on delivery. Delivered to all 47 counties.",
   shortDescription:
     "Kenya's smart shopping destination for Super Deals on electronics, home essentials and fashion — pay with M-Pesa, Lipa Mdogo Mdogo or on delivery.",
   keywords: [
@@ -134,7 +134,7 @@ export function productJsonLd(input: {
       },
       acceptedPaymentMethod: [
         { "@type": "PaymentMethod", name: "M-Pesa STK Push" },
-        { "@type": "PaymentMethod", name: "Lipa Mdogo Mdogo weekly installments" },
+        { "@type": "PaymentMethod", name: "Lipa Mdogo Mdogo weekly installments (eligible electronics)" },
         { "@type": "PaymentMethod", name: "Pay on delivery (cash on delivery)" },
         { "@type": "PaymentMethod", name: "Bank transfer" },
       ],
@@ -158,7 +158,7 @@ export function organizationJsonLd() {
     areaServed: { "@type": "Country", name: "Kenya" },
     address: { "@type": "PostalAddress", addressCountry: "KE", addressRegion: "Nairobi" },
     currenciesAccepted: "KES",
-    paymentAccepted: "M-Pesa, Lipa Mdogo Mdogo installments, Cash on Delivery, Bank Transfer",
+    paymentAccepted: "M-Pesa, Lipa Mdogo Mdogo installments (eligible electronics), Cash on Delivery, Bank Transfer",
     contactPoint: [
       {
         "@type": "ContactPoint",

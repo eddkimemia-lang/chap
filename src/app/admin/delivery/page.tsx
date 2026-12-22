@@ -52,7 +52,7 @@ export default async function AdminDeliveryPage({ searchParams }: Props) {
         </Notice>
       )}
 
-      <div className="grid gap-4 sm:grid-cols-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-4">
         <div className="card p-4">
           <p className="text-xs font-semibold uppercase tracking-wide text-ink-500">Zones configured</p>
           <p className="mt-1 text-2xl font-extrabold text-ink-900">{zones.length}</p>
@@ -71,7 +71,7 @@ export default async function AdminDeliveryPage({ searchParams }: Props) {
         </div>
       </div>
 
-      <div className="grid gap-6 xl:grid-cols-[1fr_380px]">
+      <div className="grid grid-cols-1 gap-6 xl:grid-cols-[1fr_380px]">
         {/* Zones table */}
         <section className="card overflow-hidden">
           <div className="border-b border-ink-100 px-5 py-4">
@@ -195,7 +195,7 @@ export default async function AdminDeliveryPage({ searchParams }: Props) {
         </aside>
       </div>
 
-      <div className="grid gap-6 xl:grid-cols-[1fr_380px]">
+      <div className="grid grid-cols-1 gap-6 xl:grid-cols-[1fr_380px]">
         {/* Pickup points list */}
         <section className="card overflow-hidden">
           <div className="border-b border-ink-100 px-5 py-4">

@@ -115,7 +115,7 @@ export default async function AdminCategoriesPage({ searchParams }: Props) {
         }
       />
 
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard label="All categories" value={categories.length} hint={`${topLevelCount} top-level · ${categories.length - topLevelCount} subcategories`} icon={<FolderTree className="h-5 w-5" />} tone="brand" />
         <StatCard label="Visible on storefront" value={activeCount} hint={`${categories.length - activeCount} hidden / inactive`} tone={activeCount === categories.length ? "success" : "warning"} icon={<FolderTree className="h-5 w-5" />} />
         <StatCard label="Product links" value={formatNumber(productLinks)} hint="Assignments across all categories" icon={<Package className="h-5 w-5" />} tone="info" />
@@ -128,7 +128,7 @@ export default async function AdminCategoriesPage({ searchParams }: Props) {
         />
       </div>
 
-      <div className="grid gap-6 xl:grid-cols-[1fr_380px]">
+      <div className="grid grid-cols-1 gap-6 xl:grid-cols-[1fr_380px]">
         <section className="card overflow-hidden">
           <div className="border-b border-ink-100 px-5 py-4">
             <h2 className="text-base font-extrabold text-ink-900">Catalogue tree ({categories.length})</h2>

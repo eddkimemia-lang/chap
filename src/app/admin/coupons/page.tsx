@@ -56,7 +56,7 @@ export default async function AdminCouponsPage({ searchParams }: Props) {
         description="Promo codes for first orders, category sales, free delivery and seasonal campaigns. Usage limits and validity windows are enforced at cart & checkout."
       />
 
-      <div className="grid gap-6 xl:grid-cols-[1fr_380px]">
+      <div className="grid grid-cols-1 gap-6 xl:grid-cols-[1fr_380px]">
         <section className="card overflow-hidden">
           <div className="border-b border-ink-100 px-5 py-4">
             <h2 className="text-base font-extrabold text-ink-900">Coupons ({coupons.length})</h2>

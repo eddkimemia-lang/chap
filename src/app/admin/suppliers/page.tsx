@@ -71,7 +71,7 @@ export default async function AdminSuppliersPage({ searchParams }: Props) {
             const cats = Array.isArray(s.categories) ? (s.categories as unknown[]).filter((c): c is string => typeof c === "string") : [];
             return (
               <article key={s.id} className="card overflow-hidden">
-                <div className="grid gap-0 xl:grid-cols-[1fr_340px]">
+                <div className="grid grid-cols-1 gap-0 xl:grid-cols-[1fr_340px]">
                   <div className="p-5">
                     <div className="flex flex-wrap items-start justify-between gap-3">
                       <div>

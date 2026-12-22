@@ -88,7 +88,7 @@ export default async function ResellerDashboardPage() {
 
       {/* Referral link */}
       <section className="card overflow-hidden">
-        <div className="grid gap-0 md:grid-cols-[1fr_auto] md:items-center">
+        <div className="grid grid-cols-1 gap-0 md:grid-cols-[1fr_auto] md:items-center">
           <div className="p-5 sm:p-6">
             <p className="text-[11px] font-extrabold uppercase tracking-widest text-brand-600">Your personal referral link</p>
             <p className="mt-1 break-all rounded-xl bg-ink-50 px-3.5 py-2.5 font-mono text-sm font-bold text-ink-900">{referralLink}</p>
@@ -116,7 +116,7 @@ export default async function ResellerDashboardPage() {
         </div>
       </section>
 
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard
           label="Available to withdraw"
           value={formatKES(availableCents)}
@@ -140,7 +140,7 @@ export default async function ResellerDashboardPage() {
         />
       </div>
 
-      <div className="grid gap-6 xl:grid-cols-[1.5fr_1fr]">
+      <div className="grid grid-cols-1 gap-6 xl:grid-cols-[1.5fr_1fr]">
         {/* Recent commissions */}
         <section className="card overflow-hidden">
           <div className="flex items-center justify-between border-b border-ink-100 px-5 py-4">
@@ -279,7 +279,7 @@ export default async function ResellerDashboardPage() {
         {topProducts.length === 0 ? (
           <div className="p-5 text-sm text-ink-500">No live products are available to share right now. Check back soon.</div>
         ) : (
-          <div className="grid gap-4 p-5 sm:grid-cols-2 xl:grid-cols-4">
+          <div className="grid grid-cols-1 gap-4 p-5 sm:grid-cols-2 xl:grid-cols-4">
             {topProducts.map((p) => {
               const pct = p.resellerCommissionPct ?? settings.defaultResellerCommissionPct;
               const commission = calculateCommissionCents(p.priceCents, pct);
@@ -309,7 +309,7 @@ export default async function ResellerDashboardPage() {
         )}
       </section>
 
-      <section className="grid gap-4 sm:grid-cols-3">
+      <section className="grid grid-cols-1 gap-4 sm:grid-cols-3">
         <Link href="/reseller/products" className="card flex items-center gap-3 p-4 transition hover:border-brand-200 hover:shadow-pop">
           <span className="grid h-10 w-10 place-items-center rounded-xl bg-brand-50 text-brand-600">
             <ShoppingBag className="h-5 w-5" />

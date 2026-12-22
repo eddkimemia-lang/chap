@@ -22,6 +22,7 @@ import { conditionLabel } from "@/lib/status";
 import { absoluteUrl, breadcrumbJsonLd, defaultOgImage, productJsonLd } from "@/lib/seo";
 import { getSettings } from "@/lib/settings";
 import { LIPA_MIN_ORDER_CENTS } from "@/modules/installments/plans";
+import { isLipaEligibleCategory } from "@/modules/installments/eligibility";
 import { getProductDetail, recordProductView } from "@/modules/catalog/queries";
 import { recordReferralClick } from "@/modules/resellers/service";
 import { firstParam, type RawSearchParams } from "@/modules/catalog/params";
@@ -47,8 +48,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!detail) return { title: "Product not found" };
   const { product, card } = detail;
   const cleanDesc = product.description.replace(/\s+/g, " ").trim();
+  const lipaEligible = isLipaEligibleCategory(product.category);
   const description =
-    `${product.name} at ${formatKES(card.priceCents)} in Kenya. Pay with M-Pesa, Lipa Mdogo Mdogo (30% deposit + weekly installments) or on delivery. ${cleanDesc}`.slice(0, 158);
+    `${product.name} at ${formatKES(card.priceCents)} in Kenya. Pay with M-Pesa${lipaEligible ? ", Lipa Mdogo Mdogo (30% deposit + weekly installments)" : ""} or on delivery. ${cleanDesc}`.slice(0, 158);
   const images = product.images.slice(0, 3).map((i) => ({ url: absoluteUrl(i.url), alt: i.alt ?? product.name }));
   if (images.length === 0) images.push({ url: defaultOgImage(), alt: product.name });
   const title = `${product.name} — ${formatKES(card.priceCents)}`;
@@ -57,7 +59,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title,
     description,
-    keywords: [...brandKeywords, product.name, "buy online Kenya", "M-Pesa", "Lipa Mdogo Mdogo", "pay on delivery", "CHAP Super Deals"],
+    keywords: [
+      ...brandKeywords,
+      product.name,
+      "buy online Kenya",
+      "M-Pesa",
+      ...(lipaEligible ? ["Lipa Mdogo Mdogo"] : []),
+      "pay on delivery",
+      "CHAP Super Deals",
+    ],
     alternates: { canonical: `/product/${product.slug}` },
     openGraph: {
       type: "website",
@@ -83,6 +93,7 @@ export default async function ProductPage({ params, searchParams }: Props) {
   if (!detail) notFound();
 
   const { product, card, deal, reviews, ratingBreakdown, bundles, fbt, related } = detail;
+  const lipaEligible = isLipaEligibleCategory(product.category);
 
   const [wishlisted, h, settings] = await Promise.all([
     user
@@ -140,7 +151,7 @@ export default async function ProductPage({ params, searchParams }: Props) {
     .filter(Boolean);
 
   return (
-    <div className="container-chap py-5 pb-28 sm:py-7 lg:pb-12">
+    <div className="container-chap py-5 pb-52 sm:py-7 lg:pb-12">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd(crumbs)) }} />
       <RecentlyViewedTracker productId={product.id} />
@@ -254,6 +265,7 @@ export default async function ProductPage({ params, searchParams }: Props) {
               isWishlisted={wishlisted}
               lipa={{
                 enabled: settings.lipaMdogoEnabled,
+                eligible: lipaEligible,
                 depositPct: settings.lipaMdogoDepositPct,
                 interestPct: settings.lipaMdogoInterestPct,
                 maxCents: settings.lipaMdogoMaxCents,

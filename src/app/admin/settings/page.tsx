@@ -1,4 +1,4 @@
-import { CheckCircle2, KeyRound, ShieldAlert, Webhook, XCircle } from "lucide-react";
+import { Activity, CheckCircle2, ShieldAlert, XCircle } from "lucide-react";
 import { requireRole, STAFF_ROLES } from "@/lib/auth";
 import { getIntegrationStatus, getSettings } from "@/lib/settings";
 import { formatKES } from "@/lib/money";
@@ -27,7 +27,7 @@ export default async function AdminSettingsPage() {
     { name: "codMaxKes", label: "Maximum COD order value (KES)", type: "number", step: "0.01", min: 0, defaultValue: kes(s.codMaxCents) },
     { name: "codHighRiskKes", label: "High-risk COD threshold (KES)", type: "number", step: "0.01", min: 0, defaultValue: kes(s.codHighRiskCents), hint: "COD orders above this value require a confirmation call before fulfilment" },
     // Lipa Mdogo Mdogo (installments)
-    { name: "lipaMdogoEnabled", label: "Enable Lipa Mdogo Mdogo (weekly installments)", type: "checkbox", defaultValue: s.lipaMdogoEnabled, hint: "Deposit today, then weekly M-Pesa installments. Goods ship once fully paid." },
+    { name: "lipaMdogoEnabled", label: "Enable Lipa Mdogo Mdogo (weekly installments)", type: "checkbox", defaultValue: s.lipaMdogoEnabled, hint: "Available on eligible electronics only (phones, tablets, laptops, computers, TVs, audio, gaming and home appliances). Deposit today, then weekly M-Pesa installments; goods ship once fully paid." },
     { name: "lipaMdogoDepositPct", label: "Lipa Mdogo Mdogo deposit (%)", type: "number", step: 1, min: 10, max: 90, defaultValue: s.lipaMdogoDepositPct, hint: "Percentage of the order total paid today as a deposit (10–90%)." },
     { name: "lipaMdogoInterestPct", label: "Lipa Mdogo Mdogo interest (%)", type: "number", step: 1, min: 0, max: 100, defaultValue: s.lipaMdogoInterestPct, hint: "Flat interest charged on the financed balance (order total minus deposit). Applies to new plans; 0 = interest-free." },
     { name: "lipaMdogoMaxKes", label: "Lipa Mdogo Mdogo maximum order value (KES)", type: "number", step: "0.01", min: 0, defaultValue: kes(s.lipaMdogoMaxCents), hint: "Orders above this value cannot be placed on an installment plan." },
@@ -68,20 +68,41 @@ export default async function AdminSettingsPage() {
 
   const integrationsList = [
     {
-      name: "M-Pesa Daraja (STK Push)",
+      name: "M-Pesa payments",
       configured: integrations.mpesa.enabled,
       detail: integrations.mpesa.simulated
-        ? `Simulator mode — demo STK prompts feed the real callback pipeline. No real money moves.${integrations.mpesa.configured ? " (Daraja credentials present but MPESA_SIMULATOR is on)" : ""}`
+        ? "Test mode is on — payments are simulated and no real money moves."
         : integrations.mpesa.live
-          ? `Environment: ${integrations.mpesa.env} · ${integrations.mpesa.mode}${integrations.mpesa.shortcode ? ` · shortcode ${integrations.mpesa.shortcode}` : ""}${integrations.mpesa.tillNumber ? ` · till ${integrations.mpesa.tillNumber}` : ""} · callback configured`
-          : `Environment: ${integrations.mpesa.env} · credentials ${integrations.mpesa.configured ? "present" : "missing"} · callback ${integrations.mpesa.callbackConfigured ? "configured" : "not set"}${integrations.mpesa.shortcode ? ` · shortcode ${integrations.mpesa.shortcode}` : ""}${integrations.mpesa.tillNumber ? ` · till ${integrations.mpesa.tillNumber}` : ""}`,
-      env: "MPESA_CONSUMER_KEY, MPESA_CONSUMER_SECRET, MPESA_SHORTCODE, MPESA_TILL_NUMBER (Buy Goods), MPESA_PASSKEY, MPESA_CALLBACK_BASE (or MPESA_SIMULATOR=1 for demo mode)",
+          ? `Live payments are active${integrations.mpesa.mode === "Buy Goods / Till" ? " via M-Pesa Buy Goods" : " via M-Pesa Paybill"}.`
+          : "M-Pesa is not connected yet. Customers can still choose pay on delivery or bank transfer where available.",
     },
-    { name: "Email (SMTP)", configured: integrations.smtp.configured, detail: integrations.smtp.configured ? `Sending via ${integrations.smtp.host}` : "Falls back to logging emails to the server console", env: "SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASSWORD, SMTP_FROM" },
-    { name: "SMS (Africa's Talking)", configured: integrations.sms.configured, detail: integrations.sms.configured ? "Connected to Africa's Talking" : "Not configured — SMS notifications are skipped", env: "AT_USERNAME, AT_API_KEY, AT_SENDER_ID" },
-    { name: "WhatsApp Cloud API (Meta)", configured: integrations.whatsapp.configured, detail: integrations.whatsapp.configured ? "Connected to Meta WhatsApp Cloud API" : "Not configured — WhatsApp notifications are skipped", env: "WHATSAPP_PHONE_NUMBER_ID, WHATSAPP_ACCESS_TOKEN" },
-    { name: "Object storage", configured: integrations.storage.configured, detail: integrations.storage.provider, env: "S3_ENDPOINT, S3_REGION, S3_BUCKET, S3_ACCESS_KEY_ID, S3_SECRET_ACCESS_KEY, S3_PUBLIC_BASE_URL" },
-    { name: "Cron jobs", configured: integrations.cron.configured, detail: integrations.cron.configured ? "Protected by CRON_SECRET" : "CRON_SECRET not set — /api/cron/* requests are refused", env: "CRON_SECRET" },
+    {
+      name: "Email delivery",
+      configured: integrations.smtp.configured,
+      detail: integrations.smtp.configured
+        ? "Order confirmations, status updates and PDF invoices/receipts are sent by email."
+        : "Email sending is not connected yet. Customers can still download their PDF invoices and receipts.",
+    },
+    {
+      name: "SMS updates",
+      configured: integrations.sms.configured,
+      detail: integrations.sms.configured ? "Order updates are sent by SMS." : "SMS notifications are not connected yet.",
+    },
+    {
+      name: "WhatsApp notifications",
+      configured: integrations.whatsapp.configured,
+      detail: integrations.whatsapp.configured ? "Order updates are sent on WhatsApp." : "Automated WhatsApp updates are not connected yet.",
+    },
+    {
+      name: "Media storage",
+      configured: integrations.storage.configured,
+      detail: integrations.storage.provider,
+    },
+    {
+      name: "Scheduled jobs",
+      configured: integrations.cron.configured,
+      detail: integrations.cron.configured ? "Commission clearing and settlement jobs are running." : "Scheduled commission and settlement jobs are not set up yet.",
+    },
   ];
 
   const readOnly: { label: string; value: string }[] = [
@@ -89,7 +110,7 @@ export default async function AdminSettingsPage() {
     { label: "Support phone", value: s.supportPhone },
     { label: "WhatsApp number", value: s.whatsappNumber },
     { label: "Cash on delivery", value: s.codEnabled ? `Enabled up to ${formatKES(s.codMaxCents)} (call above ${formatKES(s.codHighRiskCents)})` : "Disabled" },
-    { label: "Lipa Mdogo Mdogo", value: s.lipaMdogoEnabled ? `Enabled · ${s.lipaMdogoDepositPct}% deposit · ${s.lipaMdogoInterestPct}% interest · up to ${formatKES(s.lipaMdogoMaxCents)}` : "Disabled" },
+    { label: "Lipa Mdogo Mdogo", value: s.lipaMdogoEnabled ? `Enabled on eligible electronics · ${s.lipaMdogoDepositPct}% deposit · ${s.lipaMdogoInterestPct}% interest · up to ${formatKES(s.lipaMdogoMaxCents)}` : "Disabled" },
     { label: "Free delivery threshold", value: s.freeDeliveryThresholdCents > 0 ? formatKES(s.freeDeliveryThresholdCents) : "Disabled" },
     { label: "Return window", value: `${s.returnWindowDays} days` },
     { label: "Supplier fulfilment deadline", value: `${s.supplierFulfilmentDeadlineHours} hours` },
@@ -118,7 +139,7 @@ export default async function AdminSettingsPage() {
     <div className="space-y-6">
       <PageHeader
         title="Store settings"
-        description="Commercial controls for the whole platform: contact details, COD risk, returns, loyalty tiers, reseller commissions, payment fee assumptions and pricing guardrails."
+        description="Manage contact details, payment options, delivery and COD limits, returns, loyalty rewards, referrals, reseller commissions and pricing rules."
       />
 
       {!isSuper && (
@@ -127,18 +148,18 @@ export default async function AdminSettingsPage() {
         </Notice>
       )}
 
-      <div className="grid gap-6 xl:grid-cols-[1fr_360px]">
-        <div className="space-y-6">
+      <div className="grid grid-cols-1 gap-6 xl:grid-cols-[1fr_360px]">
+        <div className="min-w-0 space-y-6">
           {isSuper ? (
             <section className="card p-5 sm:p-6">
               <h2 className="mb-1 text-base font-extrabold text-ink-900">Store configuration</h2>
-              <p className="mb-5 text-xs text-ink-500">Changes apply immediately across checkout, delivery quotes, loyalty, reseller commissions and the pricing engine.</p>
+              <p className="mb-5 text-xs text-ink-500">Changes apply immediately across checkout, delivery quotes, loyalty, reseller commissions and pricing rules.</p>
               <SchemaForm action={saveSettingsAction} fields={fields} submitLabel="Save settings" pendingText="Saving…" />
             </section>
           ) : (
             <section className="card p-5 sm:p-6">
               <h2 className="mb-4 text-base font-extrabold text-ink-900">Current configuration</h2>
-              <dl className="grid gap-x-8 gap-y-3 sm:grid-cols-2">
+              <dl className="grid grid-cols-1 gap-x-8 gap-y-3 sm:grid-cols-2">
                 {readOnly.map((r) => (
                   <div key={r.label} className="border-b border-ink-100 pb-2">
                     <dt className="text-[11px] font-bold uppercase tracking-wide text-ink-400">{r.label}</dt>
@@ -150,12 +171,12 @@ export default async function AdminSettingsPage() {
           )}
         </div>
 
-        <aside className="space-y-5">
+        <aside className="min-w-0 space-y-5">
           <section className="card p-5">
             <h2 className="flex items-center gap-2 text-base font-extrabold text-ink-900">
-              <Webhook className="h-4 w-4 text-brand-600" /> Integration status
+              <Activity className="h-4 w-4 text-brand-600" /> Service status
             </h2>
-            <p className="mt-0.5 text-xs text-ink-500">Read from environment variables — configure secrets in .env, never in the database.</p>
+            <p className="mt-0.5 text-xs text-ink-500">Live status of the services that power your store.</p>
             <ul className="mt-4 space-y-3">
               {integrationsList.map((it) => (
                 <li key={it.name} className="rounded-xl border border-ink-100 p-3">
@@ -164,14 +185,9 @@ export default async function AdminSettingsPage() {
                       {it.configured ? <CheckCircle2 className="h-4 w-4 text-emerald-600" /> : <XCircle className="h-4 w-4 text-ink-300" />}
                       {it.name}
                     </span>
-                    <Badge tone={it.configured ? "success" : "neutral"}>{it.configured ? "Configured" : "Not configured"}</Badge>
+                    <Badge tone={it.configured ? "success" : "neutral"}>{it.configured ? "Active" : "Not set up"}</Badge>
                   </p>
-                  <p className="mt-1 text-[11px] text-ink-500">{it.detail}</p>
-                  {!it.configured && (
-                    <p className="mt-1 flex items-start gap-1 font-mono text-[10px] leading-relaxed text-ink-400">
-                      <KeyRound className="mt-0.5 h-3 w-3 shrink-0" /> {it.env}
-                    </p>
-                  )}
+                  <p className="mt-1 text-[11px] leading-relaxed text-ink-500">{it.detail}</p>
                 </li>
               ))}
             </ul>

@@ -5,6 +5,8 @@
 @layer base {
   :root {
     color-scheme: light;
+    /* Mobile bottom navigation height; used by sticky bars and floating buttons. */
+    --chap-bottom-nav-h: 62px;
     /* Site header height. HeaderChrome keeps these live at runtime; these are SSR fallbacks. */
     --chap-header-h: 153px;
     --chap-header-full-h: 153px;
@@ -137,5 +139,35 @@ input[type="number"] {
 @media print {
   .no-print {
     display: none !important;
+  }
+}
+
+/* Portal mobile navigation drawer transitions */
+@keyframes chap-drawer-in {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+@keyframes chap-backdrop-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.portal-drawer-in {
+  animation: chap-drawer-in 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.portal-backdrop-in {
+  animation: chap-backdrop-in 0.2s ease-out both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .portal-drawer-in,
+  .portal-backdrop-in {
+    animation: none;
   }
 }

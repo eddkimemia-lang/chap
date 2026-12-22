@@ -1,26 +1,20 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, CheckCircle2, ExternalLink, Flame, PlusCircle, Trash2 } from "lucide-react";
+import { ArrowLeft, CheckCircle2, ExternalLink, Flame, Pencil, PlusCircle, Trash2 } from "lucide-react";
 import { requireRole, STAFF_ROLES } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { formatKES } from "@/lib/money";
 import { getSettings } from "@/lib/settings";
 import { formatDate, cn } from "@/lib/utils";
 import { computePricing } from "@/modules/pricing/engine";
-import { addCampaignProductAction, deleteCampaignAction, removeCampaignProductAction, saveCampaignAction } from "@/app/actions/admin-marketing";
+import { addCampaignProductAction, deleteCampaignAction, removeCampaignProductAction } from "@/app/actions/admin-marketing";
 import { PageHeader, Notice, EmptyState } from "@/components/ui/Misc";
 import { Badge } from "@/components/ui/Badge";
 import { buttonClasses } from "@/components/ui/Button";
 import { SchemaForm } from "@/components/ui/SchemaForm";
 import { ActionButton } from "@/components/ui/ActionButton";
 
-export const metadata = { title: "Campaign detail" };
-
-const TYPES = ["FLASH", "DAILY", "WEEKLY", "WEEKEND", "SEASONAL", "CATEGORY", "GENERAL"] as const;
-
-function toLocalInput(d: Date): string {
-  return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
-}
+export const metadata = { title: "Manage campaign" };
 
 type Props = { params: Promise<{ id: string }>; searchParams: Promise<{ created?: string }> };
 
@@ -98,6 +92,9 @@ export default async function AdminCampaignDetailPage({ params, searchParams }: 
         actions={
           <>
             <Badge tone={state === "Live" ? "success" : state === "Scheduled" ? "info" : state === "Ended" ? "neutral" : "warning"}>{state}</Badge>
+            <Link href={`/admin/campaigns/${campaign.id}/edit`} className={buttonClasses("primary", "sm")}>
+              <Pencil className="h-3.5 w-3.5" /> Edit campaign
+            </Link>
             <Link href={`/deals/${campaign.slug}`} target="_blank" className={buttonClasses("outline", "sm")}>
               <ExternalLink className="h-3.5 w-3.5" /> View deal page
             </Link>
@@ -113,7 +110,7 @@ export default async function AdminCampaignDetailPage({ params, searchParams }: 
         </Notice>
       )}
 
-      <div className="grid gap-6 xl:grid-cols-[1fr_380px]">
+      <div className="grid grid-cols-1 gap-6 xl:grid-cols-[1fr_380px]">
         {/* Add products */}
         <section className="card overflow-hidden">
           <div className="border-b border-ink-100 px-5 py-4">
@@ -186,74 +183,44 @@ export default async function AdminCampaignDetailPage({ params, searchParams }: 
             </div>
           )}
           <p className="border-t border-ink-100 px-5 py-2.5 text-[11px] text-ink-400">
-            Deals flagged below the floor were approved with an explicit Super Admin override (audit-logged). Re-check them if supplier costs change.
+            Deals below the floor were approved with an explicit Super Admin override. Re-check them if supplier costs change.
           </p>
         </section>
 
-        {/* Add product form */}
-        <aside className="card h-fit p-5">
-          <h2 className="flex items-center gap-2 text-base font-extrabold text-ink-900">
-            <PlusCircle className="h-4 w-4 text-brand-600" /> Add a deal product
-          </h2>
-          <p className="mb-4 mt-0.5 text-xs text-ink-500">
-            The deal price must clear the product&apos;s profitability floor unless you&apos;re a Super Admin and explicitly approve the override.
-          </p>
-          <SchemaForm
-            action={addCampaignProductAction}
-            columns={1}
-            size="sm"
-            fields={[
-              { name: "campaignId", type: "hidden", defaultValue: campaign.id },
-              {
-                name: "productId",
-                label: "Product",
-                type: "select",
-                required: true,
-                options: [
-                  { value: "", label: "Choose a product…" },
-                  ...allProducts.map((p) => ({ value: p.id, label: `${p.name} — ${formatKES(p.priceCents)}${existingIds.has(p.id) ? " (in campaign)" : ""}` })),
-                ],
-              },
-              { name: "dealPriceKes", label: "Deal price (KES)", type: "number", required: true, step: "0.01", min: 1, placeholder: "e.g. 54999" },
-              ...(user.role === "SUPER_ADMIN" ? [{ name: "approveBelowFloor", label: "Approve a below-floor deal price", type: "checkbox" as const, defaultValue: false }] : []),
-            ]}
-            submitLabel="Add to campaign"
-            pendingText="Adding…"
-            variant="primary"
-            resetOnSuccess
-          />
-        </aside>
-      </div>
+        <aside className="min-w-0 space-y-4">
+          <section className="card p-5">
+            <h2 className="flex items-center gap-2 text-base font-extrabold text-ink-900">
+              <PlusCircle className="h-4 w-4 text-brand-600" /> Add a deal product
+            </h2>
+            <p className="mb-4 mt-0.5 text-xs text-ink-500">
+              The deal price must clear the product&apos;s minimum profitable price unless a Super Admin explicitly approves the override.
+            </p>
+            <SchemaForm
+              action={addCampaignProductAction}
+              columns={1}
+              size="sm"
+              fields={[
+                { name: "campaignId", type: "hidden", defaultValue: campaign.id },
+                {
+                  name: "productId",
+                  label: "Product",
+                  type: "select",
+                  required: true,
+                  options: [
+                    { value: "", label: "Choose a product…" },
+                    ...allProducts.map((p) => ({ value: p.id, label: `${p.name} — ${formatKES(p.priceCents)}${existingIds.has(p.id) ? " (in campaign)" : ""}` })),
+                  ],
+                },
+                { name: "dealPriceKes", label: "Deal price (KES)", type: "number", required: true, step: "0.01", min: 1, placeholder: "e.g. 54999" },
+                ...(user.role === "SUPER_ADMIN" ? [{ name: "approveBelowFloor", label: "Approve a below-floor deal price", type: "checkbox" as const, defaultValue: false }] : []),
+              ]}
+              submitLabel="Add to campaign"
+              pendingText="Adding…"
+              variant="primary"
+              resetOnSuccess
+            />
+          </section>
 
-      <div className="grid gap-6 xl:grid-cols-[1fr_380px]">
-        <section className="card p-5 sm:p-6">
-          <h2 className="mb-4 text-base font-extrabold text-ink-900">Campaign settings</h2>
-          <SchemaForm
-            action={saveCampaignAction}
-            columns={2}
-            fields={[
-              { name: "id", type: "hidden", defaultValue: campaign.id },
-              { name: "name", label: "Campaign name", type: "text", required: true, defaultValue: campaign.name },
-              { name: "slug", label: "URL slug", type: "text", defaultValue: campaign.slug, hint: "Public deal page is /deals/{slug}" },
-              { name: "headline", label: "Headline", type: "text", required: true, defaultValue: campaign.headline, full: true },
-              { name: "subheading", label: "Subheading", type: "text", defaultValue: campaign.subheading ?? "", full: true },
-              { name: "type", label: "Campaign type", type: "select", defaultValue: campaign.type, options: TYPES.map((t) => ({ value: t, label: t.charAt(0) + t.slice(1).toLowerCase() })) },
-              { name: "homepagePriority", label: "Homepage priority", type: "number", defaultValue: campaign.homepagePriority, hint: "Higher = featured sooner" },
-              { name: "startsAt", label: "Starts at", type: "datetime-local", required: true, defaultValue: toLocalInput(campaign.startsAt) },
-              { name: "endsAt", label: "Ends at", type: "datetime-local", required: true, defaultValue: toLocalInput(campaign.endsAt) },
-              { name: "bannerUrl", label: "Banner image URL", type: "text", defaultValue: campaign.bannerUrl ?? "", full: true },
-              { name: "ctaText", label: "CTA button text", type: "text", defaultValue: campaign.ctaText ?? "" },
-              { name: "ctaUrl", label: "CTA button link", type: "text", defaultValue: campaign.ctaUrl ?? "" },
-              { name: "showCountdown", label: "Show countdown timer", type: "checkbox", defaultValue: campaign.showCountdown },
-              { name: "active", label: "Campaign active", type: "checkbox", defaultValue: campaign.active, hint: "Untick to pause the campaign immediately" },
-            ]}
-            submitLabel="Save campaign"
-            pendingText="Saving…"
-            variant="primary"
-          />
-        </section>
-
-        <aside className="space-y-4">
           <section className="card p-5 text-xs text-ink-500">
             <h2 className="text-sm font-extrabold text-ink-900">Campaign snapshot</h2>
             <ul className="mt-2 space-y-1.5">

@@ -46,7 +46,7 @@ export default async function AdminInventoryPage() {
         description="Monitor stock across CHAP warehouses, catch low-stock listings early and adjust quantities with a full audit trail."
       />
 
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard label="Active products" value={activeCount} hint="Live listings on the store" icon={<Boxes className="h-5 w-5" />} tone="brand" />
         <StatCard label="Low stock" value={atRiskCount} hint="Active products at or below their alert threshold" icon={<AlertTriangle className="h-5 w-5" />} tone={atRiskCount > 0 ? "warning" : "success"} />
         <StatCard label="Out of stock" value={outCount} hint="Active products with zero units left" icon={<PackageX className="h-5 w-5" />} tone={outCount > 0 ? "danger" : "success"} />
@@ -109,7 +109,7 @@ export default async function AdminInventoryPage() {
         )}
       </section>
 
-      <div className="grid gap-6 xl:grid-cols-2">
+      <div className="grid grid-cols-1 gap-6 xl:grid-cols-2">
         {/* Warehouses */}
         <section className="card overflow-hidden">
           <div className="border-b border-ink-100 px-5 py-4">

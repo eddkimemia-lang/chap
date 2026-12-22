@@ -51,10 +51,10 @@ export default async function AdminAnalyticsPage() {
     <div className="space-y-6">
       <PageHeader
         title="Analytics & business intelligence"
-        description="Live customer behaviour, search demand, reseller performance and automated profit alerts — everything computed from store data, never hardcoded."
+        description="Live customer behaviour, search demand, reseller performance and automated profit alerts."
       />
 
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard label="Conversion rate (30 days)" value={`${m.conversionRatePct.toFixed(2)}%`} hint={`${formatNumber(m.purchaseEvents30)} purchases / ${formatNumber(m.viewEvents30)} product views`} icon={<MousePointerClick className="h-5 w-5" />} tone="brand" />
         <StatCard label="Revenue (paid orders)" value={formatKES(m.revenueCents)} hint={`${m.paidOrders} paid orders · AOV ${formatKES(m.aovCents)}`} icon={<TrendingUp className="h-5 w-5" />} tone="success" />
         <StatCard label="Repeat & retention signals" value={`${formatNumber(m.customersCount)} customers`} hint={`${dash.lowStock.length} low-stock products · ${m.pendingSubOrders} sub-orders in progress`} icon={<ShoppingBag className="h-5 w-5" />} tone="info" />
@@ -91,7 +91,7 @@ export default async function AdminAnalyticsPage() {
         )}
       </section>
 
-      <div className="grid gap-6 xl:grid-cols-2">
+      <div className="grid grid-cols-1 gap-6 xl:grid-cols-2">
         {/* Search demand */}
         <section className="card overflow-hidden">
           <div className="border-b border-ink-100 px-5 py-4">
@@ -100,7 +100,7 @@ export default async function AdminAnalyticsPage() {
             </h2>
             <p className="text-xs text-ink-500">What customers are looking for — and the terms returning zero results (sourcing opportunities).</p>
           </div>
-          <div className="grid gap-0 md:grid-cols-2">
+          <div className="grid grid-cols-1 gap-0 md:grid-cols-2">
             <div className="border-b border-ink-100 p-4 md:border-b-0 md:border-r">
               <p className="mb-2 text-[11px] font-extrabold uppercase tracking-wider text-ink-400">Most searched</p>
               {topSearches.length === 0 ? (
@@ -167,7 +167,7 @@ export default async function AdminAnalyticsPage() {
         </section>
       </div>
 
-      <div className="grid gap-6 xl:grid-cols-[1.4fr_1fr]">
+      <div className="grid grid-cols-1 gap-6 xl:grid-cols-[1.4fr_1fr]">
         {/* Product interest */}
         <section className="card overflow-hidden">
           <div className="border-b border-ink-100 px-5 py-4">
@@ -285,7 +285,7 @@ export default async function AdminAnalyticsPage() {
       </div>
 
       <p className="text-[11px] text-ink-400">
-        Conversion rate compares purchase events to product views in the last 30 days. Revenue and profit metrics are computed from paid orders in the database.
+        Conversion rate compares purchases with product views over the last 30 days. Revenue and profit are based on paid orders.
       </p>
     </div>
   );

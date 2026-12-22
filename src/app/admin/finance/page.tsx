@@ -68,7 +68,7 @@ export default async function AdminFinancePage({ searchParams }: Props) {
         }
       />
 
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard label="Verified payments" value={formatKES(paidAgg._sum.amountCents ?? 0)} hint={`${paidAgg._count._all} payment${paidAgg._count._all === 1 ? "" : "s"} · ${ordersPaidCount} paid order${ordersPaidCount === 1 ? "" : "s"}`} icon={<CheckCircle2 className="h-5 w-5" />} tone="success" />
         <StatCard label="Refunds awaiting review" value={formatKES(refundRequestedAgg._sum.amountCents ?? 0)} hint={`${refundRequestedAgg._count._all} request${refundRequestedAgg._count._all === 1 ? "" : "s"} awaiting approval`} icon={<Clock className="h-5 w-5" />} tone={(refundRequestedAgg._count._all ?? 0) > 0 ? "warning" : "default"} />
         <StatCard label="Refunded to date" value={formatKES(refundProcessedAgg._sum.amountCents ?? 0)} hint={`${refundProcessedAgg._count._all} processed refund${refundProcessedAgg._count._all === 1 ? "" : "s"}`} icon={<RotateCcw className="h-5 w-5" />} tone="info" />
@@ -90,7 +90,7 @@ export default async function AdminFinancePage({ searchParams }: Props) {
         ) : (
           <ul className="divide-y divide-ink-100">
             {refundQueue.map((r) => (
-              <li key={r.id} className="grid gap-4 p-5 lg:grid-cols-[1fr_360px]">
+              <li key={r.id} className="grid grid-cols-1 gap-4 p-5 lg:grid-cols-[1fr_360px]">
                 <div>
                   <div className="flex flex-wrap items-center gap-2">
                     <Link href={`/admin/orders/${r.order.id}`} className="font-mono text-sm font-extrabold text-brand-600 hover:underline">

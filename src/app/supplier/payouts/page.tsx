@@ -39,14 +39,14 @@ export default async function SupplierPayoutsPage() {
         description="How you get paid: when an order is delivered, CHAP creates a settlement for your wholesale value. After the customer return window it becomes payable, and you can request a payout."
       />
 
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard label="Available to withdraw" value={formatKES(summary.availableCents)} hint={`${formatKES(summary.reservedCents)} reserved for pending requests`} icon={<Wallet className="h-5 w-5" />} tone="success" />
         <StatCard label="Pending (return window)" value={formatKES(summary.pendingCents)} hint="Clears after the return window closes" icon={<Clock className="h-5 w-5" />} tone="warning" />
         <StatCard label="Approved, awaiting payout" value={formatKES(summary.approvedCents)} hint="Included in your available balance" icon={<Banknote className="h-5 w-5" />} tone="brand" />
         <StatCard label="Paid to date" value={formatKES(summary.paidCents)} hint="Total settlements paid out" icon={<Banknote className="h-5 w-5" />} />
       </div>
 
-      <div className="grid gap-6 xl:grid-cols-[380px_1fr]">
+      <div className="grid grid-cols-1 gap-6 xl:grid-cols-[380px_1fr]">
         <section className="card h-fit p-5 sm:p-6">
           <h2 className="text-base font-extrabold text-ink-900">Request a payout</h2>
           <p className="mt-1 text-xs leading-relaxed text-ink-500">

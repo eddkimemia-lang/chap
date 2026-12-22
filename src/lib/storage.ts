@@ -1,16 +1,16 @@
 import "server-only";
 import { createHash, createHmac, randomBytes } from "node:crypto";
-import { mkdir, writeFile } from "node:fs/promises";
-import path from "node:path";
+import { db } from "./db";
 
 /**
  * Storage adapter for uploaded media (product images, banners, proof of delivery).
  * Uses any S3-compatible bucket when S3_* env vars are configured (AWS S3, Cloudflare R2,
  * MinIO, Backblaze B2, DigitalOcean Spaces…) via a dependency-free SigV4 PUT request.
- * Falls back to local /public/uploads for development.
+ * Without S3 the image is stored in the database and served from /api/media/[id], so
+ * uploads persist on serverless hosts such as Vercel too.
  */
 
-export type UploadResult = { ok: true; url: string; provider: "s3" | "local" } | { ok: false; error: string };
+export type UploadResult = { ok: true; url: string; provider: "s3" | "database" } | { ok: false; error: string };
 
 export function isS3Configured(): boolean {
   const e = process.env;
@@ -25,7 +25,8 @@ const ALLOWED: Record<string, string> = {
   "image/avif": "avif",
 };
 
-export const MAX_UPLOAD_BYTES = 6 * 1024 * 1024; // 6 MB
+// Stay under serverless request body limits (Vercel caps at ~4.5 MB).
+export const MAX_UPLOAD_BYTES = 4 * 1024 * 1024; // 4 MB
 
 export function extensionForMime(mime: string): string | null {
   return ALLOWED[mime.toLowerCase()] ?? null;
@@ -106,12 +107,12 @@ async function putS3(key: string, body: Buffer, contentType: string): Promise<{ 
   return { ok: true, url: `${publicBase}/${encodeKeyPath(key)}` };
 }
 
-export async function uploadFile(input: { buffer: Buffer; contentType: string }): Promise<UploadResult> {
+export async function uploadFile(input: { buffer: Buffer; contentType: string; filename?: string | null }): Promise<UploadResult> {
   const contentType = input.contentType.toLowerCase().split(";")[0].trim();
   const ext = extensionForMime(contentType);
   if (!ext) return { ok: false, error: "Unsupported file type. Upload a JPG, PNG, WebP, GIF or AVIF image." };
   if (input.buffer.length === 0) return { ok: false, error: "The file is empty." };
-  if (input.buffer.length > MAX_UPLOAD_BYTES) return { ok: false, error: "File is too large (maximum 6 MB)." };
+  if (input.buffer.length > MAX_UPLOAD_BYTES) return { ok: false, error: "File is too large (maximum 4 MB)." };
 
   if (isS3Configured()) {
     const key = buildKey(ext);
@@ -120,14 +121,19 @@ export async function uploadFile(input: { buffer: Buffer; contentType: string })
     return { ok: true, url: res.url, provider: "s3" };
   }
 
-  // Local fallback (development / self-hosted single server)
-  const rel = buildKey(ext); // uploads/YYYY/MM/<hex>.<ext>
-  const target = path.join(process.cwd(), "public", rel);
+  // Database-backed media library (works locally and on serverless hosts like Vercel).
   try {
-    await mkdir(path.dirname(target), { recursive: true });
-    await writeFile(target, input.buffer);
+    const asset = await db.mediaAsset.create({
+      data: {
+        filename: input.filename?.trim().slice(0, 180) || null,
+        mimeType: contentType,
+        size: input.buffer.length,
+        data: input.buffer,
+      },
+      select: { id: true },
+    });
+    return { ok: true, url: `/api/media/${asset.id}`, provider: "database" };
   } catch (err) {
-    return { ok: false, error: `Could not save the file: ${err instanceof Error ? err.message : "unknown error"}` };
+    return { ok: false, error: `Could not save the image: ${err instanceof Error ? err.message : "unknown error"}` };
   }
-  return { ok: true, url: `/${rel}`, provider: "local" };
 }

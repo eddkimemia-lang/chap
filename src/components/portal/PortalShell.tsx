@@ -34,7 +34,7 @@ export function PortalShell({
     .join("");
 
   return (
-    <div className="min-h-screen bg-ink-50/60 lg:flex">
+    <div className="min-h-screen w-full bg-ink-50/60 lg:flex">
       {/* Sidebar (desktop) */}
       <aside className="hidden flex-col bg-ink-950 text-white lg:sticky lg:top-0 lg:flex lg:h-screen lg:w-64 lg:shrink-0">
         <div className="flex items-center justify-between gap-3 border-b border-white/10 px-4 py-3.5 lg:px-5">
@@ -68,7 +68,7 @@ export function PortalShell({
       </aside>
 
       {/* Main */}
-      <div className="min-w-0 flex-1">
+      <div className="min-w-0 max-w-full flex-1">
         <header className="sticky top-0 z-30 flex items-center justify-between gap-3 border-b border-ink-100 bg-white/95 px-4 py-3 backdrop-blur sm:px-6 lg:px-8">
           <div className="flex min-w-0 items-center gap-3">
             <PortalMobileMenu
@@ -94,7 +94,7 @@ export function PortalShell({
             </form>
           </div>
         </header>
-        <main className="p-4 sm:p-6 lg:p-8">{children}</main>
+        <main className="mx-auto w-full min-w-0 max-w-[1680px] overflow-x-clip px-4 py-5 sm:px-6 sm:py-6 lg:px-8 lg:py-8">{children}</main>
       </div>
     </div>
   );

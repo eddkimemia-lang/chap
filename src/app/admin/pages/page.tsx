@@ -27,15 +27,15 @@ export default async function AdminPagesPage({ searchParams }: Props) {
     <div className="space-y-5">
       <PageHeader
         title="Policy & content pages"
-        description="Override the built-in shipping, returns, privacy, terms and about pages, or create additional SEO landing pages without developer help."
+        description="Customize the built-in shipping, returns, privacy, terms and about pages, or create additional guides and landing pages."
       />
 
-      <Notice tone="info" title="How overrides work">
-        The storefront looks up a page by slug in this table first. If none exists for a built-in page ({BUILT_IN.join(", ")}), the default policy copy is shown. Deleting an
-        override restores the built-in fallback. Formatting supports “## Heading”, “- lists”, “&gt; callouts”, **bold** and *italic*.
+      <Notice tone="info" title="Editing pages">
+        Edit any built-in page below to replace its default copy, or create a new page with its own title and link. Leaving a built-in page unchanged shows the standard
+        version. Formatting: “## Heading” for headings, “- ” for bullet lists, **bold** and *italic*.
       </Notice>
 
-      <div className="grid gap-6 xl:grid-cols-[1fr_380px]">
+      <div className="grid grid-cols-1 gap-6 xl:grid-cols-[1fr_380px]">
         <section className="card overflow-hidden">
           <div className="border-b border-ink-100 px-5 py-4">
             <h2 className="text-base font-extrabold text-ink-900">Custom pages ({pages.length})</h2>
@@ -63,7 +63,7 @@ export default async function AdminPagesPage({ searchParams }: Props) {
                     <Link href={BUILT_IN.includes(p.slug) ? `/${p.slug}` : `/l/${p.slug}`} target="_blank" className={buttonClasses("ghost", "xs")}>
                       View
                     </Link>
-                    <ActionButton action={deleteContentPageAction} payload={{ pageId: p.id }} label="Delete" variant="ghost" size="xs" confirm={`Delete "${p.title}"? Built-in pages fall back to default copy.`} />
+                    <ActionButton action={deleteContentPageAction} payload={{ pageId: p.id }} label="Delete" variant="ghost" size="xs" confirm={`Delete "${p.title}"? Built-in pages return to their standard copy.`} />
                   </div>
                 </li>
               ))}
@@ -84,9 +84,10 @@ export default async function AdminPagesPage({ searchParams }: Props) {
             )}
           </div>
           <p className="mb-4 mt-0.5 text-xs text-ink-500">
-            Use a built-in slug (shipping, returns, privacy, terms, about) to override that page, or any new slug to create a landing page at /l/&#123;slug&#125;. Saving with an existing
-            slug updates that page.
+            Use a built-in slug (shipping, returns, privacy, terms, about) to customize that page, or any new slug to create a landing page at /l/&#123;slug&#125;. Saving an
+            existing slug updates that page.
           </p>
+
           <SchemaForm key={editing?.id ?? "new"} action={saveContentPageAction} fields={contentPageFields(editing)} submitLabel={editing ? "Save page" : "Save page"} pendingText="Saving…" variant="primary" />
         </aside>
       </div>

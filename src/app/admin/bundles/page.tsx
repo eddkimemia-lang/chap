@@ -55,8 +55,8 @@ export default async function AdminBundlesPage({ searchParams }: Props) {
         description="Bundle complementary products together (e.g. laptop + bag + mouse) at a discount to lift average order value. Customers see them as Bundle & Save offers on product pages."
       />
 
-      <div className="grid gap-6 xl:grid-cols-[1fr_400px]">
-        <section className="space-y-4">
+      <div className="grid grid-cols-1 gap-6 xl:grid-cols-[1fr_400px]">
+        <section className="min-w-0 space-y-4">
           {bundles.length === 0 ? (
             <div className="card p-5">
               <EmptyState icon={<Layers className="h-5 w-5" />} title="No bundles yet" description="Build your first bundle on the right: pick two or more complementary products and choose a discount or fixed bundle price." />
@@ -73,7 +73,7 @@ export default async function AdminBundlesPage({ searchParams }: Props) {
               return (
                 <article key={bundle.id} className={cn("card overflow-hidden", editing?.id === bundle.id && "ring-2 ring-brand-500/40")}>
                   <div className="flex flex-wrap items-start justify-between gap-3 border-b border-ink-100 px-5 py-4">
-                    <div>
+                    <div className="min-w-0">
                       <div className="flex flex-wrap items-center gap-2">
                         <h2 className="text-base font-extrabold text-ink-900">{bundle.name}</h2>
                         <Badge tone={bundle.active ? "success" : "neutral"}>{bundle.active ? "Active" : "Inactive"}</Badge>
@@ -92,7 +92,7 @@ export default async function AdminBundlesPage({ searchParams }: Props) {
                     </div>
                   </div>
 
-                  <div className="grid gap-0 lg:grid-cols-[1fr_220px]">
+                  <div className="grid grid-cols-1 gap-0 lg:grid-cols-[1fr_220px]">
                     <ul className="divide-y divide-ink-100">
                       {bundle.items.map((it) => (
                         <li key={it.id} className="flex items-center gap-3 px-5 py-2.5">
@@ -130,7 +130,7 @@ export default async function AdminBundlesPage({ searchParams }: Props) {
                         {hasCost ? (
                           <>
                             <div className="flex justify-between text-[11px] text-ink-500">
-                              <span>Cost of goods (private)</span>
+                              <span>Cost of goods</span>
                               <span>{formatKES(totalCost)}</span>
                             </div>
                             <div className="mt-0.5 flex justify-between text-[11px]">

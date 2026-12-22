@@ -56,8 +56,8 @@ export default async function AdminDashboardPage() {
             <Link href="/admin/products/new" className={buttonClasses("primary", "sm")}>
               <Package className="h-4 w-4" /> New product
             </Link>
-            <Link href="/admin/campaigns" className={buttonClasses("outline", "sm")}>
-              <Megaphone className="h-4 w-4" /> Campaigns
+            <Link href="/admin/campaigns/new" className={buttonClasses("outline", "sm")}>
+              <Megaphone className="h-4 w-4" /> New campaign
             </Link>
           </>
         }
@@ -79,14 +79,14 @@ export default async function AdminDashboardPage() {
       )}
 
       {/* Money metrics */}
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard label="Revenue (paid orders)" value={formatKES(m.revenueCents)} hint={`${m.paidOrders} paid order${m.paidOrders === 1 ? "" : "s"} · Net ${formatKES(m.netRevenueCents)} after refunds`} icon={<TrendingUp className="h-5 w-5" />} tone="success" />
         <StatCard label="Gross profit" value={formatKES(m.grossProfitCents)} hint={`${m.grossMarginPct.toFixed(1)}% margin · COGS ${formatKES(m.cogsCents)}`} icon={<Percent className="h-5 w-5" />} tone="brand" />
         <StatCard label="Contribution profit" value={formatKES(m.contributionProfitCents)} hint={`After ${formatKES(m.commissionsCents)} commissions & ${formatKES(m.paymentFeesCents)} payment fees`} icon={<Wallet className="h-5 w-5" />} tone={m.contributionProfitCents >= 0 ? "success" : "danger"} />
         <StatCard label="Average order value" value={formatKES(m.aovCents)} hint={`GMV ${formatKES(m.gmvCents)} (excl. cancelled) · ${m.totalOrders} total orders`} icon={<ShoppingCart className="h-5 w-5" />} tone="info" />
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard label="Conversion rate (30d)" value={`${m.conversionRatePct.toFixed(2)}%`} hint={`${formatNumber(m.purchaseEvents30)} purchases from ${formatNumber(m.viewEvents30)} product views`} tone="brand" icon={<TrendingUp className="h-5 w-5" />} />
         <StatCard label="Refund rate" value={`${m.refundRatePct.toFixed(1)}%`} hint={`${formatKES(m.refundsCents)} refunded · ${m.cancelledOrders} cancelled orders`} tone={m.refundRatePct > 5 ? "warning" : "default"} icon={<Receipt className="h-5 w-5" />} />
         <StatCard label="Live catalogue" value={`${m.activeProductsCount} active`} hint={`${m.customersCount} customers · ${m.pendingSubOrders} supplier sub-orders in progress`} tone="info" icon={<Package className="h-5 w-5" />} />
@@ -96,7 +96,7 @@ export default async function AdminDashboardPage() {
       {/* Queues */}
       <section>
         <h2 className="mb-3 text-sm font-extrabold uppercase tracking-wider text-ink-500">Work queues</h2>
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4 2xl:grid-cols-7">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4 2xl:grid-cols-7">
           {queueCards.map((c) => (
             <Link key={c.href} href={c.href} className="card group flex items-center gap-3 p-3.5 transition hover:border-brand-200 hover:shadow-pop">
               <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-xl ${c.value > 0 ? "bg-brand-50 text-brand-600" : "bg-ink-50 text-ink-400"}`}>{c.icon}</span>
@@ -110,7 +110,7 @@ export default async function AdminDashboardPage() {
         </div>
       </section>
 
-      <div className="grid gap-6 xl:grid-cols-[1.5fr_1fr]">
+      <div className="grid grid-cols-1 gap-6 xl:grid-cols-[1.5fr_1fr]">
         {/* Revenue trend */}
         <section className="card p-5">
           <div className="flex flex-wrap items-end justify-between gap-2">
@@ -172,7 +172,7 @@ export default async function AdminDashboardPage() {
         </section>
       </div>
 
-      <div className="grid gap-6 xl:grid-cols-[1.5fr_1fr]">
+      <div className="grid grid-cols-1 gap-6 xl:grid-cols-[1.5fr_1fr]">
         {/* Recent orders */}
         <section className="card overflow-hidden">
           <div className="flex items-center justify-between border-b border-ink-100 px-5 py-4">
@@ -284,7 +284,7 @@ export default async function AdminDashboardPage() {
         </div>
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         <section className="card overflow-hidden">
           <div className="border-b border-ink-100 px-5 py-4">
             <h2 className="text-base font-extrabold text-ink-900">Top products by revenue</h2>
@@ -315,7 +315,7 @@ export default async function AdminDashboardPage() {
             <h2 className="text-base font-extrabold text-ink-900">Top categories & resellers</h2>
             <p className="text-xs text-ink-500">Where the revenue and referrals come from</p>
           </div>
-          <div className="grid gap-0 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-0 sm:grid-cols-2">
             <div className="border-b border-ink-100 p-4 sm:border-b-0 sm:border-r">
               <p className="mb-2 text-[11px] font-extrabold uppercase tracking-wider text-ink-400">Categories</p>
               {dash.topCategories.length === 0 ? (
@@ -355,7 +355,7 @@ export default async function AdminDashboardPage() {
         </section>
       </div>
 
-      <p className="text-center text-[11px] text-ink-400">Figures computed live on {formatDate(new Date(), true)} — no hardcoded statistics.</p>
+      <p className="text-center text-[11px] text-ink-400">Figures updated live on {formatDate(new Date(), true)}.</p>
     </div>
   );
 }

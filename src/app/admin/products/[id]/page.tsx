@@ -51,7 +51,7 @@ function variantFields(productId: string, variant: EditableVariant | undefined, 
     { name: "sku", label: "Option SKU", type: "text", defaultValue: variant?.sku ?? "", placeholder: "auto-generated if blank" },
     { name: "priceKes", label: "Option price (KES)", type: "number", step: "0.01", min: 0.01, defaultValue: variant?.priceCents != null ? variant.priceCents / 100 : "", placeholder: "Blank = product base price", hint: "Leave blank to charge the product's base price for this option." },
     { name: "compareAtKes", label: "Compare-at price (KES)", type: "number", step: "0.01", min: 0.01, defaultValue: variant?.compareAtCents != null ? variant.compareAtCents / 100 : "", hint: "Only applies when an option price is set." },
-    { name: "costKes", label: "Cost price (KES) — private", type: "number", step: "0.01", min: 0, defaultValue: variant?.costCents != null ? variant.costCents / 100 : "", hint: "Optional. Overrides the product cost on this option." },
+    { name: "costKes", label: "Cost price (KES)", type: "number", step: "0.01", min: 0, defaultValue: variant?.costCents != null ? variant.costCents / 100 : "", hint: "Optional. Overrides the product cost on this option." },
     { name: "stock", label: "Stock quantity", type: "number", required: true, min: 0, step: 1, defaultValue: variant?.stock ?? 0 },
     { name: "sortOrder", label: "Sort order", type: "number", step: 1, defaultValue: variant?.sortOrder ?? 0 },
     { name: "optionsText", label: "Option attributes (optional)", type: "textarea", rows: 2, defaultValue: optionLines(variant?.options), placeholder: "RAM: 16GB\nStorage: 512GB", hint: "One “Name: Value” pair per line." },
@@ -184,7 +184,7 @@ export default async function AdminProductEditPage({ params, searchParams }: Pro
         </Notice>
       )}
 
-      <div className="grid gap-6 xl:grid-cols-[1fr_360px]">
+      <div className="grid grid-cols-1 gap-6 xl:grid-cols-[1fr_360px]">
         <section className="card p-5 sm:p-6">
           <h2 className="mb-4 text-base font-extrabold text-ink-900">Product details</h2>
           <SchemaForm action={saveProductAction} fields={fields} submitLabel="Save product" pendingText="Saving…" />
@@ -194,7 +194,7 @@ export default async function AdminProductEditPage({ params, searchParams }: Pro
           {/* Profitability */}
           <section className="card p-5">
             <h2 className="flex items-center gap-2 text-base font-extrabold text-ink-900">
-              <TrendingUp className="h-4 w-4 text-emerald-600" /> Profitability <span className="text-[10px] font-bold uppercase text-ink-400">private</span>
+              <TrendingUp className="h-4 w-4 text-emerald-600" /> Profitability
             </h2>
             {!r.flags.hasCost ? (
               <p className="mt-2 text-xs leading-relaxed text-ink-500">
@@ -371,7 +371,7 @@ export default async function AdminProductEditPage({ params, searchParams }: Pro
                 </div>
               </details>
               <p className="mt-3 text-[10px] leading-relaxed text-ink-400">
-                Product stock is recalculated from option stock unless warehouse-level stock rows exist for this product. Inactive options stay hidden on the storefront.
+                Product stock reflects active options. Inactive options stay hidden on the storefront.
               </p>
             </div>
           </section>
@@ -381,7 +381,7 @@ export default async function AdminProductEditPage({ params, searchParams }: Pro
             <section className="card overflow-hidden">
               <div className="border-b border-ink-100 px-5 py-4">
                 <h2 className="text-sm font-extrabold text-ink-900">Supplier offers ({product.offers.length})</h2>
-                <p className="mt-0.5 text-[11px] text-ink-500">Wholesale cost from marketplace suppliers — private</p>
+                <p className="mt-0.5 text-[11px] text-ink-500">Wholesale cost from marketplace suppliers</p>
               </div>
               <ul className="divide-y divide-ink-100">
                 {product.offers.map((o) => (

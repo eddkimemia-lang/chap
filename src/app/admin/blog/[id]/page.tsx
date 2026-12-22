@@ -41,7 +41,7 @@ export default async function AdminBlogEditPage({ params }: Props) {
           </>
         }
       />
-      <div className="grid gap-6 xl:grid-cols-[1fr_320px]">
+      <div className="grid grid-cols-1 gap-6 xl:grid-cols-[1fr_320px]">
         <section className="card p-5 sm:p-6">
           <SchemaForm action={saveBlogPostAction} fields={blogPostFields(post)} submitLabel="Save article" pendingText="Saving…" refreshOnSuccess={false} />
         </section>

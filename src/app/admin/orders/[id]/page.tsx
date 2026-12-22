@@ -168,16 +168,15 @@ export default async function AdminOrderDetailPage({ params }: Props) {
         </Notice>
       )}
 
-      <div className="grid gap-6 xl:grid-cols-[1.55fr_1fr]">
+      <div className="grid grid-cols-1 gap-6 xl:grid-cols-[1.55fr_1fr]">
         {/* ── Left column ─────────────────────────────────────────── */}
         <div className="space-y-6">
-          {plan && <InstallmentPlanCard plan={plan} orderNumber={order.orderNumber} title="Lipa Mdogo Mdogo plan (staff view)" />}
+          {plan && <InstallmentPlanCard plan={plan} orderNumber={order.orderNumber} title="Lipa Mdogo Mdogo plan" />}
 
           {/* Items */}
           <section className="card overflow-hidden">
-            <div className="border-b border-ink-100 px-5 py-4">
+            <div className="border-b border-ink-100 px-4 py-4 sm:px-5">
               <h2 className="text-base font-extrabold text-ink-900">Items ({order.items.length})</h2>
-              <p className="text-xs text-ink-500">Cost and profit columns are private — never shown to customers or suppliers.</p>
             </div>
             <div className="overflow-x-auto">
               <table className="w-full min-w-[720px] text-sm">
@@ -241,7 +240,7 @@ export default async function AdminOrderDetailPage({ params }: Props) {
                 </tfoot>
               </table>
             </div>
-            <div className="grid gap-x-8 gap-y-1 border-t border-ink-100 px-5 py-3 text-sm sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-x-8 gap-y-1 border-t border-ink-100 px-5 py-3 text-sm sm:grid-cols-2">
               <div className="flex justify-between text-ink-600">
                 <span>Subtotal</span>
                 <span className="font-semibold text-ink-900">{formatKES(order.subtotalCents)}</span>
@@ -360,7 +359,6 @@ export default async function AdminOrderDetailPage({ params }: Props) {
                         </p>
                       )}
                       {p.resultDesc && <p className="mt-0.5 text-[11px] text-ink-500">{p.resultDesc}</p>}
-                      {p.checkoutRequestId && <p className="mt-0.5 break-all font-mono text-[10px] text-ink-400">CheckoutRequestID: {p.checkoutRequestId}</p>}
                     </div>
                     {(p.provider === "MPESA" || p.provider === "INSTALLMENT") && ["INITIATED", "AWAITING_CONFIRMATION"].includes(p.status) && (
                       <ActionButton action={queryMpesaStatusAction} payload={{ paymentId: p.id }} label="Query M-Pesa status" variant="outline" size="sm" className="shrink-0" />
@@ -630,7 +628,7 @@ export default async function AdminOrderDetailPage({ params }: Props) {
           {/* Economics */}
           <section className="card p-5">
             <h2 className="flex items-center gap-2 text-base font-extrabold text-ink-900">
-              <Banknote className="h-4 w-4 text-emerald-600" /> Order economics <span className="text-[10px] font-bold uppercase text-ink-400">private</span>
+              <Banknote className="h-4 w-4 text-emerald-600" /> Order economics
             </h2>
             <dl className="mt-3 space-y-1.5 text-sm">
               <div className="flex justify-between">

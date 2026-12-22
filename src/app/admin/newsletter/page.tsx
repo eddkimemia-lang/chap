@@ -70,7 +70,7 @@ export default async function AdminNewsletterPage({ searchParams }: Props) {
         }
       />
 
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard label="Subscribed" value={activeCount} hint={`${total} total record${total === 1 ? "" : "s"} · ${Math.round((activeCount / Math.max(1, total)) * 100)}% active`} icon={<Mail className="h-5 w-5" />} tone="success" />
         <StatCard label="Unsubscribed" value={unsubscribedCount} hint="Opted out — excluded from marketing sends" icon={<Mail className="h-5 w-5" />} tone={unsubscribedCount > 0 ? "warning" : "default"} />
         <StatCard label="New in last 30 days" value={newLast30} hint="Fresh opt-ins from all storefront sources" icon={<UserPlus className="h-5 w-5" />} tone="brand" />
@@ -83,8 +83,8 @@ export default async function AdminNewsletterPage({ searchParams }: Props) {
         />
       </div>
 
-      <div className="grid gap-6 xl:grid-cols-[1fr_340px]">
-        <div className="space-y-4">
+      <div className="grid grid-cols-1 gap-6 xl:grid-cols-[1fr_340px]">
+        <div className="min-w-0 space-y-4">
           <div className="card p-4">
             <div className="flex flex-wrap gap-1.5">
               {STATUS_TABS.map((t) => (
@@ -102,7 +102,7 @@ export default async function AdminNewsletterPage({ searchParams }: Props) {
             </div>
             <form method="get" className="mt-3 flex flex-col gap-2 sm:flex-row">
               {status && <input type="hidden" name="status" value={status} />}
-              <div className="relative flex-1">
+              <div className="relative min-w-0 flex-1">
                 <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-400" />
                 <input name="q" defaultValue={q} placeholder="Search email, phone or source" className="input pl-9" aria-label="Search subscribers" />
               </div>
