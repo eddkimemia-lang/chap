@@ -2,6 +2,12 @@ import "server-only";
 import type { NotificationChannel, NotificationStatus } from "@prisma/client";
 import { db } from "./db";
 
+export type NotifyAttachment = {
+  filename: string;
+  content: Buffer;
+  contentType?: string;
+};
+
 export type NotifyInput = {
   channel: NotificationChannel;
   to: string;
@@ -9,6 +15,8 @@ export type NotifyInput = {
   body: string;
   /** Optional HTML version for email clients; `body` stays the plain-text fallback. */
   html?: string;
+  /** Optional email attachments (e.g. invoice/receipt PDFs). */
+  attachments?: NotifyAttachment[];
   template: string;
   userId?: string | null;
   orderId?: string | null;
@@ -16,10 +24,19 @@ export type NotifyInput = {
 
 export type SendResult = { ok: boolean; provider: string; error?: string };
 
-async function sendEmail(to: string, subject: string, body: string, html?: string): Promise<SendResult> {
+async function sendEmail(
+  to: string,
+  subject: string,
+  body: string,
+  html?: string,
+  attachments?: NotifyAttachment[],
+): Promise<SendResult> {
   const { SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASSWORD, SMTP_FROM, SMTP_SECURE } = process.env;
   if (!SMTP_HOST || !SMTP_USER || !SMTP_PASSWORD) {
-    console.info(`[notify:email:console] to=${to} subject="${subject}"\n${body}`);
+    const attachNote = attachments?.length
+      ? `\n[attachments: ${attachments.map((a) => a.filename).join(", ")}]`
+      : "";
+    console.info(`[notify:email:console] to=${to} subject="${subject}"${attachNote}\n${body}`);
     return { ok: true, provider: "console" };
   }
   try {
@@ -40,6 +57,15 @@ async function sendEmail(to: string, subject: string, body: string, html?: strin
       subject,
       text: body,
       ...(html ? { html } : {}),
+      ...(attachments?.length
+        ? {
+            attachments: attachments.map((a) => ({
+              filename: a.filename,
+              content: a.content,
+              contentType: a.contentType ?? "application/pdf",
+            })),
+          }
+        : {}),
     });
     return { ok: true, provider: "smtp" };
   } catch (err) {
@@ -111,7 +137,7 @@ async function sendWhatsApp(to: string, body: string): Promise<SendResult> {
 export async function notify(input: NotifyInput): Promise<SendResult> {
   let result: SendResult = { ok: true, provider: "system" };
   if (input.channel === "EMAIL") {
-    result = await sendEmail(input.to, input.subject ?? "CHAP", input.body, input.html);
+    result = await sendEmail(input.to, input.subject ?? "CHAP", input.body, input.html, input.attachments);
   } else if (input.channel === "SMS") {
     result = await sendSms(input.to, input.body);
   } else if (input.channel === "WHATSAPP") {

@@ -48,6 +48,7 @@ import { Badge } from "@/components/ui/Badge";
 import { SchemaForm } from "@/components/ui/SchemaForm";
 import { ActionButton } from "@/components/ui/ActionButton";
 import { InstallmentPlanCard } from "@/components/shop/InstallmentPlanCard";
+import { OrderDocumentActions } from "@/components/shop/OrderDocumentActions";
 
 export const metadata = { title: "Order detail" };
 
@@ -132,6 +133,13 @@ export default async function AdminOrderDetailPage({ params }: Props) {
             <Badge tone={orderStatusTone[order.status]}>{orderStatusLabel[order.status]}</Badge>
           </>
         }
+      />
+
+      <OrderDocumentActions
+        orderNumber={order.orderNumber}
+        email={order.email}
+        isPaid={paid || plan?.status === "COMPLETED"}
+        staff
       />
 
       {order.requiresConfirmation && order.status === "ORDER_RECEIVED" && (

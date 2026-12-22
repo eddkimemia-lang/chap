@@ -6,10 +6,12 @@ import { whatsappUrl as buildWhatsAppUrl } from "@/lib/whatsapp";
 import { getSettings } from "@/lib/settings";
 import { formatKES } from "@/lib/money";
 import { formatDate } from "@/lib/utils";
+import { createOrderDocumentToken } from "@/lib/order-access";
 import { getOrderForTracking } from "@/modules/orders/service";
 import { lipaPlanTotals } from "@/modules/installments/plans";
 import { OrderProgress } from "@/components/shop/OrderProgress";
 import { InstallmentPlanCard } from "@/components/shop/InstallmentPlanCard";
+import { OrderDocumentActions } from "@/components/shop/OrderDocumentActions";
 import { Badge } from "@/components/ui/Badge";
 import { Notice } from "@/components/ui/Misc";
 import { buttonClasses } from "@/components/ui/Button";
@@ -32,6 +34,8 @@ export default async function TrackPage({ searchParams }: Props) {
   const searched = orderNumber.length > 0 && contact.length > 0;
   const [order, settings] = await Promise.all([searched ? getOrderForTracking(orderNumber, contact) : Promise.resolve(null), getSettings()]);
   const whatsappUrl = buildWhatsAppUrl(settings.whatsappNumber, `Hi CHAP, I need help tracking my order ${orderNumber}.`);
+  const documentToken = order ? createOrderDocumentToken(order.orderNumber, contact) : null;
+  const documentPaid = !!order && (["PAID", "PARTIALLY_REFUNDED", "REFUNDED"].includes(order.paymentStatus) || order.installmentPlan?.status === "COMPLETED");
 
   return (
     <div className="container-chap py-8 sm:py-10">
@@ -185,6 +189,13 @@ export default async function TrackPage({ searchParams }: Props) {
               </div>
 
               <aside className="space-y-5">
+                <OrderDocumentActions
+                  orderNumber={order.orderNumber}
+                  email={order.email}
+                  isPaid={documentPaid}
+                  accessToken={documentToken}
+                />
+
                 <div className="rounded-2xl border border-ink-100 bg-white p-5 shadow-card">
                   <h3 className="text-sm font-extrabold text-ink-900">Delivery details</h3>
                   <p className="mt-2 flex items-start gap-2 text-sm text-ink-600">

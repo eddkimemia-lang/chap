@@ -21,6 +21,7 @@ import { DELIVERY_METHOD_LABEL } from "@/modules/delivery/service";
 import { Badge } from "@/components/ui/Badge";
 import { OrderProgress } from "@/components/shop/OrderProgress";
 import { InstallmentPlanCard } from "@/components/shop/InstallmentPlanCard";
+import { OrderDocumentActions } from "@/components/shop/OrderDocumentActions";
 import { OrderActions } from "@/components/account/AccountForms";
 import { getSettings } from "@/lib/settings";
 
@@ -50,6 +51,7 @@ export default async function AccountOrderDetailPage({ params }: Props) {
   const canCancel = ["ORDER_RECEIVED", "PAYMENT_CONFIRMED"].includes(order.status) && order.paymentStatus !== "PAID";
   const canReturn = order.status === "DELIVERED" && !order.refunds.some((r) => ["REQUESTED", "APPROVED"].includes(r.status));
   const awaitingPayment = order.paymentStatus !== "PAID" && !isCod && !["CANCELLED", "RETURNED"].includes(order.status);
+  const documentPaid = ["PAID", "PARTIALLY_REFUNDED", "REFUNDED"].includes(order.paymentStatus) || plan?.status === "COMPLETED";
   const whatsappUrl = buildWhatsAppUrl(settings.whatsappNumber, `Hi CHAP, I need help with order ${order.orderNumber}.`);
 
   return (
@@ -270,6 +272,8 @@ export default async function AccountOrderDetailPage({ params }: Props) {
               {order.phone} · {order.email}
             </p>
           </div>
+
+          <OrderDocumentActions orderNumber={order.orderNumber} email={order.email} isPaid={documentPaid} />
 
           <OrderActions orderId={order.id} canCancel={canCancel} canReturn={canReturn} />
 

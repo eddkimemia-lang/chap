@@ -1,9 +1,10 @@
 import "server-only";
 import { db } from "@/lib/db";
 import { formatKES } from "@/lib/money";
-import { BRAND_SIGNATURE, notify } from "@/lib/notify";
+import { BRAND_SIGNATURE, notify, type NotifyAttachment } from "@/lib/notify";
 import { siteUrl } from "@/lib/seo";
 import { orderStatusLabel } from "@/lib/status";
+import { buildOrderDocumentAttachment } from "@/modules/documents/service";
 
 async function loadOrder(orderId: string) {
   return db.order.findUnique({
@@ -19,15 +20,29 @@ async function sendToCustomer(
   template: string,
   subject: string,
   body: string,
-  opts: { sms?: string; whatsapp?: string } = {},
+  opts: { sms?: string; whatsapp?: string; attachments?: NotifyAttachment[] } = {},
 ) {
-  await notify({ channel: "EMAIL", to: order.email, subject, body: body + BRAND_SIGNATURE, template, userId: order.userId, orderId: order.id });
+  await notify({
+    channel: "EMAIL",
+    to: order.email,
+    subject,
+    body: body + BRAND_SIGNATURE,
+    template,
+    userId: order.userId,
+    orderId: order.id,
+    ...(opts.attachments?.length ? { attachments: opts.attachments } : {}),
+  });
   if (opts.sms) {
     await notify({ channel: "SMS", to: order.phone, body: opts.sms, template: `${template}_sms`, userId: order.userId, orderId: order.id });
   }
   if (opts.whatsapp) {
     await notify({ channel: "WHATSAPP", to: order.phone, body: opts.whatsapp, template: `${template}_wa`, userId: order.userId, orderId: order.id });
   }
+}
+
+async function documentAttachments(orderId: string, type: "invoice" | "receipt"): Promise<NotifyAttachment[]> {
+  const attachment = await buildOrderDocumentAttachment(orderId, type);
+  return attachment ? [attachment] : [];
 }
 
 function itemLines(order: OrderForNotify): string {
@@ -38,13 +53,15 @@ export async function sendOrderPlacedNotifications(orderId: string): Promise<voi
   const order = await loadOrder(orderId);
   if (!order) return;
   const trackUrl = `${siteUrl()}/track?order=${order.orderNumber}`;
+  const attachments = await documentAttachments(order.id, "invoice");
   await sendToCustomer(
     order,
     "order_placed",
     `Order ${order.orderNumber} received — CHAP`,
-    `Hi,\n\nThank you for shopping with CHAP! We have received your order ${order.orderNumber}.\n\n${itemLines(order)}\n\nSubtotal: ${formatKES(order.subtotalCents)}\nDiscount: ${formatKES(order.discountCents + order.pointsRedeemedCents)}\nDelivery: ${formatKES(order.deliveryFeeCents)}\nTotal: ${formatKES(order.totalCents)}\n\nDeliver to: ${order.customerName ? `${order.customerName}, ` : ""}${order.addressText}, ${order.town}, ${order.county}\nTrack your order: ${trackUrl}\n\nWe will notify you as soon as your payment is confirmed.`,
+    `Hi,\n\nThank you for shopping with CHAP! We have received your order ${order.orderNumber}.\n\n${itemLines(order)}\n\nSubtotal: ${formatKES(order.subtotalCents)}\nDiscount: ${formatKES(order.discountCents + order.pointsRedeemedCents)}\nDelivery: ${formatKES(order.deliveryFeeCents)}\nTotal: ${formatKES(order.totalCents)}\n\nDeliver to: ${order.customerName ? `${order.customerName}, ` : ""}${order.addressText}, ${order.town}, ${order.county}\nTrack your order: ${trackUrl}\n\nWe will notify you as soon as your payment is confirmed. Your PDF invoice is attached.`,
     {
       sms: `CHAP: Order ${order.orderNumber} received. Total ${formatKES(order.totalCents)}. Track: ${trackUrl}`,
+      attachments,
     },
   );
 }
@@ -55,12 +72,13 @@ export async function sendPaymentConfirmedNotifications(orderId: string): Promis
   const hasSupplier = order.subOrders.length > 0;
   // Lipa Mdogo Mdogo orders include plan interest on top of the cash price.
   const paidCents = order.installmentPlan ? order.installmentPlan.depositCents + order.installmentPlan.financedCents : order.totalCents;
+  const attachments = await documentAttachments(order.id, "receipt");
   await sendToCustomer(
     order,
     "payment_confirmed",
     `Payment confirmed for order ${order.orderNumber} — CHAP`,
-    `Hi,\n\nWe have confirmed your payment of ${formatKES(paidCents)} for order ${order.orderNumber}.\n\nYour order is now being processed. ${hasSupplier ? "Some items are fulfilled by our verified supplier partners and may arrive in separate deliveries." : "Our team is preparing your items for dispatch."}\n\nTrack your order: ${siteUrl()}/track?order=${order.orderNumber}`,
-    { sms: `CHAP: Payment for order ${order.orderNumber} confirmed. We are processing your order.` },
+    `Hi,\n\nWe have confirmed your payment of ${formatKES(paidCents)} for order ${order.orderNumber}.\n\nYour order is now being processed. ${hasSupplier ? "Some items are fulfilled by our verified supplier partners and may arrive in separate deliveries." : "Our team is preparing your items for dispatch."}\n\nTrack your order: ${siteUrl()}/track?order=${order.orderNumber}\n\nYour paid PDF receipt is attached.`,
+    { sms: `CHAP: Payment for order ${order.orderNumber} confirmed. We are processing your order.`, attachments },
   );
 }
 
@@ -188,6 +206,7 @@ export async function sendInstallmentPaidNotification(
   const plan = order.installmentPlan;
   const remaining = Math.max(0, plan.depositCents + plan.financedCents - plan.paidCents);
   const payUrl = `${siteUrl()}/checkout/pay/${order.orderNumber}`;
+  const attachments = await documentAttachments(order.id, "receipt");
   const nextLine = input.completed
     ? "Your plan is now fully paid — we're preparing your order for dispatch!"
     : `Next payment: ${formatKES(input.nextAmountCents ?? 0)}${input.nextDueAt ? ` due ${input.nextDueAt.toLocaleDateString("en-KE", { day: "numeric", month: "short", year: "numeric" })}` : ""}. Remaining balance: ${formatKES(remaining)}. Pay anytime: ${payUrl}`;
@@ -197,8 +216,8 @@ export async function sendInstallmentPaidNotification(
     input.completed
       ? `Lipa Mdogo Mdogo complete — order ${order.orderNumber} is fully paid`
       : `Payment received for order ${order.orderNumber} — ${input.label}`,
-    `Hi,\n\nWe've received ${formatKES(input.amountCents)} for ${input.label} on order ${order.orderNumber}.\n\n${nextLine}\n\nThank you for shopping with CHAP!`,
-    { sms: `CHAP: Received ${formatKES(input.amountCents)} for ${input.label} on order ${order.orderNumber}. ${input.completed ? "Fully paid — processing now!" : `Next: ${formatKES(input.nextAmountCents ?? 0)}. Pay: ${payUrl}`}` },
+    `Hi,\n\nWe've received ${formatKES(input.amountCents)} for ${input.label} on order ${order.orderNumber}.\n\n${nextLine}\n\nYour updated PDF receipt is attached.\n\nThank you for shopping with CHAP!`,
+    { sms: `CHAP: Received ${formatKES(input.amountCents)} for ${input.label} on order ${order.orderNumber}. ${input.completed ? "Fully paid — processing now!" : `Next: ${formatKES(input.nextAmountCents ?? 0)}. Pay: ${payUrl}`}`, attachments },
   );
 }
 

@@ -15,6 +15,7 @@ import { MpesaPayPanel } from "@/components/shop/MpesaPayPanel";
 import { InstallmentPayPanel } from "@/components/shop/InstallmentPayPanel";
 import { InstallmentPlanCard } from "@/components/shop/InstallmentPlanCard";
 import { OrderSummaryCard } from "@/components/shop/OrderSummaryCard";
+import { OrderDocumentActions } from "@/components/shop/OrderDocumentActions";
 import { buttonClasses } from "@/components/ui/Button";
 import { Notice } from "@/components/ui/Misc";
 
@@ -156,10 +157,15 @@ export default async function PayOrderPage({ params }: Props) {
             </div>
           </div>
 
-          <aside>
+          <aside className="space-y-5">
             <div className="sticky top-below-header">
               <OrderSummaryCard order={order} />
             </div>
+            <OrderDocumentActions
+              orderNumber={order.orderNumber}
+              email={order.email}
+              isPaid={["PAID", "PARTIALLY_REFUNDED", "REFUNDED"].includes(order.paymentStatus) || plan?.status === "COMPLETED"}
+            />
           </aside>
         </div>
       ) : (
@@ -242,10 +248,15 @@ export default async function PayOrderPage({ params }: Props) {
             </div>
           </div>
 
-          <aside>
+          <aside className="space-y-5">
             <div className="sticky top-below-header">
               <OrderSummaryCard order={order} />
             </div>
+            <OrderDocumentActions
+              orderNumber={order.orderNumber}
+              email={order.email}
+              isPaid={["PAID", "PARTIALLY_REFUNDED", "REFUNDED"].includes(order.paymentStatus)}
+            />
           </aside>
         </div>
       )}

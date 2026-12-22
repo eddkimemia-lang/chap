@@ -10,6 +10,7 @@ import { getOrderFull } from "@/modules/orders/service";
 import { lipaPlanTotals } from "@/modules/installments/plans";
 import { OrderSummaryCard } from "@/components/shop/OrderSummaryCard";
 import { InstallmentPlanCard } from "@/components/shop/InstallmentPlanCard";
+import { OrderDocumentActions } from "@/components/shop/OrderDocumentActions";
 import { OrderProgress } from "@/components/shop/OrderProgress";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { buttonClasses } from "@/components/ui/Button";
@@ -246,6 +247,12 @@ export default async function OrderSuccessPage({ params }: Props) {
 
           <aside>
             <OrderSummaryCard order={order} title="Your order" />
+            <OrderDocumentActions
+              orderNumber={order.orderNumber}
+              email={order.email}
+              isPaid={isPaid || plan?.status === "COMPLETED"}
+              className="mt-6"
+            />
           </aside>
         </div>
       </div>
