@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Flame, HandCoins, Heart, Package, ShoppingCart, User, LayoutDashboard, Store, Truck } from "lucide-react";
+import { Heart, Package, ShoppingCart, User, LayoutDashboard, Store, Truck } from "lucide-react";
 import { Logo } from "@/components/brand/Logo";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { whatsappUrl as buildWhatsAppUrl } from "@/lib/whatsapp";
@@ -11,6 +11,7 @@ import { clampDepositPct, clampInterestPct } from "@/modules/installments/plans"
 import { AnnouncementBar } from "./AnnouncementBar";
 import { SearchBar } from "./SearchBar";
 import { MobileMenu } from "./MobileMenu";
+import { DesktopNav } from "./DesktopNav";
 import { HeaderChrome } from "./HeaderChrome";
 
 export async function Header() {
@@ -113,40 +114,8 @@ export async function Header() {
         </div>
       }
       nav={
-        <nav className="hidden border-b border-ink-100 bg-white lg:block" aria-label="Categories">
-          <div className="container-chap flex items-center gap-1 overflow-x-auto py-1.5 scrollbar-hide">
-            <Link
-              href="/deals"
-              className="mr-1 inline-flex shrink-0 items-center gap-1.5 rounded-md bg-brand-600 px-3 py-2 text-[13px] font-extrabold text-white hover:bg-brand-700"
-            >
-              <Flame className="h-4 w-4" /> Super Deals
-            </Link>
-            <Link
-              href="/lipa-mdogo-mdogo"
-              className="mr-1 inline-flex shrink-0 items-center gap-1.5 rounded-md bg-emerald-600 px-3 py-2 text-[13px] font-extrabold text-white hover:bg-emerald-700"
-            >
-              <HandCoins className="h-4 w-4" /> Lipa Mdogo Mdogo
-            </Link>
-            {categories.map((c) => (
-              <Link
-                key={c.id}
-                href={`/category/${c.slug}`}
-                className="shrink-0 whitespace-nowrap rounded-lg px-2.5 py-2 text-[13px] font-semibold text-ink-700 transition hover:bg-brand-50 hover:text-brand-700"
-              >
-                {c.name}
-              </Link>
-            ))}
-            <span className="mx-1 h-5 w-px shrink-0 bg-ink-200" />
-            <Link href="/products?sort=newest" className="shrink-0 whitespace-nowrap rounded-lg px-2.5 py-2 text-[13px] font-semibold text-ink-700 hover:bg-brand-50 hover:text-brand-700">
-              New Arrivals
-            </Link>
-            <Link href="/b2b" className="shrink-0 whitespace-nowrap rounded-lg px-2.5 py-2 text-[13px] font-semibold text-ink-700 hover:bg-brand-50 hover:text-brand-700">
-              CHAP Business
-            </Link>
-            <Link href="/resellers" className="ml-auto shrink-0 whitespace-nowrap rounded-lg px-2.5 py-2 text-[13px] font-bold text-emerald-700 hover:bg-emerald-50">
-              Sell with Chap →
-            </Link>
-          </div>
+        <nav className="hidden border-b border-ink-100 bg-white lg:block" aria-label="Main navigation">
+          <DesktopNav categories={categories} />
         </nav>
       }
     />
