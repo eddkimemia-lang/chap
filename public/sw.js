@@ -1,9 +1,9 @@
 /* CHAP service worker — app-shell + asset caching for faster repeat visits and an offline fallback. */
-const VERSION = "chap-v2";
+const VERSION = "chap-v3";
 const STATIC_CACHE = `${VERSION}-static`;
 const RUNTIME_CACHE = `${VERSION}-runtime`;
 const OFFLINE_URL = "/offline.html";
-const CORE_ASSETS = [OFFLINE_URL, "/logo/fav.png", "/logo/chaplogo.png", "/products/placeholder.svg"];
+const CORE_ASSETS = [OFFLINE_URL, "/fonts/InterVariable-latin.woff2", "/logo/fav.png", "/logo/chaplogo.png", "/products/placeholder.svg"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
@@ -25,7 +25,7 @@ self.addEventListener("activate", (event) => {
 });
 
 const NEVER_CACHE = ["/api/", "/admin", "/supplier", "/reseller", "/account", "/checkout", "/cart", "/track"];
-const STATIC_PREFIXES = ["/_next/static/", "/logo/", "/products/", "/categories/", "/banners/", "/uploads/"];
+const STATIC_PREFIXES = ["/_next/static/", "/fonts/", "/logo/", "/products/", "/categories/", "/banners/", "/uploads/"];
 const STATIC_EXT = /\.(?:css|js|mjs|png|jpe?g|webp|gif|svg|ico|woff2?|ttf)$/i;
 
 function isStaticAsset(pathname) {

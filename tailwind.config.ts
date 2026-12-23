@@ -79,18 +79,9 @@ const config: Config = {
         full: "4px",
       },
       fontFamily: {
-        sans: [
-          "Inter",
-          "ui-sans-serif",
-          "system-ui",
-          "-apple-system",
-          "Segoe UI",
-          "Roboto",
-          "Helvetica Neue",
-          "Arial",
-          "sans-serif",
-        ],
-        display: ["Inter", "ui-sans-serif", "system-ui", "sans-serif"],
+        // Self-hosted Inter subsets (see globals.css) — no device/system font is requested.
+        sans: ["Inter", "Helvetica Neue", "Arial", "sans-serif"],
+        display: ["Inter", "Helvetica Neue", "Arial", "sans-serif"],
       },
       boxShadow: {
         card: "0 1px 2px 0 rgb(16 24 40 / 0.06), 0 1px 1px -1px rgb(16 24 40 / 0.04)",

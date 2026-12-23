@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { preload } from "react-dom";
 import "./globals.css";
 import { SITE, defaultOgImage, organizationJsonLd, siteUrl, websiteJsonLd } from "@/lib/seo";
 import { ServiceWorkerRegister } from "@/components/ServiceWorkerRegister";
@@ -76,6 +77,8 @@ export const viewport: Viewport = {
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
+  // Load the self-hosted Inter variable font subset immediately on every device.
+  preload("/fonts/InterVariable-latin.woff2", { as: "font", type: "font/woff2", crossOrigin: "anonymous" });
   return (
     <html lang="en-KE">
       <body className="min-h-screen bg-white font-sans text-ink-900">
