@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from "next";
-import { preload } from "react-dom";
 import "./globals.css";
 import { SITE, defaultOgImage, organizationJsonLd, siteUrl, websiteJsonLd } from "@/lib/seo";
 import { ServiceWorkerRegister } from "@/components/ServiceWorkerRegister";
@@ -77,10 +76,12 @@ export const viewport: Viewport = {
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  // Load the self-hosted Inter variable font subset immediately on every device.
-  preload("/fonts/InterVariable-latin.woff2", { as: "font", type: "font/woff2", crossOrigin: "anonymous" });
   return (
     <html lang="en-KE">
+      <head>
+        {/* Preload the self-hosted Inter subset immediately on every device. */}
+        <link rel="preload" href="/fonts/InterVariable-latin.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+      </head>
       <body className="min-h-screen bg-white font-sans text-ink-900">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd()) }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd()) }} />
