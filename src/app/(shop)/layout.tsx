@@ -1,6 +1,7 @@
 import { Header } from "@/components/shop/Header";
 import { Footer } from "@/components/shop/Footer";
 import { FloatingWhatsApp } from "@/components/shop/FloatingWhatsApp";
+import { FestiveSnow } from "@/components/shop/FestiveSnow";
 import { MobileBottomNav } from "@/components/shop/MobileBottomNav";
 import { AnalyticsTracker } from "@/components/shop/AnalyticsTracker";
 import { getSessionUser, isStaff } from "@/lib/auth";
@@ -21,6 +22,7 @@ export default async function ShopLayout({ children }: { children: React.ReactNo
 
   return (
     <div className="flex min-h-screen flex-col pb-[calc(var(--chap-bottom-nav-h)+env(safe-area-inset-bottom))] lg:pb-0">
+      <FestiveSnow />
       <Header />
       <main className="flex-1">{children}</main>
       <Footer />

@@ -233,3 +233,74 @@ input[type="number"] {
     animation: none;
   }
 }
+
+/* ─── Festive season effects ──────────────────────────────────────────────── */
+@keyframes festive-snow-fall {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(0deg);
+  }
+  100% {
+    transform: translate3d(var(--snow-drift, 20px), 110vh, 0) rotate(360deg);
+  }
+}
+.festive-snowflake {
+  position: absolute;
+  top: -10vh;
+  border-radius: 9999px;
+  background: radial-gradient(circle at 35% 35%, #ffffff 0%, #dbeafe 55%, #93c5fd 100%);
+  box-shadow: 0 0 6px rgba(147, 197, 253, 0.65);
+  animation-name: festive-snow-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+@keyframes festive-lights-shift {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 100% 50%;
+  }
+}
+.festive-lights {
+  background-image: repeating-linear-gradient(
+    90deg,
+    #dc2626 0px,
+    #dc2626 10px,
+    transparent 10px,
+    transparent 16px,
+    #16a34a 16px,
+    #16a34a 26px,
+    transparent 26px,
+    transparent 32px,
+    #f59e0b 32px,
+    #f59e0b 42px,
+    transparent 42px,
+    transparent 48px
+  );
+  background-size: 200% 100%;
+  animation: festive-lights-shift 14s linear infinite;
+}
+@keyframes festive-bar-shift {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 100% 50%;
+  }
+}
+.festive-bar {
+  background-image: linear-gradient(100deg, #7f1d1d 0%, #065f46 38%, #b91c1c 66%, #064e3b 100%);
+  background-size: 220% 100%;
+  animation: festive-bar-shift 16s ease-in-out infinite alternate;
+}
+@media (prefers-reduced-motion: reduce) {
+  .festive-snowflake,
+  .festive-lights,
+  .festive-bar {
+    animation: none;
+  }
+  .festive-snowflake {
+    display: none;
+  }
+}

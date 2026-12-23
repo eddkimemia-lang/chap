@@ -7,6 +7,7 @@ import { getNavCategories } from "@/modules/catalog/queries";
 import { getSessionUser, isStaff } from "@/lib/auth";
 import { getCartCount } from "@/modules/cart/service";
 import { getSettings } from "@/lib/settings";
+import { isFestiveSeason } from "@/lib/festive";
 import { clampDepositPct, clampInterestPct } from "@/modules/installments/plans";
 import { AnnouncementBar } from "./AnnouncementBar";
 import { SearchBar } from "./SearchBar";
@@ -26,26 +27,29 @@ export async function Header() {
   const accountLabel = !user ? "Sign in" : staff ? "Admin" : user.role === "SUPPLIER" ? "Supplier hub" : user.role === "RESELLER" ? "Reseller hub" : "Account";
   const depositPct = clampDepositPct(settings.lipaMdogoDepositPct);
   const interestPct = clampInterestPct(settings.lipaMdogoInterestPct);
+  const festive = isFestiveSeason();
   const whatsappUrl = buildWhatsAppUrl(settings.whatsappNumber, "Hi CHAP! I'd like to place an order or get help with an order.");
+  const announcements = [
+    ...(festive ? ["🎄 Christmas Super Deals are live — spread the joy with smarter savings. Ho ho ho, smart shopping!"] : []),
+    `Lipa Mdogo Mdogo: ${depositPct}% deposit today, weekly M-Pesa installments — ${interestPct}% interest on the financed balance.`,
+    "Super Deals on phones, laptops & home essentials — pay with M-Pesa, on delivery or small small.",
+    "Free delivery on eligible orders over KES 10,000. Delivered to all 47 counties.",
+    "Own it today from a small deposit — choose Lipa Mdogo Mdogo at checkout. Shop more, save more!",
+  ];
 
   return (
     <HeaderChrome
       top={
         <>
-          <AnnouncementBar
-            messages={[
-              `Lipa Mdogo Mdogo: ${depositPct}% deposit today, weekly M-Pesa installments — ${interestPct}% interest on the financed balance.`,
-              "Super Deals on phones, laptops & home essentials — pay with M-Pesa, on delivery or small small.",
-              "Free delivery on eligible orders over KES 10,000. Delivered to all 47 counties.",
-              "Own it today from a small deposit — choose Lipa Mdogo Mdogo at checkout. Shop more, save more!",
-            ]}
-          />
+          <AnnouncementBar messages={announcements} festive={festive} />
 
           {/* Utility strip */}
           <div className="hidden border-b border-ink-100 bg-ink-50/70 text-xs text-ink-500 lg:block">
             <div className="container-chap flex h-9 items-center justify-between">
               <p className="font-medium">
+                {festive && <span aria-hidden="true">🎄 </span>}
                 <span className="font-bold text-ink-800">Super Deals. Smart Shopping.</span> Pay with M-Pesa • Delivery to all 47 counties
+                {festive && <span className="ml-1.5 font-semibold text-red-700">Festive offers on now 🎁</span>}
               </p>
               <div className="flex items-center gap-5">
                 <Link href="/track" className="inline-flex items-center gap-1.5 font-medium hover:text-brand-600">
@@ -114,8 +118,8 @@ export async function Header() {
         </div>
       }
       nav={
-        <nav className="hidden border-b border-ink-100 bg-white lg:block" aria-label="Main navigation">
-          <DesktopNav categories={categories} />
+        <nav className="hidden lg:block" aria-label="Main navigation">
+          <DesktopNav categories={categories} festive={festive} />
         </nav>
       }
     />
