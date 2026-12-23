@@ -28,10 +28,9 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: SITE.locale,
-    siteName: "CHAP Super Deals",
     title: "CHAP Kenya — Super Deals, M-Pesa, Lipa Mdogo Mdogo & Pay on Delivery | chap.co.ke",
     description: SITE.description,
-    url: "/",
+    siteName: "CHAP Super Deals",
     images: [{ url: "/banners/hero-super-deals.jpg", width: 1200, height: 630, alt: "CHAP Super Deals — shop Kenya, pay with M-Pesa, Lipa Mdogo Mdogo or on delivery" }],
   },
   twitter: {
