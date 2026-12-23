@@ -35,8 +35,8 @@ export function Countdown({ endsAt, compact = false, onDark = false, className }
 
   if (compact) {
     return (
-      <span className={cn("inline-flex items-center gap-1 text-[11px] font-bold tabular-nums text-brand-600", className)}>
-        <span className="inline-block h-1.5 w-1.5 animate-pulse rounded-full bg-brand-500" />
+      <span className={cn("inline-flex items-center gap-1 text-[11px] font-bold tabular-nums", onDark ? "text-sun-300" : "text-brand-600", className)}>
+        <span className={cn("inline-block h-1.5 w-1.5 animate-pulse rounded-full", onDark ? "bg-sun-400" : "bg-brand-500")} />
         {t.days > 0 ? `${t.days}d ` : ""}
         {pad(t.hours)}:{pad(t.minutes)}:{pad(t.seconds)} left
       </span>

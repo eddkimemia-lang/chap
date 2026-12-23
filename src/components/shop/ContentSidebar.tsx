@@ -24,6 +24,7 @@ import { getSettings } from "@/lib/settings";
 import { cn, formatDate } from "@/lib/utils";
 import { whatsappUrl } from "@/lib/whatsapp";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
+import { BlogDealsSidebar } from "./BlogDeals";
 import { NewsletterForm } from "./NewsletterForm";
 
 const BUILTIN_SLUGS = ["about", "shipping", "returns", "privacy", "terms"];
@@ -126,6 +127,8 @@ export async function ContentSidebar({
           </form>
         </section>
       )}
+
+      <BlogDealsSidebar />
 
       <section className="card overflow-hidden">
         <div className="flex items-center justify-between gap-2 border-b border-ink-100 px-4 py-3">

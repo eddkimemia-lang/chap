@@ -115,6 +115,7 @@ Copy `.env.example` to `.env` (a ready `.env` is created for local development) 
 DATABASE_URL="postgresql://chap:chap_dev_password@localhost:5432/chap?schema=public"
 APP_URL="http://localhost:3000"
 NEXT_PUBLIC_APP_URL="http://localhost:3000"
+# In production use the canonical domain: https://chap.co.ke
 SESSION_SECRET="<long random string>"
 CRON_SECRET="<long random string>"
 ```
@@ -172,7 +173,7 @@ Try the reseller flow end to end: visit `/?ref=CHAP-GRACE7K` (sets the 30-day at
 | Variable | Required | Purpose |
 | --- | --- | --- |
 | `DATABASE_URL` | ✅ | PostgreSQL connection string |
-| `APP_URL` / `NEXT_PUBLIC_APP_URL` | ✅ | Public base URL used in emails, M-Pesa callback, sitemap, canonical URLs |
+| `APP_URL` / `NEXT_PUBLIC_APP_URL` | ✅ | Canonical public base URL used in emails, PDFs, M-Pesa callbacks, sitemap, robots, llms.txt and metadata — production: `https://chap.co.ke` |
 | `SESSION_SECRET` | ✅ | Extra secret hashed into session tokens. Changing it signs everyone out |
 | `CRON_SECRET` | recommended | Protects `/api/cron/*` (Bearer token or `?secret=`) |
 | `MPESA_ENV` | for M-Pesa | `sandbox` or `production` |
@@ -190,7 +191,7 @@ Integration status is visible to Super Admins in **Admin → Settings** and at `
 ### 5.1 M-Pesa Daraja setup
 1. Create an app on the [Safaricom Daraja portal](https://developer.safaricom.co.ke) (sandbox first).
 2. Copy the consumer key/secret, your shortcode, passkey and — for Buy Goods — the till number into the `MPESA_*` variables. For a Paybill, omit `MPESA_TILL_NUMBER`; for a Till, `MPESA_SHORTCODE` is the business shortcode that owns the passkey and `MPESA_TILL_NUMBER` is the till number customers pay to (`BusinessShortCode` stays the shortcode, `PartyB` is the till, `TransactionType` is `CustomerBuyGoodsOnline`).
-3. Expose your app on a public HTTPS URL (production domain, or a tunnel such as `cloudflared`/`ngrok` in development) and set `MPESA_CALLBACK_BASE` to it. On Vercel production, use the stable production domain (e.g. `https://chap-3ckk.vercel.app`) and set `MPESA_ENV=production`.
+3. Expose your app on a public HTTPS URL (production domain, or a tunnel such as `cloudflared`/`ngrok` in development) and set `MPESA_CALLBACK_BASE` to it. On Vercel production use the canonical domain `https://chap.co.ke` (with `www.chap.co.ke` redirecting to it) and set `MPESA_ENV=production`.
 4. Checkout calls `stkPush()`; Safaricom calls `POST /api/mpesa/callback`. The callback handler validates the `CheckoutRequestID`, `ResultCode === 0`, a receipt number and that the paid amount matches before marking the order paid (idempotent for retries).
 5. Amounts are sent in whole shillings. A customer entering the wrong PIN / cancelling leaves the order unpaid with a failed payment attempt that can be retried from the payment page.
 6. Finance can reconcile manually: **Admin → Orders → order detail → Query M-Pesa status** (Daraja STK query) and **Confirm payment** with the M-Pesa receipt code. A receipt reference can only settle one order.
@@ -331,7 +332,7 @@ The app is a standard Next.js 15 server app (`output: "standalone"`).
 
 ### Managed platform (e.g. Vercel/Render) + managed PostgreSQL (Neon/RDS/Supabase)
 1. Provision PostgreSQL and set `DATABASE_URL`.
-2. Set all required environment variables; set `APP_URL`/`NEXT_PUBLIC_APP_URL` to the public HTTPS domain.
+2. Set all required environment variables; set `APP_URL`/`NEXT_PUBLIC_APP_URL` to the canonical public HTTPS domain `https://chap.co.ke`.
 3. Build command `npm run build`; run `npx prisma migrate deploy` as a release step (or once before first boot).
 4. Seed **only if you want demo data** (`npm run db:seed` clears existing data — never run it on a live database you care about).
 5. Configure a scheduled job hitting `/api/cron/commissions` every 15–60 minutes with the `CRON_SECRET`.

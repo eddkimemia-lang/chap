@@ -2,6 +2,7 @@ import "server-only";
 import { db } from "@/lib/db";
 import { notify } from "@/lib/notify";
 import { getSettings } from "@/lib/settings";
+import { siteUrl } from "@/lib/seo";
 import { generateTicketNumber } from "@/lib/utils";
 
 export async function createSupportTicket(input: {
@@ -61,7 +62,7 @@ export async function addTicketMessage(
       to: ticket.email,
       template: "support_reply",
       subject: `Re: ${ticket.subject} [${ticket.number}]`,
-      body: `Hello ${ticket.name},\n\nOur support team replied to your ticket ${ticket.number}:\n\n${input.body.trim()}\n\nYou can view and reply from your account: ${process.env.APP_URL ?? "http://localhost:3000"}/account/support`,
+      body: `Hello ${ticket.name},\n\nOur support team replied to your ticket ${ticket.number}:\n\n${input.body.trim()}\n\nYou can view and reply from your account: ${siteUrl()}/account/support`,
       userId: ticket.userId,
     });
   } else if (!isStaff) {

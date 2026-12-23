@@ -9,7 +9,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl()),
   title: {
-    default: "CHAP Kenya — Super Deals, Lipa Mdogo Mdogo & Pay on Delivery",
+    default: "CHAP Kenya — Super Deals, M-Pesa, Lipa Mdogo Mdogo & Pay on Delivery | chap.co.ke",
     template: "%s | CHAP Kenya",
   },
   description: SITE.description,
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
     type: "website",
     locale: SITE.locale,
     siteName: "CHAP Super Deals",
-    title: "CHAP Kenya — Super Deals, Lipa Mdogo Mdogo & Pay on Delivery",
+    title: "CHAP Kenya — Super Deals, M-Pesa, Lipa Mdogo Mdogo & Pay on Delivery | chap.co.ke",
     description: SITE.description,
     url: "/",
     images: [{ url: "/banners/hero-super-deals.jpg", width: 1200, height: 630, alt: "CHAP Super Deals — shop Kenya, pay with M-Pesa, Lipa Mdogo Mdogo or on delivery" }],
@@ -38,9 +38,21 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     site: SITE.twitter,
     creator: SITE.twitter,
-    title: "CHAP Kenya — Super Deals, Lipa Mdogo Mdogo & Pay on Delivery",
+    title: "CHAP Kenya — Super Deals, M-Pesa, Lipa Mdogo Mdogo & Pay on Delivery | chap.co.ke",
     description: SITE.description,
     images: [defaultOgImage()],
+  },
+  alternates: {
+    types: {
+      "text/plain": [
+        { url: "/llms.txt", title: "CHAP llms.txt — store summary for AI assistants" },
+        { url: "/llms-full.txt", title: "CHAP llms-full.txt — full catalogue, deals and guides" },
+      ],
+    },
+  },
+  other: {
+    "llms-txt": `${siteUrl()}/llms.txt`,
+    "llms-full": `${siteUrl()}/llms-full.txt`,
   },
   robots: {
     index: true,

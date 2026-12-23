@@ -6,6 +6,8 @@
  * the server-side callback handler after Safaricom confirms the transaction.
  */
 
+import { siteUrl } from "@/lib/seo";
+
 export type MpesaConfig = {
   configured: boolean;
   env: "sandbox" | "production";
@@ -27,7 +29,7 @@ export function getMpesaConfig(): MpesaConfig {
   const shortcode = (process.env.MPESA_SHORTCODE ?? "").trim();
   const tillNumber = (process.env.MPESA_TILL_NUMBER ?? "").trim();
   const passkey = (process.env.MPESA_PASSKEY ?? "").trim();
-  const callbackBase = (process.env.MPESA_CALLBACK_BASE || process.env.APP_URL || "").trim().replace(/\/$/, "");
+  const callbackBase = ((process.env.MPESA_CALLBACK_BASE ?? "").trim() || siteUrl()).replace(/\/$/, "");
   return {
     configured: !!(consumerKey && consumerSecret && shortcode && passkey),
     env,

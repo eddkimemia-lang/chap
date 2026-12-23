@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { cache } from "react";
-import { ArrowLeft, ArrowRight, Clock, Tag } from "lucide-react";
+import { ArrowLeft, ArrowRight, Clock, Flame, ShieldCheck, Tag, Truck, Zap } from "lucide-react";
 import { db } from "@/lib/db";
 import { countWords, readingMinutes } from "@/lib/rich-text";
 import { formatDate } from "@/lib/utils";
@@ -11,6 +11,7 @@ import { RichContent } from "@/components/shop/RichContent";
 import { PhotoBackdrop } from "@/components/shop/PhotoBackdrop";
 import { ShareButtons } from "@/components/shop/ShareButtons";
 import { ContentSidebar } from "@/components/shop/ContentSidebar";
+import { BlogDealsRibbon, BlogDealsShowcase } from "@/components/shop/BlogDeals";
 import { NewsletterForm } from "@/components/shop/NewsletterForm";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -50,6 +51,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     description,
     keywords,
     alternates: { canonical: url },
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 },
+    },
+    authors: [{ name: post.author?.name ?? "CHAP Editorial", url: `${siteUrl()}/blog` }],
     openGraph: {
       type: "article",
       locale: "en_KE",
@@ -84,25 +91,46 @@ export default async function BlogPostPage({ params }: Props) {
   const keywords = keywordList(post.seoKeywords, post.title);
   const articleUrl = absoluteUrl(`/blog/${post.slug}`);
   const shareTitle = encodeURIComponent(`${post.title} — ${articleUrl}`);
+  const base = siteUrl();
+  const blogUrl = `${base}/blog`;
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "Article",
+    "@type": "BlogPosting",
+    "@id": `${articleUrl}#article`,
     headline: post.title,
     description: post.seoDescription?.trim() || post.excerpt,
     image: [post.coverUrl ? absoluteUrl(post.coverUrl) : absoluteUrl("/banners/blog-default.svg")],
+    url: articleUrl,
+    mainEntityOfPage: { "@type": "WebPage", "@id": articleUrl },
     datePublished: publishedAt.toISOString(),
     dateModified: post.updatedAt.toISOString(),
-    author: { "@type": "Person", name: post.author?.name ?? "CHAP Editorial" },
-    publisher: { "@type": "Organization", name: "CHAP Kenya", logo: { "@type": "ImageObject", url: absoluteUrl("/logo/fav.png") } },
-    mainEntityOfPage: articleUrl,
-    isPartOf: { "@type": "Blog", name: "CHAP Buying Guides", url: `${siteUrl()}/blog` },
+    author: {
+      "@type": "Person",
+      name: post.author?.name ?? "CHAP Editorial",
+      url: blogUrl,
+      worksFor: { "@type": "Organization", "@id": `${base}/#organization`, name: "CHAP Kenya", url: base },
+    },
+    publisher: {
+      "@type": "Organization",
+      "@id": `${base}/#organization`,
+      name: "CHAP Kenya",
+      url: base,
+      logo: { "@type": "ImageObject", url: absoluteUrl("/logo/fav.png"), width: 608, height: 608 },
+    },
+    isPartOf: { "@type": "Blog", "@id": `${blogUrl}#blog`, name: "CHAP Buying Guides & Super Deals", url: blogUrl },
     articleSection: "Buying Guides",
     keywords: keywords.join(", "),
     wordCount: words,
     timeRequired: `PT${minutes}M`,
     inLanguage: "en-KE",
     isAccessibleForFree: true,
+    audience: { "@type": "PeopleAudience", geographicArea: { "@type": "Country", name: "Kenya" } },
     about: keywords.slice(0, 5).map((name) => ({ "@type": "Thing", name })),
+    mentions: [
+      { "@type": "Thing", name: "CHAP Super Deals", url: `${base}/deals` },
+      { "@type": "Thing", name: "Lipa Mdogo Mdogo", url: `${base}/lipa-mdogo-mdogo` },
+      { "@type": "Thing", name: "Pay on delivery", url: `${base}/pay-on-delivery` },
+    ],
   };
   const crumbs = [
     { name: "Home", url: "/" },
@@ -110,9 +138,10 @@ export default async function BlogPostPage({ params }: Props) {
     { name: post.title, url: `/blog/${post.slug}` },
   ];
 
-  const ctaTitle = post.ctaTitle?.trim() || "Ready to shop smart?";
+  const ctaTitle = post.ctaTitle?.trim() || "Don't pay full price — grab today's deal";
   const ctaText =
-    post.ctaText?.trim() || "Explore live Super Deals and genuine products delivered across all 47 counties.";
+    post.ctaText?.trim() ||
+    "Shop genuine products at Super Deal prices on chap.co.ke. Pay with M-Pesa in seconds, spread it with Lipa Mdogo Mdogo on eligible electronics, or pay on delivery — delivered to all 47 counties.";
   const ctaLabel = post.ctaButtonLabel?.trim() || "Shop Super Deals";
   const ctaUrl = post.ctaUrl?.trim() || "/deals";
   const ctaIsInternal = ctaUrl.startsWith("/") || ctaUrl.startsWith("#");
@@ -172,6 +201,8 @@ export default async function BlogPostPage({ params }: Props) {
             <ShareButtons url={articleUrl} title={post.title} />
           </div>
 
+          <BlogDealsRibbon />
+
           <div className="mt-6 overflow-hidden rounded-3xl border border-ink-100 bg-ink-50">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={post.coverUrl ?? "/banners/blog-default.svg"} alt={post.title} className="aspect-[16/9] w-full object-cover" />
@@ -194,11 +225,13 @@ export default async function BlogPostPage({ params }: Props) {
             </div>
           )}
 
+          <BlogDealsShowcase className="mt-8" limit={4} context="article" />
+
           {/* Marketing CTA — editable per article from the admin marketing fields */}
           <div className="relative mt-8 overflow-hidden rounded-3xl bg-ink-950 p-6 text-white sm:p-8">
             <PhotoBackdrop image="/banners/deals-header.jpg" variant="card" position="object-right" />
             <div className="relative">
-              <p className="text-[11px] font-extrabold uppercase tracking-widest text-sun-400">Shop with CHAP</p>
+              <p className="text-[11px] font-extrabold uppercase tracking-widest text-sun-400">Limited-time offer · chap.co.ke</p>
               <h2 className="mt-1.5 text-xl font-black tracking-tight sm:text-2xl">{ctaTitle}</h2>
               <p className="mt-1.5 max-w-xl text-sm leading-relaxed text-ink-200">{ctaText}</p>
               <div className="mt-4 flex flex-wrap gap-2">
@@ -218,16 +251,23 @@ export default async function BlogPostPage({ params }: Props) {
                   Browse all products
                 </Link>
               </div>
+              <p className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] font-semibold text-ink-300">
+                <span className="inline-flex items-center gap-1"><Zap className="h-3.5 w-3.5 text-sun-400" /> M-Pesa in seconds</span>
+                <span className="inline-flex items-center gap-1"><ShieldCheck className="h-3.5 w-3.5 text-emerald-400" /> Genuine &amp; warranty-backed</span>
+                <span className="inline-flex items-center gap-1"><Truck className="h-3.5 w-3.5 text-brand-300" /> Delivery to 47 counties</span>
+              </p>
             </div>
           </div>
 
           {/* Lead capture for readers who finish the guide */}
           <div className="mt-6 grid gap-5 rounded-3xl border border-ink-100 bg-ink-50/70 p-5 sm:grid-cols-[minmax(0,1fr)_280px] sm:p-6">
             <div>
-              <p className="text-[11px] font-extrabold uppercase tracking-widest text-brand-600">Never miss a deal</p>
+              <p className="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-widest text-brand-600">
+                <Flame className="h-3.5 w-3.5 text-sun-500" /> Never pay full price again
+              </p>
               <h2 className="mt-1 text-lg font-extrabold tracking-tight text-ink-900">Get new guides and Super Deals first</h2>
               <p className="mt-1.5 text-sm leading-relaxed text-ink-500">
-                Join Kenyan shoppers who get price drops, buying tips and early access to limited-time offers by email.
+                Join smart Kenyan shoppers who get price drops, limited-time offers and honest buying tips before everyone else.
               </p>
             </div>
             <div>

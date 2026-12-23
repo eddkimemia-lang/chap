@@ -1,33 +1,52 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, BookOpen, Clock, Search } from "lucide-react";
+import { ArrowRight, BookOpen, Clock, Flame, Search, ShieldCheck, Truck, Zap } from "lucide-react";
 import { db } from "@/lib/db";
-import { absoluteUrl } from "@/lib/seo";
-import { readingMinutes } from "@/lib/rich-text";
+import { absoluteUrl, breadcrumbJsonLd, siteUrl } from "@/lib/seo";
+import { countWords, readingMinutes } from "@/lib/rich-text";
 import { formatDate } from "@/lib/utils";
 import { EmptyState } from "@/components/ui/Misc";
 import { PhotoBackdrop } from "@/components/shop/PhotoBackdrop";
 import { ContentSidebar } from "@/components/shop/ContentSidebar";
+import { BlogDealsShowcase } from "@/components/shop/BlogDeals";
 
 export const metadata: Metadata = {
-  title: "Buying Guides & Smart Shopping Tips in Kenya",
+  title: "Buying Guides, Product Reviews & Live Super Deals in Kenya | chap.co.ke",
   description:
-    "Expert buying guides, product comparisons and money-saving tips from CHAP — laptops, smartphones, TVs, fridges, audio, Lipa Mdogo Mdogo, M-Pesa and more for Kenyan shoppers.",
+    "Expert CHAP buying guides, product comparisons and money-saving tips for Kenyan shoppers — plus live Super Deals on phones, laptops, TVs, fridges and audio. Pay with M-Pesa, Lipa Mdogo Mdogo or on delivery via chap.co.ke.",
   keywords: [
+    "CHAP buying guides",
     "buying guides Kenya",
     "best laptops Kenya",
     "best phones under 30000 Kenya",
     "smart TV buying guide Kenya",
-    "Lipa Mdogo Mdogo",
-    "M-Pesa shopping",
+    "Lipa Mdogo Mdogo guide",
+    "Lipa Mdogo Mdogo electronics",
+    "M-Pesa shopping Kenya",
     "CHAP Super Deals",
+    "Kenya deals today",
+    "chap.co.ke",
   ],
   alternates: { canonical: "/blog" },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 },
+  },
   openGraph: {
-    title: "CHAP Buying Guides & Smart Shopping Tips in Kenya",
-    description: "Expert buying guides, comparisons and money-saving tips for Kenyan shoppers.",
-    url: "/blog",
     type: "website",
+    locale: "en_KE",
+    siteName: "CHAP Super Deals",
+    title: "CHAP Buying Guides, Reviews & Live Super Deals in Kenya",
+    description: "Expert buying guides, comparisons and money-saving tips — plus live Super Deals on chap.co.ke.",
+    url: "/blog",
+    images: [{ url: "/banners/page-blog.jpg", alt: "CHAP Kenya buying guides and Super Deals" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "CHAP Buying Guides & Live Super Deals in Kenya | chap.co.ke",
+    description: "Smart buying guides, honest comparisons and live Super Deals for Kenyan shoppers.",
+    images: ["/banners/page-blog.jpg"],
   },
 };
 
@@ -45,41 +64,91 @@ export default async function BlogPage({ searchParams }: Props) {
   }
 
   const [featured, ...rest] = posts;
+  const blogUrl = absoluteUrl("/blog");
+  const base = siteUrl();
   const blogJsonLd = {
     "@context": "https://schema.org",
     "@type": "Blog",
-    name: "CHAP Buying Guides",
-    url: absoluteUrl("/blog"),
+    "@id": `${blogUrl}#blog`,
+    name: "CHAP Buying Guides & Super Deals",
+    url: blogUrl,
     description:
-      "Expert buying guides, product comparisons and money-saving tips for Kenyan shoppers covering laptops, phones, TVs, fridges, audio, M-Pesa and Lipa Mdogo Mdogo.",
+      "Expert buying guides, product comparisons, money-saving tips and live Super Deals for Kenyan shoppers covering laptops, phones, TVs, fridges, audio, M-Pesa and Lipa Mdogo Mdogo.",
     inLanguage: "en-KE",
-    blogPost: posts.slice(0, 10).map((post) => ({
-      "@type": "BlogPosting",
-      headline: post.title,
-      url: absoluteUrl(`/blog/${post.slug}`),
-      datePublished: (post.publishedAt ?? post.createdAt).toISOString(),
-      dateModified: post.updatedAt.toISOString(),
-      image: post.coverUrl ? absoluteUrl(post.coverUrl) : absoluteUrl("/banners/blog-default.svg"),
-      author: { "@type": "Person", name: post.author?.name ?? "CHAP Editorial" },
-      publisher: { "@type": "Organization", name: "CHAP Kenya" },
-    })),
+    publisher: {
+      "@type": "Organization",
+      "@id": `${base}/#organization`,
+      name: "CHAP Kenya",
+      url: base,
+      logo: { "@type": "ImageObject", url: absoluteUrl("/logo/fav.png"), width: 608, height: 608 },
+    },
+    isPartOf: { "@type": "WebSite", "@id": `${base}/#website`, name: "CHAP Super Deals", url: base },
+    audience: { "@type": "PeopleAudience", geographicArea: { "@type": "Country", name: "Kenya" } },
+    about: ["Buying guides Kenya", "CHAP Super Deals", "Lipa Mdogo Mdogo", "M-Pesa shopping", "Smart shopping Kenya"],
+    blogPost: posts.slice(0, 10).map((post) => {
+      const url = absoluteUrl(`/blog/${post.slug}`);
+      return {
+        "@type": "BlogPosting",
+        "@id": `${url}#article`,
+        headline: post.title,
+        description: post.seoDescription?.trim() || post.excerpt,
+        url,
+        mainEntityOfPage: url,
+        datePublished: (post.publishedAt ?? post.createdAt).toISOString(),
+        dateModified: post.updatedAt.toISOString(),
+        image: post.coverUrl ? absoluteUrl(post.coverUrl) : absoluteUrl("/banners/blog-default.svg"),
+        author: { "@type": "Person", name: post.author?.name ?? "CHAP Editorial", worksFor: { "@type": "Organization", name: "CHAP Kenya", url: base } },
+        publisher: { "@type": "Organization", "@id": `${base}/#organization`, name: "CHAP Kenya", logo: { "@type": "ImageObject", url: absoluteUrl("/logo/fav.png") } },
+        isPartOf: { "@id": `${blogUrl}#blog` },
+        articleSection: "Buying Guides",
+        keywords: post.seoKeywords ?? undefined,
+        wordCount: countWords(post.body),
+        timeRequired: `PT${readingMinutes(post.body)}M`,
+        inLanguage: "en-KE",
+        isAccessibleForFree: true,
+      };
+    }),
   };
+  const blogCrumbs = [
+    { name: "Home", url: "/" },
+    { name: "Blog & Buying Guides", url: "/blog" },
+  ];
 
   return (
     <div className="pb-10">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(blogJsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd(blogCrumbs)) }} />
       <section className="relative overflow-hidden bg-ink-950">
         <PhotoBackdrop image="/banners/page-blog.jpg" variant="hero" />
         <div className="container-chap relative py-10 sm:py-14">
           <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-[11px] font-extrabold uppercase tracking-widest text-sun-300">
-            <BookOpen className="h-3.5 w-3.5" /> CHAP Guides
+            <BookOpen className="h-3.5 w-3.5" /> CHAP Guides · chap.co.ke
           </span>
           <h1 className="mt-3 max-w-2xl text-3xl font-black tracking-tight text-white sm:text-4xl">
-            Smart shopping guides &amp; <span className="text-sun-400">buying tips</span>
+            Smart shopping guides, honest reviews &amp; <span className="text-sun-400">live Super Deals</span>
           </h1>
           <p className="mt-3 max-w-xl text-sm leading-relaxed text-ink-200">
-            In-depth, practical advice on laptops, phones, TVs, appliances, payments and more — written to help you shop smart in Kenya.
+            Expert advice on laptops, phones, TVs, appliances and payments — then shop the best live deals on chap.co.ke. Save big, pay small small.
           </p>
+          <div className="mt-5 flex flex-wrap items-center gap-2.5">
+            <Link
+              href="/deals"
+              className="inline-flex h-11 items-center gap-2 rounded-xl bg-sun-500 px-5 text-sm font-extrabold text-white shadow-lg shadow-ink-950/30 transition hover:bg-sun-600"
+            >
+              <Flame className="h-4 w-4" /> Shop Super Deals
+            </Link>
+            <Link
+              href="/products"
+              className="inline-flex h-11 items-center gap-2 rounded-xl border border-white/20 px-5 text-sm font-bold text-white transition hover:bg-white/10"
+            >
+              Browse all products <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+          <div className="mt-4 flex flex-wrap gap-x-4 gap-y-1.5 text-[11px] font-semibold text-ink-300">
+            <span className="inline-flex items-center gap-1"><Zap className="h-3.5 w-3.5 text-sun-400" /> M-Pesa in seconds</span>
+            <span className="inline-flex items-center gap-1"><ShieldCheck className="h-3.5 w-3.5 text-emerald-400" /> Genuine products with warranty</span>
+            <span className="inline-flex items-center gap-1"><Truck className="h-3.5 w-3.5 text-brand-300" /> Delivered to all 47 counties</span>
+          </div>
         </div>
       </section>
 
@@ -99,6 +168,8 @@ export default async function BlogPage({ searchParams }: Props) {
                 </Link>
               </div>
             )}
+
+            {!query && <BlogDealsShowcase className="mb-6" limit={4} context="blog" />}
 
             {posts.length === 0 ? (
               query ? (

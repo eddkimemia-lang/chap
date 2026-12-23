@@ -7,7 +7,7 @@ export const dynamic = "force-dynamic";
 const STATIC_PATHS: { path: string; priority: number; changeFrequency: "daily" | "weekly" | "monthly" }[] = [
   { path: "/", priority: 1, changeFrequency: "daily" },
   { path: "/products", priority: 0.9, changeFrequency: "daily" },
-  { path: "/deals", priority: 0.9, changeFrequency: "daily" },
+  { path: "/deals", priority: 0.95, changeFrequency: "daily" },
   { path: "/lipa-mdogo-mdogo", priority: 0.9, changeFrequency: "weekly" },
   { path: "/pay-on-delivery", priority: 0.8, changeFrequency: "monthly" },
   { path: "/category/electronics", priority: 0.8, changeFrequency: "daily" },
@@ -18,7 +18,7 @@ const STATIC_PATHS: { path: string; priority: number; changeFrequency: "daily" |
   { path: "/suppliers", priority: 0.6, changeFrequency: "monthly" },
   { path: "/resellers", priority: 0.6, changeFrequency: "monthly" },
   { path: "/b2b", priority: 0.6, changeFrequency: "monthly" },
-  { path: "/blog", priority: 0.7, changeFrequency: "weekly" },
+  { path: "/blog", priority: 0.8, changeFrequency: "weekly" },
   { path: "/faq", priority: 0.5, changeFrequency: "monthly" },
   { path: "/shipping", priority: 0.5, changeFrequency: "monthly" },
   { path: "/returns", priority: 0.5, changeFrequency: "monthly" },
@@ -56,7 +56,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     for (const p of products) add(`/product/${p.slug}`, p.updatedAt, "daily", 0.8);
     for (const c of categories) add(`/category/${c.slug}`, new Date(), "daily", 0.7);
     for (const c of campaigns) add(`/deals/${c.slug}`, c.createdAt, "daily", 0.7);
-    for (const p of posts) add(`/blog/${p.slug}`, p.updatedAt, "weekly", 0.6);
+    for (const p of posts) add(`/blog/${p.slug}`, p.updatedAt, "weekly", 0.7);
     for (const p of pages) add(`/l/${p.slug}`, p.updatedAt, "monthly", 0.5);
   } catch (err) {
     // Never fail sitemap generation because the database is unavailable — static routes are still published.

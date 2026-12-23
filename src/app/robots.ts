@@ -28,13 +28,19 @@ const AI_CRAWLERS = [
   "ClaudeBot",
   "Claude-SearchBot",
   "Claude-User",
+  "anthropic-ai",
   "PerplexityBot",
   "Perplexity-User",
   "Google-Extended",
+  "Applebot",
   "Applebot-Extended",
+  "Amazonbot",
   "meta-externalagent",
+  "meta-externalfetcher",
   "cohere-ai",
   "CCBot",
+  "MistralAI-User",
+  "DuckAssistBot",
 ];
 
 export default function robots(): MetadataRoute.Robots {

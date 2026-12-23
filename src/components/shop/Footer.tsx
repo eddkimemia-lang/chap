@@ -54,7 +54,8 @@ export async function Footer() {
         <div className="lg:col-span-4">
           <Logo variant="light" />
           <p className="mt-4 max-w-sm text-sm leading-relaxed text-ink-400">
-            CHAP is Kenya&apos;s smart shopping destination for Super Deals on electronics, home essentials, sneakers and fashion — delivered to your doorstep, wherever you are.
+            CHAP is Kenya&apos;s smart shopping destination on <strong className="font-bold text-ink-200">chap.co.ke</strong> for Super Deals on electronics, home essentials, sneakers
+            and fashion — genuine products, M-Pesa checkout and delivery to all 47 counties.
           </p>
           <div className="mt-5 space-y-2 text-sm">
             <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 font-semibold text-emerald-400 hover:text-emerald-300">
@@ -111,8 +112,8 @@ export async function Footer() {
       <div className="relative border-t border-white/10">
         <div className="container-chap flex flex-col items-center justify-between gap-3 py-5 text-xs text-ink-400 sm:flex-row">
           <p className="max-w-md text-xs text-ink-500">
-            © {year} CHAP Kenya. All rights reserved. Prices in Kenyan Shillings (KES). Pay with M-Pesa, Lipa Mdogo Mdogo weekly installments, pay on delivery or bank
-            transfer.
+            © {year} CHAP Kenya · <a href="https://chap.co.ke" className="font-semibold text-ink-400 hover:text-white">chap.co.ke</a>. All rights reserved. Prices in Kenyan Shillings (KES). Pay with M-Pesa, Lipa
+            Mdogo Mdogo weekly installments, pay on delivery or bank transfer.
           </p>
           <div className="flex flex-wrap items-center gap-2">
             <span className="font-semibold text-ink-400">We accept:</span>
