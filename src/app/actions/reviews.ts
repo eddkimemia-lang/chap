@@ -6,6 +6,7 @@ import { db } from "@/lib/db";
 import { getClientIp, getSessionUser } from "@/lib/auth";
 import { rateLimit } from "@/lib/rate-limit";
 import { getSettings } from "@/lib/settings";
+import { invalidateTtl } from "@/lib/ttl-cache";
 
 export type ReviewState = { ok: boolean; message: string } | null;
 
@@ -65,6 +66,7 @@ export async function submitReviewAction(_prev: ReviewState, formData: FormData)
   }
 
   revalidatePath(`/product/${product.slug}`);
+  invalidateTtl("catalog:");
   return {
     ok: true,
     message:

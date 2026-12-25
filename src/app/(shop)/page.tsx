@@ -29,6 +29,7 @@ import { getSessionUser } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { formatDate } from "@/lib/utils";
 import { getSettings } from "@/lib/settings";
+import { cachedTtl } from "@/lib/ttl-cache";
 import { clampDepositPct, clampInterestPct } from "@/modules/installments/plans";
 import { SITE, defaultOgImage } from "@/lib/seo";
 import {
@@ -146,23 +147,27 @@ export default async function HomePage() {
     getProductsByCategorySlugs(["sneakers-footwear", "fashion-accessories", "mens-fashion", "womens-fashion"], 5),
     getRecommendedProducts(user?.id ?? null, [], 10),
     getRunningCampaigns(5),
-    db.blogPost.findMany({
-      where: { status: "published" },
-      orderBy: { publishedAt: "desc" },
-      take: 3,
-      select: { id: true, title: true, slug: true, excerpt: true, coverUrl: true, publishedAt: true },
-    }),
+    cachedTtl("content:home-blog", 30_000, () =>
+      db.blogPost.findMany({
+        where: { status: "published" },
+        orderBy: { publishedAt: "desc" },
+        take: 3,
+        select: { id: true, title: true, slug: true, excerpt: true, coverUrl: true, publishedAt: true },
+      }),
+    ),
     getSettings(),
-    db.banner.findMany({
-      where: {
-        active: true,
-        placement: "STRIP",
-        AND: [{ OR: [{ startsAt: null }, { startsAt: { lte: now } }] }, { OR: [{ endsAt: null }, { endsAt: { gte: now } }] }],
-      },
-      orderBy: { sortOrder: "asc" },
-      take: 4,
-      select: { id: true, title: true, subtitle: true, imageUrl: true, linkUrl: true, ctaText: true },
-    }),
+    cachedTtl("content:home-banners", 30_000, () =>
+      db.banner.findMany({
+        where: {
+          active: true,
+          placement: "STRIP",
+          AND: [{ OR: [{ startsAt: null }, { startsAt: { lte: now } }] }, { OR: [{ endsAt: null }, { endsAt: { gte: now } }] }],
+        },
+        orderBy: { sortOrder: "asc" },
+        take: 4,
+        select: { id: true, title: true, subtitle: true, imageUrl: true, linkUrl: true, ctaText: true },
+      }),
+    ),
   ]);
 
   const campaignSlides: HeroSlide[] = campaigns.map((c, i) => ({

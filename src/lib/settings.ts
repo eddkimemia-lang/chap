@@ -1,5 +1,6 @@
 import { cache } from "react";
 import { db } from "./db";
+import { cachedTtl, invalidateTtl } from "./ttl-cache";
 import { getMpesaAvailability, getMpesaConfig } from "@/modules/payments/mpesa";
 
 export type StoreSettings = {
@@ -86,29 +87,37 @@ export const DEFAULT_SETTINGS: StoreSettings = {
 };
 
 const SETTINGS_KEY = "store";
+const SETTINGS_CACHE_KEY = "settings:store";
+const SETTINGS_TTL_MS = 30_000;
+
+async function loadSettings(): Promise<StoreSettings> {
+  const row = await db.setting.findUnique({ where: { key: SETTINGS_KEY } });
+  if (!row) return DEFAULT_SETTINGS;
+  return { ...DEFAULT_SETTINGS, ...(row.value as Partial<StoreSettings>) };
+}
 
 /**
- * Store settings, deduplicated per request. A single page render calls this from the
- * page, header, footer and floating widgets — without caching that was 4 identical DB queries.
+ * Store settings. Cached for 30s across requests (shared by page, header, footer and floating
+ * widgets) and de-duplicated per request via React.cache().
  */
 export const getSettings = cache(async (): Promise<StoreSettings> => {
   try {
-    const row = await db.setting.findUnique({ where: { key: SETTINGS_KEY } });
-    if (!row) return DEFAULT_SETTINGS;
-    return { ...DEFAULT_SETTINGS, ...(row.value as Partial<StoreSettings>) };
+    return await cachedTtl(SETTINGS_CACHE_KEY, SETTINGS_TTL_MS, loadSettings);
   } catch {
     return DEFAULT_SETTINGS;
   }
 });
 
 export async function updateSettings(patch: Partial<StoreSettings>): Promise<StoreSettings> {
-  const current = await getSettings();
+  // Read the latest stored value (not a possibly-stale cached copy) before merging the patch.
+  const current = await loadSettings().catch(() => DEFAULT_SETTINGS);
   const next = { ...current, ...patch };
   await db.setting.upsert({
     where: { key: SETTINGS_KEY },
     create: { key: SETTINGS_KEY, value: next },
     update: { value: next },
   });
+  invalidateTtl("settings:");
   return next;
 }
 

@@ -25,6 +25,7 @@ export function ProductCard({ product, className, refCode }: { product: ProductC
           src={product.image}
           alt={product.imageAlt}
           loading="lazy"
+          decoding="async"
           className={cn("h-full w-full object-cover transition duration-500 group-hover:scale-105", out && "opacity-60 grayscale")}
         />
         <div className="absolute left-2.5 top-2.5 flex flex-col items-start gap-1.5">

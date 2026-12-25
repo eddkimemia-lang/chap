@@ -497,6 +497,13 @@ model Product {
   @@index([brandId, status])
   @@index([createdAt])
   @@index([name])
+  // Storefront browsing/sorting hot paths (new arrivals, price sorts, category rails, rating sort).
+  @@index([status, createdAt])
+  @@index([status, priceCents])
+  @@index([status, featured, salesCount])
+  @@index([status, categoryId, salesCount])
+  @@index([status, categoryId, createdAt])
+  @@index([status, ratingAvg])
 }
 
 model ProductImage {
@@ -508,6 +515,7 @@ model ProductImage {
   product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
 
   @@index([productId])
+  @@index([productId, sortOrder])
 }
 
 /// Uploaded media stored in the database when no S3-compatible bucket is configured.
@@ -542,6 +550,7 @@ model ProductVariant {
   inventory  InventoryItem[]
 
   @@index([productId])
+  @@index([productId, active, sortOrder])
 }
 
 model SupplierOffer {
@@ -1019,6 +1028,7 @@ model CampaignProduct {
 
   @@unique([campaignId, productId])
   @@index([campaignId])
+  @@index([campaignId, sortOrder])
 }
 
 model Bundle {
@@ -1076,6 +1086,7 @@ model Review {
   user             User?        @relation(fields: [userId], references: [id], onDelete: SetNull)
 
   @@index([productId, status])
+  @@index([productId, status, createdAt])
 }
 
 model WishlistItem {

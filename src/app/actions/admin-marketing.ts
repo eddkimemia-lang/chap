@@ -7,6 +7,7 @@ import { db } from "@/lib/db";
 import { hashPassword, requireRole, STAFF_ROLES, type SessionUser } from "@/lib/auth";
 import { logAudit } from "@/lib/audit";
 import { getSettings, updateSettings, type StoreSettings } from "@/lib/settings";
+import { invalidateTtl } from "@/lib/ttl-cache";
 import { formatKES } from "@/lib/money";
 import { countWords, isRichHtml, markdownToHtml, sanitizeKeywordList, sanitizeRichHtml } from "@/lib/rich-text";
 import { slugify, randomCode, normalizeKenyanPhone } from "@/lib/utils";
@@ -61,6 +62,9 @@ const dateOrNull = (fd: FormData, k: string) => {
 function touch() {
   revalidatePath("/admin", "layout");
   revalidatePath("/", "layout");
+  // Drop TTL-cached storefront deals/facets/content so admin edits show immediately.
+  invalidateTtl("catalog:");
+  invalidateTtl("content:");
 }
 
 // ─── Coupons ─────────────────────────────────────────────────────────────────

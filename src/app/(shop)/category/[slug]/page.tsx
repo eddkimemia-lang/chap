@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { cache } from "react";
 import { ChevronRight, Home } from "lucide-react";
 import { db } from "@/lib/db";
+import { cachedTtl } from "@/lib/ttl-cache";
 import { getBrandFacets, getNavCategories, listProducts } from "@/modules/catalog/queries";
 import { parseListingParams, type RawSearchParams } from "@/modules/catalog/params";
 import { CatalogView } from "@/components/shop/CatalogView";
@@ -15,15 +16,20 @@ type Props = {
   searchParams: Promise<RawSearchParams>;
 };
 
-/** Shared between generateMetadata() and the page so the category row is fetched once per request. */
+/**
+ * Shared between generateMetadata() and the page, and cached for 30s across requests (category
+ * copy/children change only in the admin portal). Saves one query on every category page view.
+ */
 const getCategoryPageData = cache(async (slug: string) => {
-  return db.category.findUnique({
-    where: { slug },
-    include: {
-      parent: { select: { name: true, slug: true } },
-      children: { where: { active: true }, orderBy: { sortOrder: "asc" }, select: { id: true, name: true, slug: true, imageUrl: true } },
-    },
-  });
+  return cachedTtl(`catalog:category-page:${slug}`, 30_000, () =>
+    db.category.findUnique({
+      where: { slug },
+      include: {
+        parent: { select: { name: true, slug: true } },
+        children: { where: { active: true }, orderBy: { sortOrder: "asc" }, select: { id: true, name: true, slug: true, imageUrl: true } },
+      },
+    }),
+  );
 });
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {

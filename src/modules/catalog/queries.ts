@@ -3,19 +3,39 @@ import { cache } from "react";
 import { Prisma, type ProductStatus } from "@prisma/client";
 import { db } from "@/lib/db";
 import { discountPct } from "@/lib/money";
+import { cachedTtl } from "@/lib/ttl-cache";
 import { pageSlice, pickRotated, seededShuffle } from "./rotation";
 import { getListingRotation, getRotationContext } from "./rotation-server";
 
 // ─── Public card shape (never contains cost / supplier pricing) ──────────────
 
-export const cardInclude = {
+/**
+ * Narrow projection for product cards. Using `include` here made Prisma fetch EVERY Product
+ * column (long description, specs, SEO copy, private cost, …) for each card in every rail and
+ * listing; selecting only the fields the card actually renders cuts row width and JSON/parse CPU
+ * dramatically with zero UI change.
+ */
+export const cardSelect = {
+  id: true,
+  name: true,
+  slug: true,
+  status: true,
+  priceCents: true,
+  compareAtCents: true,
+  ratingAvg: true,
+  ratingCount: true,
+  salesCount: true,
+  viewCount: true,
+  wishlistCount: true,
+  stock: true,
+  condition: true,
   images: { orderBy: { sortOrder: "asc" as const }, take: 1, select: { url: true, alt: true } },
   category: { select: { name: true, slug: true } },
   brand: { select: { name: true } },
   variants: { where: { active: true }, select: { id: true }, take: 1 },
-} satisfies Prisma.ProductInclude;
+} satisfies Prisma.ProductSelect;
 
-export type ProductWithCard = Prisma.ProductGetPayload<{ include: typeof cardInclude }>;
+export type ProductWithCard = Prisma.ProductGetPayload<{ select: typeof cardSelect }>;
 
 export type ProductCard = {
   id: string;
@@ -45,11 +65,9 @@ export type DealInfo = { dealPriceCents: number; endsAt: number; campaignSlug: s
 
 const PLACEHOLDER = "/products/placeholder.svg";
 
-/**
- * Map of productId → best active deal across running campaigns.
- * Cached per request: the homepage calls 8 catalogue sections that all need the same deal map.
- */
-export const getActiveDealMap = cache(async (): Promise<Map<string, DealInfo>> => {
+const DEAL_MAP_TTL_MS = 20_000;
+
+async function loadActiveDealMap(): Promise<Map<string, DealInfo>> {
   const now = new Date();
   const rows = await db.campaignProduct.findMany({
     where: { campaign: { active: true, startsAt: { lte: now }, endsAt: { gte: now } } },
@@ -73,6 +91,15 @@ export const getActiveDealMap = cache(async (): Promise<Map<string, DealInfo>> =
     }
   }
   return map;
+}
+
+/**
+ * Map of productId → best active deal across running campaigns.
+ * Cached for 20s across requests (shared by every catalogue section) and de-duplicated per
+ * request. Admin campaign mutations call `invalidateTtl("catalog:")` for an instant refresh.
+ */
+export const getActiveDealMap = cache(async (): Promise<Map<string, DealInfo>> => {
+  return cachedTtl("catalog:deal-map", DEAL_MAP_TTL_MS, loadActiveDealMap);
 });
 
 export function toCard(p: ProductWithCard, deals: Map<string, DealInfo>): ProductCard {
@@ -145,7 +172,7 @@ async function cardsForOrderedIds(ids: string[], deals: Map<string, DealInfo>): 
   if (ids.length === 0) return [];
   const rows = await db.product.findMany({
     where: { id: { in: ids }, status: "ACTIVE" },
-    include: cardInclude,
+    select: cardSelect,
     relationLoadStrategy: "join",
   });
   const byId = new Map(rows.map((r) => [r.id, r]));
@@ -165,15 +192,18 @@ const SORTS: Record<string, Prisma.ProductOrderByWithRelationInput[]> = {
 };
 
 /**
- * Active category tree, cached per request. Header, footer, listing filters, category pages
- * and homepage rails all resolve categories from this single query instead of querying repeatedly.
+ * Active category tree: cached for 30s across requests and de-duplicated per request. Header,
+ * footer, listing filters, category pages and homepage rails all share this one result instead
+ * of re-querying the categories table on every page view.
  */
 const getCategoryTree = cache(async () => {
-  return db.category.findMany({
-    where: { active: true },
-    orderBy: [{ sortOrder: "asc" }, { name: "asc" }],
-    select: { id: true, name: true, slug: true, parentId: true, icon: true, imageUrl: true },
-  });
+  return cachedTtl("catalog:category-tree", 30_000, () =>
+    db.category.findMany({
+      where: { active: true },
+      orderBy: [{ sortOrder: "asc" }, { name: "asc" }],
+      select: { id: true, name: true, slug: true, parentId: true, icon: true, imageUrl: true },
+    }),
+  );
 });
 
 const resolveCategoryIds = cache(async (slug?: string): Promise<string[] | null> => {
@@ -350,10 +380,10 @@ export async function listProducts(params: ListingParams): Promise<ListingResult
   }
 
   if (rotation) {
-    const [total, candidates] = await Promise.all([
-      knownTotal !== null ? Promise.resolve(knownTotal) : db.product.count({ where }),
-      db.product.findMany({ where, select: { id: true }, orderBy: { id: "asc" }, take: 5000 }),
-    ]);
+    const CANDIDATE_CAP = 5000;
+    const candidates = await db.product.findMany({ where, select: { id: true }, orderBy: { id: "asc" }, take: CANDIDATE_CAP });
+    // One scan serves both the pool and the total; only fall back to COUNT when the cap is hit.
+    const total = candidates.length < CANDIDATE_CAP ? candidates.length : await db.product.count({ where });
     // Same seed → same order across pages; new visitor or refresh → new order.
     const orderedIds = seededShuffle(candidates.map((c) => c.id), rotation.seed);
     const items = await cardsForOrderedIds(pageSlice(orderedIds, page, perPage), deals);
@@ -372,7 +402,7 @@ export async function listProducts(params: ListingParams): Promise<ListingResult
     knownTotal !== null ? Promise.resolve(knownTotal) : db.product.count({ where }),
     db.product.findMany({
       where,
-      include: cardInclude,
+      select: cardSelect,
       relationLoadStrategy: "join",
       orderBy: SORTS[sort] ?? SORTS.recommended,
       skip: (page - 1) * perPage,
@@ -408,14 +438,17 @@ export const getNavCategories = cache(async () => {
 
 export async function getBrandFacets(categorySlug?: string) {
   const categoryIds = await resolveCategoryIds(categorySlug);
-  const brands = await db.brand.findMany({
-    where: {
-      products: { some: { status: "ACTIVE", ...(categoryIds ? { categoryId: { in: categoryIds } } : {}) } },
-    },
-    orderBy: { name: "asc" },
-    relationLoadStrategy: "join",
-    select: { name: true, slug: true, _count: { select: { products: { where: { status: "ACTIVE" } } } } },
-  });
+  // Brand lists/counts rarely change → cache per category for 30s (invalidated on catalog edits).
+  const brands = await cachedTtl(`catalog:brand-facets:${categorySlug ?? "all"}`, 30_000, () =>
+    db.brand.findMany({
+      where: {
+        products: { some: { status: "ACTIVE", ...(categoryIds ? { categoryId: { in: categoryIds } } : {}) } },
+      },
+      orderBy: { name: "asc" },
+      relationLoadStrategy: "join",
+      select: { name: true, slug: true, _count: { select: { products: { where: { status: "ACTIVE" } } } } },
+    }),
+  );
   return brands.map((b) => ({ name: b.name, slug: b.slug, count: b._count.products }));
 }
 
@@ -423,22 +456,25 @@ export async function getBrandFacets(categorySlug?: string) {
 
 export async function getDealProducts(limit = 12): Promise<{ items: ProductCard[]; campaign: { name: string; slug: string; headline: string; endsAt: number } | null }> {
   const now = new Date();
-  const ctx = await getRotationContext();
   const campaign = await db.campaign.findFirst({
     where: { active: true, startsAt: { lte: now }, endsAt: { gte: now } },
     orderBy: [{ homepagePriority: "desc" }, { endsAt: "asc" }],
     relationLoadStrategy: "join",
-    include: {
+    select: {
+      name: true,
+      slug: true,
+      headline: true,
+      endsAt: true,
       products: {
         orderBy: [{ sortOrder: "asc" }, { productId: "asc" }],
         // Wider pool than the visible rail so the deal selection rotates per visitor/refresh.
-        take: Math.max(limit * 4, 40),
-        include: { product: { include: cardInclude } },
+        take: Math.max(limit * 3, 30),
+        select: { dealPriceCents: true, product: { select: cardSelect } },
       },
     },
   });
   if (!campaign || campaign.products.length === 0) return { items: [], campaign: null };
-  const deals = await getActiveDealMap();
+  const [deals, ctx] = await Promise.all([getActiveDealMap(), getRotationContext()]);
   const cards = campaign.products
     .filter((cp) => cp.product.status === "ACTIVE")
     .map((cp) => {
@@ -468,97 +504,108 @@ export async function getDealProducts(limit = 12): Promise<{ items: ProductCard[
   };
 }
 
+/**
+ * Homepage rails: each rail is a single joined query over a bounded candidate pool (40 rows by
+ * default), shuffled in memory with the per-visitor/refresh seed and cut to `limit`. One DB
+ * round-trip per rail; bounded rows keep DB work and Prisma/JS CPU small on every render.
+ */
 export async function getTrendingProducts(limit = 8): Promise<ProductCard[]> {
-  const ctx = await getRotationContext();
-  // Score on a tiny projection first, then hydrate full cards only for the rotated winners.
-  const candidates = await db.product.findMany({
-    where: { status: "ACTIVE" },
-    orderBy: [{ salesCount: "desc" }, { id: "asc" }],
-    take: 200,
-    select: { id: true, salesCount: true, viewCount: true, wishlistCount: true, ratingAvg: true },
-  });
-  const score = (p: (typeof candidates)[number]) => p.salesCount * 5 + p.viewCount * 0.05 + p.wishlistCount * 2 + p.ratingAvg * 3;
-  const ranked = [...candidates].sort((a, b) => score(b) - score(a)).map((p) => p.id);
-  // Rotate within the strongest pool (up to 80 products) so each refresh/customer gets new picks.
-  const poolSize = Math.min(ranked.length, Math.max(limit * 8, 60));
-  const ids = pickRotated(ranked.slice(0, poolSize), limit, ctx.seedFor("home:trending"));
-  if (ids.length === 0) return [];
-  const deals = await getActiveDealMap();
-  return cardsForOrderedIds(ids, deals);
+  const [rows, deals, ctx] = await Promise.all([
+    db.product.findMany({
+      where: { status: "ACTIVE" },
+      orderBy: [{ salesCount: "desc" }, { id: "asc" }],
+      take: Math.max(limit * 4, 40),
+      select: cardSelect,
+      relationLoadStrategy: "join",
+    }),
+    getActiveDealMap(),
+    getRotationContext(),
+  ]);
+  if (rows.length === 0) return [];
+  // Rank the pool by engagement score, then rotate which of the strongest products are shown.
+  const score = (p: ProductWithCard) => p.salesCount * 5 + p.viewCount * 0.05 + p.wishlistCount * 2 + p.ratingAvg * 3;
+  const ranked = [...rows].sort((a, b) => score(b) - score(a));
+  return pickRotated(ranked, limit, ctx.seedFor("home:trending")).map((p) => toCard(p, deals));
 }
 
 export async function getBestSellers(limit = 8): Promise<ProductCard[]> {
-  const ctx = await getRotationContext();
-  const pool = await db.product.findMany({
-    where: { status: "ACTIVE", salesCount: { gt: 0 } },
-    orderBy: [{ salesCount: "desc" }, { id: "asc" }],
-    take: Math.max(limit * 6, 48),
-    select: { id: true },
-  });
-  const ids = pickRotated(pool.map((p) => p.id), limit, ctx.seedFor("home:best-sellers"));
-  const deals = await getActiveDealMap();
-  return cardsForOrderedIds(ids, deals);
+  const [rows, deals, ctx] = await Promise.all([
+    db.product.findMany({
+      where: { status: "ACTIVE", salesCount: { gt: 0 } },
+      orderBy: [{ salesCount: "desc" }, { id: "asc" }],
+      take: Math.max(limit * 4, 40),
+      select: cardSelect,
+      relationLoadStrategy: "join",
+    }),
+    getActiveDealMap(),
+    getRotationContext(),
+  ]);
+  return pickRotated(rows, limit, ctx.seedFor("home:best-sellers")).map((p) => toCard(p, deals));
 }
 
 export async function getNewArrivals(limit = 8): Promise<ProductCard[]> {
-  const ctx = await getRotationContext();
-  const pool = await db.product.findMany({
-    where: { status: "ACTIVE" },
-    orderBy: [{ createdAt: "desc" }, { id: "asc" }],
-    take: Math.max(limit * 8, 60),
-    select: { id: true },
-  });
-  const ids = pickRotated(pool.map((p) => p.id), limit, ctx.seedFor("home:new-arrivals"));
-  const deals = await getActiveDealMap();
-  return cardsForOrderedIds(ids, deals);
+  const [rows, deals, ctx] = await Promise.all([
+    db.product.findMany({
+      where: { status: "ACTIVE" },
+      orderBy: [{ createdAt: "desc" }, { id: "asc" }],
+      take: Math.max(limit * 4, 30),
+      select: cardSelect,
+      relationLoadStrategy: "join",
+    }),
+    getActiveDealMap(),
+    getRotationContext(),
+  ]);
+  return pickRotated(rows, limit, ctx.seedFor("home:new-arrivals")).map((p) => toCard(p, deals));
 }
 
 export async function getProductsByCategorySlug(categorySlug: string, limit = 8, sort: "best" | "new" | "price" = "best"): Promise<ProductCard[]> {
   const categoryIds = await resolveCategoryIds(categorySlug);
   if (!categoryIds || categoryIds.length === 0) return [];
-  const ctx = await getRotationContext();
-  const pool = await db.product.findMany({
-    where: { status: "ACTIVE", categoryId: { in: categoryIds } },
-    orderBy:
-      sort === "new"
-        ? [{ createdAt: "desc" }, { id: "asc" }]
-        : sort === "price"
-          ? [{ priceCents: "asc" }, { id: "asc" }]
-          : [{ salesCount: "desc" }, { featured: "desc" }, { id: "asc" }],
-    take: Math.max(limit * 8, 60),
-    select: { id: true },
-  });
-  const ids = pickRotated(pool.map((p) => p.id), limit, ctx.seedFor(`category:${categorySlug}:${sort}`));
-  const deals = await getActiveDealMap();
-  return cardsForOrderedIds(ids, deals);
+  const [rows, deals, ctx] = await Promise.all([
+    db.product.findMany({
+      where: { status: "ACTIVE", categoryId: { in: categoryIds } },
+      orderBy:
+        sort === "new"
+          ? [{ createdAt: "desc" }, { id: "asc" }]
+          : sort === "price"
+            ? [{ priceCents: "asc" }, { id: "asc" }]
+            : [{ salesCount: "desc" }, { featured: "desc" }, { id: "asc" }],
+      take: Math.max(limit * 4, 40),
+      select: cardSelect,
+      relationLoadStrategy: "join",
+    }),
+    getActiveDealMap(),
+    getRotationContext(),
+  ]);
+  return pickRotated(rows, limit, ctx.seedFor(`category:${categorySlug}:${sort}`)).map((p) => toCard(p, deals));
 }
 
 export async function getProductsByCategorySlugs(slugs: string[], limit = 8, sort: "best" | "new" = "best"): Promise<ProductCard[]> {
-  // Resolve from the per-request cached category tree instead of querying categories again for each homepage rail.
+  // Resolve from the cached category tree instead of querying categories again for each homepage rail.
   const all = await getCategoryTree();
   const wanted = new Set(slugs);
   const selected = all.filter((c) => wanted.has(c.slug));
   const categoryIds = [...new Set(selected.flatMap((c) => [c.id, ...all.filter((ch) => ch.parentId === c.id).map((ch) => ch.id)]))];
   if (categoryIds.length === 0) return [];
-  const ctx = await getRotationContext();
-  const [pool, deals] = await Promise.all([
+  const [rows, deals, ctx] = await Promise.all([
     db.product.findMany({
       where: { status: "ACTIVE", categoryId: { in: categoryIds } },
       orderBy:
         sort === "new"
           ? [{ createdAt: "desc" }, { id: "asc" }]
           : [{ salesCount: "desc" }, { featured: "desc" }, { ratingAvg: "desc" }, { id: "asc" }],
-      take: Math.max(limit * 8, 60),
-      select: { id: true },
+      take: Math.max(limit * 4, 40),
+      select: cardSelect,
+      relationLoadStrategy: "join",
     }),
     getActiveDealMap(),
+    getRotationContext(),
   ]);
-  const ids = pickRotated(
-    pool.map((p) => p.id),
+  return pickRotated(
+    rows,
     limit,
     ctx.seedFor(`categories:${[...slugs].sort().join(",")}:${sort}`),
-  );
-  return cardsForOrderedIds(ids, deals);
+  ).map((p) => toCard(p, deals));
 }
 
 /** Personalised recommendations: based on recent views/orders, else best sellers. */
@@ -593,8 +640,8 @@ export async function getRecommendedProducts(userId: string | null, recentProduc
     const pool = await db.product.findMany({
       where: { status: "ACTIVE", categoryId: { in: [...new Set(categoryIds)] }, id: { notIn: seedIds.slice(0, 20) } },
       orderBy: [{ ratingAvg: "desc" }, { salesCount: "desc" }, { id: "asc" }],
-      take: Math.max(limit * 6, 60),
-      include: cardInclude,
+      take: Math.max(limit * 4, 40),
+      select: cardSelect,
       relationLoadStrategy: "join",
     });
     // Keep the category affinity from the customer's views/orders, rotate which items are shown.
@@ -605,8 +652,8 @@ export async function getRecommendedProducts(userId: string | null, recentProduc
   const fallback = await db.product.findMany({
     where: { status: "ACTIVE", ...(seedIds.length ? { id: { notIn: seedIds.slice(0, 20) } } : {}) },
     orderBy: [{ featured: "desc" }, { ratingAvg: "desc" }, { salesCount: "desc" }, { id: "asc" }],
-    take: Math.max(limit * 8, 80),
-    include: cardInclude,
+    take: Math.max(limit * 4, 40),
+    select: cardSelect,
     relationLoadStrategy: "join",
   });
   return pickRotated(fallback, limit, ctx.seedFor("recommended:fallback")).map((p) => toCard(p, deals));
@@ -614,7 +661,7 @@ export async function getRecommendedProducts(userId: string | null, recentProduc
 
 export async function getProductsByIds(ids: string[]): Promise<ProductCard[]> {
   if (ids.length === 0) return [];
-  const rows = await db.product.findMany({ where: { id: { in: ids }, status: "ACTIVE" }, include: cardInclude, relationLoadStrategy: "join" });
+  const rows = await db.product.findMany({ where: { id: { in: ids }, status: "ACTIVE" }, select: cardSelect, relationLoadStrategy: "join" });
   const deals = await getActiveDealMap();
   const byId = new Map(rows.map((r) => [r.id, r]));
   return ids.map((id) => byId.get(id)).filter(Boolean).map((p) => toCard(p!, deals));
@@ -631,7 +678,7 @@ export const getCampaignBySlug = cache(async (slug: string) => {
       include: {
         products: {
           orderBy: { sortOrder: "asc" },
-          include: { product: { include: cardInclude } },
+          select: { dealPriceCents: true, product: { select: cardSelect } },
         },
       },
     }),
@@ -659,13 +706,16 @@ export const getCampaignBySlug = cache(async (slug: string) => {
 });
 
 export async function getRunningCampaigns(limit = 6) {
-  const now = new Date();
-  return db.campaign.findMany({
-    where: { active: true, endsAt: { gte: now } },
-    orderBy: [{ homepagePriority: "desc" }, { endsAt: "asc" }],
-    take: limit,
-    relationLoadStrategy: "join",
-    select: { id: true, name: true, slug: true, headline: true, subheading: true, type: true, bannerUrl: true, startsAt: true, endsAt: true, _count: { select: { products: true } } },
+  // Campaign banners/headlines change only from the admin portal → 30s TTL per limit.
+  return cachedTtl(`catalog:running-campaigns:${limit}`, 30_000, () => {
+    const now = new Date();
+    return db.campaign.findMany({
+      where: { active: true, endsAt: { gte: now } },
+      orderBy: [{ homepagePriority: "desc" }, { endsAt: "asc" }],
+      take: limit,
+      relationLoadStrategy: "join",
+      select: { id: true, name: true, slug: true, headline: true, subheading: true, type: true, bannerUrl: true, startsAt: true, endsAt: true, _count: { select: { products: true } } },
+    });
   });
 }
 
@@ -688,7 +738,7 @@ export const getProductDetail = cache(async (slug: string) => {
         category: { select: { id: true, name: true, slug: true, parent: { select: { name: true, slug: true } } } },
         brand: { select: { name: true, slug: true } },
         reviews: { where: { status: "APPROVED" }, orderBy: { createdAt: "desc" }, take: 10 },
-        associationsOut: { include: { associated: { include: cardInclude } } },
+        associationsOut: { select: { type: true, associated: { select: cardSelect } } },
         supplier: { select: { businessName: true, status: true, verifiedAt: true } },
         campaignProducts: {
           where: { campaign: { active: true, startsAt: { lte: now }, endsAt: { gte: now } } },
@@ -709,42 +759,34 @@ export const getProductDetail = cache(async (slug: string) => {
   const fbtExplicit = product.associationsOut.filter((a) => a.type === "FBT" || a.type === "ADDON");
   const relatedExplicit = product.associationsOut.filter((a) => a.type === "RELATED");
 
-  const [bundles, fbtExtra, relatedExtra, ratingGroups] = await Promise.all([
+  // One same-category pool feeds both "Frequently bought together" and "Related products"
+  // (previously two near-identical queries); each rail then applies its own rotation seed.
+  const needsPool = fbtExplicit.length < 3 || relatedExplicit.length < 4;
+  const explicitIds = [
+    product.id,
+    ...fbtExplicit.map((a) => a.associated.id),
+    ...relatedExplicit.map((a) => a.associated.id),
+  ];
+  const [bundles, sameCategoryPool, ratingGroups] = await Promise.all([
     db.bundle.findMany({
       where: { active: true, items: { some: { productId: product.id } } },
-      include: { items: { orderBy: { sortOrder: "asc" }, include: { product: { include: cardInclude } } } },
+      include: { items: { orderBy: { sortOrder: "asc" }, include: { product: { select: cardSelect } } } },
       relationLoadStrategy: "join",
       take: 3,
     }),
-    fbtExplicit.length < 3
+    needsPool
       ? db.product.findMany({
           where: {
             status: "ACTIVE",
             categoryId: product.categoryId,
-            id: { notIn: [product.id, ...fbtExplicit.map((a) => a.associated.id)] },
-            priceCents: { lte: Math.max(product.priceCents * 2, 500_000) },
+            id: { notIn: explicitIds },
           },
           orderBy: [{ salesCount: "desc" }, { id: "asc" }],
-          // Wider pool than needed so the "frequently bought together" picks rotate per visitor/refresh.
-          take: Math.max((4 - fbtExplicit.length) * 4, 16),
-          include: cardInclude,
+          take: 24,
+          select: cardSelect,
           relationLoadStrategy: "join",
         })
-      : Promise.resolve([]),
-    relatedExplicit.length < 4
-      ? db.product.findMany({
-          where: {
-            status: "ACTIVE",
-            categoryId: product.categoryId,
-            id: { notIn: [product.id, ...relatedExplicit.map((a) => a.associated.id)] },
-          },
-          orderBy: [{ salesCount: "desc" }, { id: "asc" }],
-          // Wider pool; items already used in FBT are filtered out after the seeded shuffle.
-          take: 32,
-          include: cardInclude,
-          relationLoadStrategy: "join",
-        })
-      : Promise.resolve([]),
+      : Promise.resolve([] as ProductWithCard[]),
     db.review.groupBy({
       by: ["rating"],
       where: { productId: product.id, status: "APPROVED" },
@@ -752,9 +794,14 @@ export const getProductDetail = cache(async (slug: string) => {
     }),
   ]);
 
+  const fbtPool =
+    fbtExplicit.length < 3
+      ? sameCategoryPool.filter((p) => p.priceCents <= Math.max(product.priceCents * 2, 500_000))
+      : [];
+
   let fbt: ProductCard[] = fbtExplicit.map((a) => toCard(a.associated, deals));
-  if (fbtExtra.length > 0) {
-    const picked = pickRotated(fbtExtra, 4 - fbtExplicit.length, ctx.seedFor(`fbt:${product.id}`));
+  if (fbtPool.length > 0) {
+    const picked = pickRotated(fbtPool, 4 - fbtExplicit.length, ctx.seedFor(`fbt:${product.id}`));
     fbt = [...fbt, ...picked.map((p) => toCard(p, deals))];
   }
 
@@ -762,7 +809,7 @@ export const getProductDetail = cache(async (slug: string) => {
   if (related.length < 4) {
     const fbtIds = new Set(fbt.map((p) => p.id));
     const relatedIds = new Set(related.map((p) => p.id));
-    const extras = seededShuffle(relatedExtra, ctx.seedFor(`related:${product.id}`))
+    const extras = seededShuffle(sameCategoryPool, ctx.seedFor(`related:${product.id}`))
       .filter((p) => !fbtIds.has(p.id) && !relatedIds.has(p.id))
       .slice(0, 8 - related.length)
       .map((p) => toCard(p, deals));

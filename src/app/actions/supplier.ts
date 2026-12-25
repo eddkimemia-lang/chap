@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 import { db } from "@/lib/db";
 import { requireRole } from "@/lib/auth";
 import { logAudit } from "@/lib/audit";
+import { invalidateTtl } from "@/lib/ttl-cache";
 import type { ActionState } from "@/lib/form";
 import {
   submitSupplierProduct,
@@ -90,6 +91,7 @@ function revalidateSupplier() {
   revalidatePath("/admin", "layout");
   revalidatePath("/products");
   revalidatePath("/");
+  invalidateTtl("catalog:");
 }
 
 // ─── Product submission & editing ────────────────────────────────────────────

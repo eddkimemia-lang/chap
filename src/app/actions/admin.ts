@@ -7,6 +7,7 @@ import { db } from "@/lib/db";
 import { requireRole, STAFF_ROLES, type SessionUser } from "@/lib/auth";
 import { logAudit } from "@/lib/audit";
 import { getSettings } from "@/lib/settings";
+import { invalidateTtl } from "@/lib/ttl-cache";
 import { formatKES } from "@/lib/money";
 import { slugify, randomCode } from "@/lib/utils";
 import { notify } from "@/lib/notify";
@@ -79,6 +80,8 @@ const dateOrNull = (fd: FormData, k: string) => {
 
 function touch() {
   revalidatePath("/admin", "layout");
+  // Product edits can change storefront caches (brand facets, deal map, category pages).
+  invalidateTtl("catalog:");
 }
 
 async function pricingFor(

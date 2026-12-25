@@ -6,6 +6,7 @@ import { db } from "@/lib/db";
 import { requireRole, type SessionUser } from "@/lib/auth";
 import { logAudit } from "@/lib/audit";
 import { getSettings } from "@/lib/settings";
+import { invalidateTtl } from "@/lib/ttl-cache";
 import { formatKES } from "@/lib/money";
 import { slugify, randomCode } from "@/lib/utils";
 import type { ActionState } from "@/lib/form";
@@ -50,6 +51,8 @@ const kesToCents = (fd: FormData, k: string) => {
 function touch() {
   revalidatePath("/admin", "layout");
   revalidatePath("/", "layout");
+  // Drop TTL-cached storefront categories/deals/facets so edits show immediately.
+  invalidateTtl("catalog:");
 }
 
 function parseOptions(raw: string): { name: string; value: string }[] {

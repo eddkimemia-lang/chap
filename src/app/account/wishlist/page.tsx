@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Heart } from "lucide-react";
 import { requireUser } from "@/lib/auth";
 import { db } from "@/lib/db";
-import { cardInclude, getActiveDealMap, toCard, type ProductCard as ProductCardData } from "@/modules/catalog/queries";
+import { cardSelect, getActiveDealMap, toCard, type ProductCard as ProductCardData } from "@/modules/catalog/queries";
 import { ProductCard } from "@/components/shop/ProductCard";
 import { WishlistRemoveButton } from "@/components/account/AccountForms";
 import { buttonClasses } from "@/components/ui/Button";
@@ -13,7 +13,7 @@ export default async function AccountWishlistPage() {
     db.wishlistItem.findMany({
       where: { userId: user.id },
       orderBy: { createdAt: "desc" },
-      include: { product: { include: cardInclude } },
+      select: { id: true, product: { select: cardSelect } },
     }),
     getActiveDealMap(),
   ]);
