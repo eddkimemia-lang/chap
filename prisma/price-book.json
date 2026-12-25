@@ -1,0 +1,2852 @@
+{
+ "generatedAt": "2026-12-25T09:08:24.224Z",
+ "currency": "KES",
+ "note": "Competitive cash prices benchmarked against live Kenyan retailer prices (Dec 2026). Applied to products & variants by slug/name in scripts/sync-lmm-catalog.mjs, the LMM importer and the seed.",
+ "products": [
+  {
+   "slug": "tecno-camon-30",
+   "sku": "CHAP-KKFCUD",
+   "kind": "SEED",
+   "sourceId": null,
+   "name": "Tecno Camon 30 256GB/8GB",
+   "category": "smartphones",
+   "priceCents": 2349900,
+   "compareAtCents": 2750000,
+   "costCents": 2020900,
+   "variants": []
+  },
+  {
+   "slug": "iphone-16-pro-max",
+   "sku": "LMM-21288",
+   "kind": "LMM",
+   "sourceId": 21288,
+   "name": "iPhone 16 Pro Max (48MP Triple Camera, Apple A18 Pro Chip – Brand New)",
+   "category": "smartphones",
+   "priceCents": 13899900,
+   "compareAtCents": 15000000,
+   "costCents": 11953900,
+   "variants": [
+    {
+     "name": "256GB",
+     "priceCents": 13899900,
+     "compareAtCents": 15000000,
+     "costCents": 11953900
+    },
+    {
+     "name": "512GB",
+     "priceCents": 15699900,
+     "compareAtCents": 16900000,
+     "costCents": 13501900
+    },
+    {
+     "name": "1TB",
+     "priceCents": 17399900,
+     "compareAtCents": 18800000,
+     "costCents": 14963900
+    }
+   ]
+  },
+  {
+   "slug": "anker-powercore-10000",
+   "sku": "CHAP-65CF5R",
+   "kind": "SEED",
+   "sourceId": null,
+   "name": "Anker PowerCore 10,000mAh Power Bank",
+   "category": "phone-accessories",
+   "priceCents": 419900,
+   "compareAtCents": 500000,
+   "costCents": 344300,
+   "variants": []
+  },
+  {
+   "slug": "lenovo-ideapad-slim-3-ryzen-5",
+   "sku": "CHAP-4LRTRJ",
+   "kind": "SEED",
+   "sourceId": null,
+   "name": "Lenovo IdeaPad Slim 3 Ryzen 5 7520U",
+   "category": "laptops",
+   "priceCents": 5399900,
+   "compareAtCents": 6300000,
+   "costCents": 4643900,
+   "variants": []
+  },
+  {
+   "slug": "dell-inspiron-15-i7-13th-gen",
+   "sku": "CHAP-LG9ME8",
+   "kind": "SEED",
+   "sourceId": null,
+   "name": "Dell Inspiron 15 Core i7-1355U 16GB/512GB",
+   "category": "laptops",
+   "priceCents": 9299900,
+   "compareAtCents": 11200000,
+   "costCents": 7997900,
+   "variants": []
+  },
+  {
+   "slug": "hp-pavilion-15-i5-12th-gen",
+   "sku": "CHAP-UKYZGV",
+   "kind": "SEED",
+   "sourceId": null,
+   "name": "HP Pavilion 15 Core i5-1235U",
+   "category": "laptops",
+   "priceCents": 5799900,
+   "compareAtCents": 6800000,
+   "costCents": 4987900,
+   "variants": [
+    {
+     "name": "Core i5 · 8GB RAM / 512GB SSD",
+     "priceCents": 5799900,
+     "compareAtCents": 6800000,
+     "costCents": 4987900
+    },
+    {
+     "name": "Core i5 · 16GB RAM / 512GB SSD",
+     "priceCents": 6499900,
+     "compareAtCents": 7600000,
+     "costCents": 5589900
+    },
+    {
+     "name": "Core i7 · 16GB RAM / 1TB SSD",
+     "priceCents": 8099900,
+     "compareAtCents": 9500000,
+     "costCents": 6965900
+    }
+   ]
+  },
+  {
+   "slug": "hp-laserjet-m141w-printer",
+   "sku": "CHAP-DU7V6T",
+   "kind": "SEED",
+   "sourceId": null,
+   "name": "HP LaserJet M141w Wireless Printer",
+   "category": "printers",
+   "priceCents": 1949900,
+   "compareAtCents": 2300000,
+   "costCents": 1657400,
+   "variants": []
+  },
+  {
+   "slug": "anker-usb-c-hub-7-in-1",
+   "sku": "CHAP-EJ6CPR",
+   "kind": "SEED",
+   "sourceId": null,
+   "name": "Anker 7-in-1 USB-C Hub with HDMI",
+   "category": "computer-accessories",
+   "priceCents": 579900,
+   "compareAtCents": 700000,
+   "costCents": 475500,
+   "variants": []
+  },
+  {
+   "slug": "hisense-43a6k-4k-smart-tv",
+   "sku": "CHAP-GWRCL5",
+   "kind": "SEED",
+   "sourceId": null,
+   "name": "Hisense 43\" A6K 4K UHD Smart TV",
+   "category": "tvs",
+   "priceCents": 2599900,
+   "compareAtCents": 3000000,
+   "costCents": 2235900,
+   "variants": []
+  },
+  {
+   "slug": "lg-55ur7800-4k-smart-tv",
+   "sku": "CHAP-4PGSDR",
+   "kind": "SEED",
+   "sourceId": null,
+   "name": "LG 55\" UR7800 4K UHD Smart TV",
+   "category": "tvs",
+   "priceCents": 5199900,
+   "compareAtCents": 6000000,
+   "costCents": 4471900,
+   "variants": []
+  },
+  {
+   "slug": "sony-wh-ch720n-headphones",
+   "sku": "CHAP-WZ55P7",
+   "kind": "SEED",
+   "sourceId": null,
+   "name": "Sony WH-CH720N Wireless Noise-Cancelling Headphones",
+   "category": "audio",
+   "priceCents": 999900,
+   "compareAtCents": 1150000,
+   "costCents": 859900,
+   "variants": []
+  },
+  {
+   "slug": "apple-iphone-15-pro-max",
+   "sku": "LMM-21280",
+   "kind": "LMM",
+   "sourceId": 21280,
+   "name": "iPhone 15 Pro Max (48MP Triple Camera, A17 Pro Chip – Certified Renewed)",
+   "category": "smartphones",
+   "priceCents": 8049900,
+   "compareAtCents": 10100000,
+   "costCents": 6922900,
+   "variants": [
+    {
+     "name": "1TB",
+     "priceCents": 10699900,
+     "compareAtCents": 13500000,
+     "costCents": 9201900
+    },
+    {
+     "name": "512GB",
+     "priceCents": 9949900,
+     "compareAtCents": 12500000,
+     "costCents": 8556900
+    },
+    {
+     "name": "256GB",
+     "priceCents": 8049900,
+     "compareAtCents": 10100000,
+     "costCents": 6922900
+    }
+   ]
+  },
+  {
+   "slug": "anker-soundcore-life-q30",
+   "sku": "CHAP-JL3Z6E",
+   "kind": "SEED",
+   "sourceId": null,
+   "name": "Anker Soundcore Life Q30 Hybrid ANC Headphones",
+   "category": "audio",
+   "priceCents": 819900,
+   "compareAtCents": 980000,
+   "costCents": 705100,
+   "variants": []
+  },
+  {
+   "slug": "lg-190l-double-door-fridge",
+   "sku": "CHAP-V8D6LT",
+   "kind": "SEED",
+   "sourceId": null,
+   "name": "LG 190L Double-Door Fridge GL-S292RPZX",
+   "category": "fridges",
+   "priceCents": 4449900,
+   "compareAtCents": 5500000,
+   "costCents": 3782400,
+   "variants": []
+  },
+  {
+   "slug": "ramtons-6kg-twin-tub-washer",
+   "sku": "CHAP-QM9BWM",
+   "kind": "SEED",
+   "sourceId": null,
+   "name": "Ramtons 6kg Twin-Tub Washing Machine",
+   "category": "washing-machines",
+   "priceCents": 2299900,
+   "compareAtCents": 2700000,
+   "costCents": 1954900,
+   "variants": []
+  },
+  {
+   "slug": "bruhm-5-5l-air-fryer",
+   "sku": "CHAP-3LKYPK",
+   "kind": "SEED",
+   "sourceId": null,
+   "name": "Bruhm 5.5L Digital Air Fryer",
+   "category": "small-appliances",
+   "priceCents": 969900,
+   "compareAtCents": 1200000,
+   "costCents": 824400,
+   "variants": []
+  },
+  {
+   "slug": "mika-2l-blender",
+   "sku": "CHAP-VGEAEB",
+   "kind": "SEED",
+   "sourceId": null,
+   "name": "Mika 2L Glass Jar Blender with Grinder",
+   "category": "kettles-blenders",
+   "priceCents": 579900,
+   "compareAtCents": 720000,
+   "costCents": 481300,
+   "variants": []
+  },
+  {
+   "slug": "sunshine-7-piece-cookware-set",
+   "sku": "CHAP-QSTFFG",
+   "kind": "SEED",
+   "sourceId": null,
+   "name": "Sunshine 7-Piece Non-Stick Cookware Set",
+   "category": "cookware",
+   "priceCents": 769900,
+   "compareAtCents": 950000,
+   "costCents": 639000,
+   "variants": []
+  },
+  {
+   "slug": "tenda-2mp-wifi-security-camera",
+   "sku": "CHAP-KPC2JB",
+   "kind": "SEED",
+   "sourceId": null,
+   "name": "Tenda 2MP Wi-Fi Smart Security Camera",
+   "category": "security-cameras",
+   "priceCents": 379900,
+   "compareAtCents": 480000,
+   "costCents": 326700,
+   "variants": []
+  },
+  {
+   "slug": "eufy-2k-video-doorbell",
+   "sku": "CHAP-5BS64L",
+   "kind": "SEED",
+   "sourceId": null,
+   "name": "Eufy 2K Wi-Fi Video Doorbell",
+   "category": "security-cameras",
+   "priceCents": 1599900,
+   "compareAtCents": 1950000,
+   "costCents": 1375900,
+   "variants": []
+  },
+  {
+   "slug": "puma-rs-x-efekt",
+   "sku": "CHAP-S8H8BR",
+   "kind": "SEED",
+   "sourceId": null,
+   "name": "Puma RS-X Efekt Sneakers",
+   "category": "mens-sneakers",
+   "priceCents": 1049900,
+   "compareAtCents": 1300000,
+   "costCents": 829400,
+   "variants": []
+  },
+  {
+   "slug": "converse-chuck-70-low",
+   "sku": "CHAP-CUDFQ3",
+   "kind": "SEED",
+   "sourceId": null,
+   "name": "Converse Chuck 70 Low Top — Black",
+   "category": "womens-sneakers",
+   "priceCents": 869900,
+   "compareAtCents": 1050000,
+   "costCents": 687200,
+   "variants": [
+    {
+     "name": "EU 38",
+     "priceCents": 869900,
+     "compareAtCents": 1050000,
+     "costCents": 687200
+    },
+    {
+     "name": "EU 39",
+     "priceCents": 869900,
+     "compareAtCents": 1050000,
+     "costCents": 687200
+    },
+    {
+     "name": "EU 40",
+     "priceCents": 869900,
+     "compareAtCents": 1050000,
+     "costCents": 687200
+    },
+    {
+     "name": "EU 41",
+     "priceCents": 869900,
+     "compareAtCents": 1050000,
+     "costCents": 687200
+    },
+    {
+     "name": "EU 42",
+     "priceCents": 869900,
+     "compareAtCents": 1050000,
+     "costCents": 687200
+    }
+   ]
+  },
+  {
+   "slug": "nike-heritage-2-0-backpack",
+   "sku": "CHAP-C8UE3F",
+   "kind": "SEED",
+   "sourceId": null,
+   "name": "Nike Heritage 2.0 Backpack (25L)",
+   "category": "bags-backpacks",
+   "priceCents": 479900,
+   "compareAtCents": 600000,
+   "costCents": 369500,
+   "variants": []
+  },
+  {
+   "slug": "casio-vintage-digital-watch",
+   "sku": "CHAP-RUENZX",
+   "kind": "SEED",
+   "sourceId": null,
+   "name": "Casio Vintage Digital Watch A168WA",
+   "category": "watches-jewellery",
+   "priceCents": 399900,
+   "compareAtCents": 500000,
+   "costCents": 307900,
+   "variants": []
+  },
+  {
+   "slug": "itel-s26-ultra",
+   "sku": "LMM-20303",
+   "kind": "LMM",
+   "sourceId": 20303,
+   "name": "Itel S26 Ultra (256GB/8GB; 50MP Dual Camera; 6000mAh)",
+   "category": "smartphones",
+   "priceCents": 1799900,
+   "compareAtCents": 2000000,
+   "costCents": 1547900,
+   "variants": []
+  },
+  {
+   "slug": "zara-floral-maxi-dress",
+   "sku": "CHAP-WPWNEX",
+   "kind": "SEED",
+   "sourceId": null,
+   "name": "Zara Floral Print Maxi Dress",
+   "category": "womens-fashion",
+   "priceCents": 479900,
+   "compareAtCents": 650000,
+   "costCents": 369500,
+   "variants": []
+  },
+  {
+   "slug": "oxford-a4-notebooks-3-pack",
+   "sku": "CHAP-BTQVBL",
+   "kind": "SEED",
+   "sourceId": null,
+   "name": "Oxford Hardcover A4 Notebooks — Pack of 3",
+   "category": "stationery",
+   "priceCents": 109900,
+   "compareAtCents": 150000,
+   "costCents": 93400,
+   "variants": []
+  },
+  {
+   "slug": "canon-pixma-g3430-printer",
+   "sku": "CHAP-R5K274",
+   "kind": "SEED",
+   "sourceId": null,
+   "name": "Canon PIXMA G3430 All-in-One Ink Tank Printer",
+   "category": "printers",
+   "priceCents": 2599900,
+   "compareAtCents": 2900000,
+   "costCents": 2209900,
+   "variants": []
+  },
+  {
+   "slug": "dualsense-wireless-controller",
+   "sku": "CHAP-CWCLEG",
+   "kind": "SEED",
+   "sourceId": null,
+   "name": "Sony DualSense Wireless Controller — White",
+   "category": "gaming-accessories",
+   "priceCents": 869900,
+   "compareAtCents": 1000000,
+   "costCents": 713300,
+   "variants": []
+  },
+  {
+   "slug": "xbox-series-s-512gb",
+   "sku": "CHAP-JX59GD",
+   "kind": "SEED",
+   "sourceId": null,
+   "name": "Xbox Series S 512GB Console",
+   "category": "consoles",
+   "priceCents": 5299900,
+   "compareAtCents": 6200000,
+   "costCents": 4557900,
+   "variants": []
+  },
+  {
+   "slug": "cerave-moisturising-lotion-473ml",
+   "sku": "CHAP-WNB4G3",
+   "kind": "SEED",
+   "sourceId": null,
+   "name": "CeraVe Moisturising Lotion 473ml",
+   "category": "skincare-grooming",
+   "priceCents": 289900,
+   "compareAtCents": 360000,
+   "costCents": 229000,
+   "variants": []
+  },
+  {
+   "slug": "samsung-galaxy-s24-ultra",
+   "sku": "LMM-23000",
+   "kind": "LMM",
+   "sourceId": 23000,
+   "name": "Galaxy S24 Ultra (256GB/12GB; 200MP Quad Camera; 5000mAh – Certified Renewed)",
+   "category": "smartphones",
+   "priceCents": 8799900,
+   "compareAtCents": 10000000,
+   "costCents": 7567900,
+   "variants": []
+  },
+  {
+   "slug": "nivea-men-deep-clean-face-wash",
+   "sku": "CHAP-ELNATU",
+   "kind": "SEED",
+   "sourceId": null,
+   "name": "Nivea Men Deep Clean Face Wash 100ml",
+   "category": "skincare-grooming",
+   "priceCents": 99900,
+   "compareAtCents": 130000,
+   "costCents": 78900,
+   "variants": []
+  },
+  {
+   "slug": "lotus-tpe-yoga-mat-6mm",
+   "sku": "CHAP-CLYJTM",
+   "kind": "SEED",
+   "sourceId": null,
+   "name": "Lotus Anti-Slip TPE Yoga Mat 6mm",
+   "category": "fitness-equipment",
+   "priceCents": 189900,
+   "compareAtCents": 250000,
+   "costCents": 155700,
+   "variants": []
+  },
+  {
+   "slug": "highland-4-person-dome-tent",
+   "sku": "CHAP-UWWES8",
+   "kind": "SEED",
+   "sourceId": null,
+   "name": "Highland 4-Person Dome Tent",
+   "category": "outdoor-camping",
+   "priceCents": 819900,
+   "compareAtCents": 1050000,
+   "costCents": 672300,
+   "variants": []
+  },
+  {
+   "slug": "samsung-a07s",
+   "sku": "LMM-49614",
+   "kind": "LMM",
+   "sourceId": 49614,
+   "name": "Samsung A07s (64GB/4GB; 50MP Dual Camera; 5000mAh)",
+   "category": "smartphones",
+   "priceCents": 1499900,
+   "compareAtCents": 1650000,
+   "costCents": 1289900,
+   "variants": []
+  },
+  {
+   "slug": "xiaomi-redmi-note-14",
+   "sku": "CHAP-RRAHHE",
+   "kind": "SEED",
+   "sourceId": null,
+   "name": "Xiaomi Redmi Note 14 256GB/8GB",
+   "category": "smartphones",
+   "priceCents": 2699900,
+   "compareAtCents": 3100000,
+   "costCents": 2321900,
+   "variants": []
+  },
+  {
+   "slug": "oraimo-20w-fast-charger",
+   "sku": "CHAP-M9M6MW",
+   "kind": "SEED",
+   "sourceId": null,
+   "name": "Oraimo 20W Fast Charger + Type-C Cable",
+   "category": "phone-accessories",
+   "priceCents": 139900,
+   "compareAtCents": 170000,
+   "costCents": 114700,
+   "variants": []
+  },
+  {
+   "slug": "apple-macbook-air-m2-13",
+   "sku": "CHAP-FKUV3U",
+   "kind": "SEED",
+   "sourceId": null,
+   "name": "Apple MacBook Air 13\" M2 8GB/256GB",
+   "category": "laptops",
+   "priceCents": 9499900,
+   "compareAtCents": 10900000,
+   "costCents": 8169900,
+   "variants": []
+  },
+  {
+   "slug": "logitech-mk270-wireless-combo",
+   "sku": "CHAP-TGKUU3",
+   "kind": "SEED",
+   "sourceId": null,
+   "name": "Logitech MK270 Wireless Keyboard & Mouse Combo",
+   "category": "computer-accessories",
+   "priceCents": 329900,
+   "compareAtCents": 400000,
+   "costCents": 270500,
+   "variants": []
+  },
+  {
+   "slug": "hp-15-6-laptop-backpack",
+   "sku": "CHAP-HM5JV7",
+   "kind": "SEED",
+   "sourceId": null,
+   "name": "HP 15.6\" Everyday Laptop Backpack",
+   "category": "bags-backpacks",
+   "priceCents": 309900,
+   "compareAtCents": 400000,
+   "costCents": 238600,
+   "variants": []
+  },
+  {
+   "slug": "jbl-go-4-speaker",
+   "sku": "CHAP-ZR6S3B",
+   "kind": "SEED",
+   "sourceId": null,
+   "name": "JBL Go 4 Portable Bluetooth Speaker",
+   "category": "audio",
+   "priceCents": 509900,
+   "compareAtCents": 600000,
+   "costCents": 438500,
+   "variants": []
+  },
+  {
+   "slug": "ramtons-1-7l-electric-kettle",
+   "sku": "CHAP-3R9SRC",
+   "kind": "SEED",
+   "sourceId": null,
+   "name": "Ramtons 1.7L Cordless Electric Kettle",
+   "category": "kettles-blenders",
+   "priceCents": 219900,
+   "compareAtCents": 270000,
+   "costCents": 182500,
+   "variants": []
+  },
+  {
+   "slug": "von-hot-and-cold-water-dispenser",
+   "sku": "CHAP-2GUXLV",
+   "kind": "SEED",
+   "sourceId": null,
+   "name": "Von Hot & Cold Water Dispenser",
+   "category": "small-appliances",
+   "priceCents": 1549900,
+   "compareAtCents": 2100000,
+   "costCents": 1317400,
+   "variants": []
+  },
+  {
+   "slug": "tuya-16a-smart-plug",
+   "sku": "CHAP-6MY4DQ",
+   "kind": "SEED",
+   "sourceId": null,
+   "name": "Tuya 16A Wi-Fi Smart Plug (Energy Monitor)",
+   "category": "smart-lighting",
+   "priceCents": 159900,
+   "compareAtCents": 220000,
+   "costCents": 137500,
+   "variants": []
+  },
+  {
+   "slug": "new-balance-574-grey",
+   "sku": "CHAP-YEM96S",
+   "kind": "SEED",
+   "sourceId": null,
+   "name": "New Balance 574 Core — Grey",
+   "category": "womens-sneakers",
+   "priceCents": 1099900,
+   "compareAtCents": 1350000,
+   "costCents": 868900,
+   "variants": []
+  },
+  {
+   "slug": "vans-old-skool-classic",
+   "sku": "CHAP-VRDMBZ",
+   "kind": "SEED",
+   "sourceId": null,
+   "name": "Vans Old Skool Classic Sneakers",
+   "category": "mens-sneakers",
+   "priceCents": 769900,
+   "compareAtCents": 950000,
+   "costCents": 608200,
+   "variants": []
+  },
+  {
+   "slug": "levis-classic-denim-jacket",
+   "sku": "CHAP-B2FP36",
+   "kind": "SEED",
+   "sourceId": null,
+   "name": "Levi's Classic Denim Trucker Jacket",
+   "category": "mens-fashion",
+   "priceCents": 669900,
+   "compareAtCents": 850000,
+   "costCents": 515800,
+   "variants": []
+  },
+  {
+   "slug": "ergopro-mesh-office-chair",
+   "sku": "CHAP-6FZSDQ",
+   "kind": "SEED",
+   "sourceId": null,
+   "name": "ErgoPro Mesh Executive Office Chair",
+   "category": "office-chairs",
+   "priceCents": 1349900,
+   "compareAtCents": 1700000,
+   "costCents": 1147400,
+   "variants": []
+  },
+  {
+   "slug": "logitech-g502-hero-mouse",
+   "sku": "CHAP-4C9LK6",
+   "kind": "SEED",
+   "sourceId": null,
+   "name": "Logitech G502 HERO Gaming Mouse",
+   "category": "gaming-accessories",
+   "priceCents": 639900,
+   "compareAtCents": 700000,
+   "costCents": 524700,
+   "variants": []
+  },
+  {
+   "slug": "remington-ceramic-hair-straightener",
+   "sku": "CHAP-LZ3YH5",
+   "kind": "SEED",
+   "sourceId": null,
+   "name": "Remington Ceramic Hair Straightener",
+   "category": "hair-styling",
+   "priceCents": 379900,
+   "compareAtCents": 480000,
+   "costCents": 300100,
+   "variants": []
+  },
+  {
+   "slug": "adjustable-dumbbell-set-20kg",
+   "sku": "CHAP-CHZZGN",
+   "kind": "SEED",
+   "sourceId": null,
+   "name": "PowerFit Adjustable Dumbbell Set (20kg Pair)",
+   "category": "fitness-equipment",
+   "priceCents": 769900,
+   "compareAtCents": 1000000,
+   "costCents": 631300,
+   "variants": []
+  },
+  {
+   "slug": "freshlife-vacuum-flask-1l",
+   "sku": "CHAP-NCYYGB",
+   "kind": "SEED",
+   "sourceId": null,
+   "name": "Freshlife Stainless Steel Vacuum Flask 1L",
+   "category": "outdoor-camping",
+   "priceCents": 169900,
+   "compareAtCents": 220000,
+   "costCents": 139300,
+   "variants": []
+  },
+  {
+   "slug": "oraimo-freepods-4",
+   "sku": "CHAP-VDSPMK",
+   "kind": "SEED",
+   "sourceId": null,
+   "name": "Oraimo FreePods 4 ANC Earbuds",
+   "category": "audio",
+   "priceCents": 429900,
+   "compareAtCents": 500000,
+   "costCents": 369700,
+   "variants": []
+  },
+  {
+   "slug": "ps5-slim-digital-1tb",
+   "sku": "CHAP-XGBZVU",
+   "kind": "SEED",
+   "sourceId": null,
+   "name": "Sony PlayStation 5 Slim Digital Edition (1TB)",
+   "category": "consoles",
+   "priceCents": 8699900,
+   "compareAtCents": 10200000,
+   "costCents": 7481900,
+   "variants": []
+  },
+  {
+   "slug": "samsung-galaxy-a55-5g",
+   "sku": "CHAP-5276FR",
+   "kind": "SEED",
+   "sourceId": null,
+   "name": "Samsung Galaxy A55 5G",
+   "category": "smartphones",
+   "priceCents": 3849900,
+   "compareAtCents": 4200000,
+   "costCents": 3310900,
+   "variants": [
+    {
+     "name": "8GB / 128GB — Awesome Navy",
+     "priceCents": 3849900,
+     "compareAtCents": 4200000,
+     "costCents": 3310900
+    },
+    {
+     "name": "8GB / 256GB — Awesome Iceblue",
+     "priceCents": 4299900,
+     "compareAtCents": 4700000,
+     "costCents": 3697900
+    }
+   ]
+  },
+  {
+   "slug": "samsung-a07",
+   "sku": "LMM-17962",
+   "kind": "LMM",
+   "sourceId": 17962,
+   "name": "Samsung A07 (128GB/4GB; 50MP Dual Camera; 5000mAh)",
+   "category": "smartphones",
+   "priceCents": 1349900,
+   "compareAtCents": 1500000,
+   "costCents": 1160900,
+   "variants": [
+    {
+     "name": "128GB",
+     "priceCents": 1599900,
+     "compareAtCents": 1850000,
+     "costCents": 1375900
+    },
+    {
+     "name": "64GB",
+     "priceCents": 1349900,
+     "compareAtCents": 1500000,
+     "costCents": 1160900
+    }
+   ]
+  },
+  {
+   "slug": "infinix-hot-50-pro",
+   "sku": "CHAP-CSWE2P",
+   "kind": "SEED",
+   "sourceId": null,
+   "name": "Infinix Hot 50 Pro 4G 256GB",
+   "category": "smartphones",
+   "priceCents": 1949900,
+   "compareAtCents": 2350000,
+   "costCents": 1676900,
+   "variants": []
+  },
+  {
+   "slug": "oppo-reno-16",
+   "sku": "LMM-45051",
+   "kind": "LMM",
+   "sourceId": 45051,
+   "name": "Oppo Reno 16 5G (256GB/8GB; 50MP Triple Camera; 6700mAh)",
+   "category": "smartphones",
+   "priceCents": 6899900,
+   "compareAtCents": 7200000,
+   "costCents": 5933900,
+   "variants": []
+  },
+  {
+   "slug": "samsung-galaxy-tab-a9-plus",
+   "sku": "CHAP-T4KET2",
+   "kind": "SEED",
+   "sourceId": null,
+   "name": "Samsung Galaxy Tab A9+ 64GB Wi-Fi",
+   "category": "tablets",
+   "priceCents": 2649900,
+   "compareAtCents": 3050000,
+   "costCents": 2278900,
+   "variants": []
+  },
+  {
+   "slug": "hp-24f-238-inch-monitor",
+   "sku": "CHAP-DFJPZ8",
+   "kind": "SEED",
+   "sourceId": null,
+   "name": "HP 24F 23.8\" Full HD IPS Monitor",
+   "category": "desktops-monitors",
+   "priceCents": 1849900,
+   "compareAtCents": 2350000,
+   "costCents": 1572400,
+   "variants": []
+  },
+  {
+   "slug": "adidas-ultraboost-light",
+   "sku": "CHAP-KA342H",
+   "kind": "SEED",
+   "sourceId": null,
+   "name": "Adidas Ultraboost Light Running Shoes",
+   "category": "mens-sneakers",
+   "priceCents": 1599900,
+   "compareAtCents": 2000000,
+   "costCents": 1263900,
+   "variants": [
+    {
+     "name": "EU 41 — Core Black",
+     "priceCents": 1599900,
+     "compareAtCents": 2000000,
+     "costCents": 1263900
+    },
+    {
+     "name": "EU 42 — Core Black",
+     "priceCents": 1599900,
+     "compareAtCents": 2000000,
+     "costCents": 1263900
+    },
+    {
+     "name": "EU 43 — Core Black",
+     "priceCents": 1599900,
+     "compareAtCents": 2000000,
+     "costCents": 1263900
+    },
+    {
+     "name": "EU 44 — Core Black",
+     "priceCents": 1599900,
+     "compareAtCents": 2000000,
+     "costCents": 1263900
+    }
+   ]
+  },
+  {
+   "slug": "nike-air-force-1-07-white",
+   "sku": "CHAP-U5ZQQ2",
+   "kind": "SEED",
+   "sourceId": null,
+   "name": "Nike Air Force 1 '07 — White",
+   "category": "mens-sneakers",
+   "priceCents": 1299900,
+   "compareAtCents": 1500000,
+   "costCents": 1026900,
+   "variants": [
+    {
+     "name": "EU 40",
+     "priceCents": 1299900,
+     "compareAtCents": 1500000,
+     "costCents": 1026900
+    },
+    {
+     "name": "EU 41",
+     "priceCents": 1299900,
+     "compareAtCents": 1500000,
+     "costCents": 1026900
+    },
+    {
+     "name": "EU 42",
+     "priceCents": 1299900,
+     "compareAtCents": 1500000,
+     "costCents": 1026900
+    },
+    {
+     "name": "EU 43",
+     "priceCents": 1299900,
+     "compareAtCents": 1500000,
+     "costCents": 1026900
+    },
+    {
+     "name": "EU 44",
+     "priceCents": 1299900,
+     "compareAtCents": 1500000,
+     "costCents": 1026900
+    }
+   ]
+  },
+  {
+   "slug": "iphone-17-pro-max",
+   "sku": "LMM-21303",
+   "kind": "LMM",
+   "sourceId": 21303,
+   "name": "iPhone 17 Pro Max (48MP Triple Camera, Apple A19 Pro Chip – Brand New)",
+   "category": "smartphones",
+   "priceCents": 14599900,
+   "compareAtCents": 16100000,
+   "costCents": 12555900,
+   "variants": [
+    {
+     "name": "256GB",
+     "priceCents": 14599900,
+     "compareAtCents": 16100000,
+     "costCents": 12555900
+    },
+    {
+     "name": "512GB",
+     "priceCents": 19099900,
+     "compareAtCents": 21000000,
+     "costCents": 16425900
+    },
+    {
+     "name": "1TB",
+     "priceCents": 21899900,
+     "compareAtCents": 24100000,
+     "costCents": 18833900
+    }
+   ]
+  },
+  {
+   "slug": "iphone-duo",
+   "sku": "LMM-49699",
+   "kind": "LMM",
+   "sourceId": 49699,
+   "name": "iPhone Duo (48MP Dual Fusion Camera, Apple A20 Pro Chip – Brand New)",
+   "category": "smartphones",
+   "priceCents": 28599900,
+   "compareAtCents": 31000000,
+   "costCents": 24595900,
+   "variants": [
+    {
+     "name": "256GB",
+     "priceCents": 28599900,
+     "compareAtCents": 31000000,
+     "costCents": 24595900
+    },
+    {
+     "name": "512GB",
+     "priceCents": 31099900,
+     "compareAtCents": 33800000,
+     "costCents": 26745900
+    },
+    {
+     "name": "1TB",
+     "priceCents": 41899900,
+     "compareAtCents": 45500000,
+     "costCents": 36033900
+    }
+   ]
+  },
+  {
+   "slug": "iphone-air",
+   "sku": "LMM-49700",
+   "kind": "LMM",
+   "sourceId": 49700,
+   "name": "iPhone Air (48MP Fusion Camera, Apple A19 Pro Chip – Brand New)",
+   "category": "smartphones",
+   "priceCents": 11299900,
+   "compareAtCents": 12000000,
+   "costCents": 9717900,
+   "variants": [
+    {
+     "name": "256GB",
+     "priceCents": 11299900,
+     "compareAtCents": 12000000,
+     "costCents": 9717900
+    },
+    {
+     "name": "512GB",
+     "priceCents": 13499900,
+     "compareAtCents": 14400000,
+     "costCents": 11609900
+    },
+    {
+     "name": "1TB",
+     "priceCents": 15599900,
+     "compareAtCents": 16600000,
+     "costCents": 13415900
+    }
+   ]
+  },
+  {
+   "slug": "iphone-17",
+   "sku": "LMM-21297",
+   "kind": "LMM",
+   "sourceId": 21297,
+   "name": "iPhone 17 (48MP Dual Fusion Camera, Apple A19 Chip – Brand New)",
+   "category": "smartphones",
+   "priceCents": 11099900,
+   "compareAtCents": 11700000,
+   "costCents": 9545900,
+   "variants": [
+    {
+     "name": "256GB / eSIM Dual",
+     "priceCents": 11099900,
+     "compareAtCents": 11700000,
+     "costCents": 9545900
+    },
+    {
+     "name": "512GB / eSIM Dual",
+     "priceCents": 13899900,
+     "compareAtCents": 14700000,
+     "costCents": 11953900
+    }
+   ]
+  },
+  {
+   "slug": "iphone-17e",
+   "sku": "LMM-49701",
+   "kind": "LMM",
+   "sourceId": 49701,
+   "name": "iPhone 17e (48MP Fusion Camera, Apple A19 Chip – Brand New)",
+   "category": "smartphones",
+   "priceCents": 9299900,
+   "compareAtCents": 10400000,
+   "costCents": 7997900,
+   "variants": [
+    {
+     "name": "256GB",
+     "priceCents": 9299900,
+     "compareAtCents": 10400000,
+     "costCents": 7997900
+    },
+    {
+     "name": "512GB",
+     "priceCents": 12699900,
+     "compareAtCents": 14300000,
+     "costCents": 10921900
+    }
+   ]
+  },
+  {
+   "slug": "vivo-v80",
+   "sku": "LMM-49517",
+   "kind": "LMM",
+   "sourceId": 49517,
+   "name": "Vivo V80 5G (512GB/8GB; 50MP Triple Camera; 7200mAh)",
+   "category": "smartphones",
+   "priceCents": 7749900,
+   "compareAtCents": 8200000,
+   "costCents": 6664900,
+   "variants": [
+    {
+     "name": "512GB",
+     "priceCents": 9499900,
+     "compareAtCents": 10100000,
+     "costCents": 8169900
+    },
+    {
+     "name": "256GB",
+     "priceCents": 7749900,
+     "compareAtCents": 8200000,
+     "costCents": 6664900
+    }
+   ]
+  },
+  {
+   "slug": "itel-power-80",
+   "sku": "LMM-43720",
+   "kind": "LMM",
+   "sourceId": 43720,
+   "name": "Itel Power 80 (128GB/4GB; 50MP Dual Camera; 7000mAh)",
+   "category": "smartphones",
+   "priceCents": 1749900,
+   "compareAtCents": 1950000,
+   "costCents": 1504900,
+   "variants": []
+  },
+  {
+   "slug": "vivo-y11d",
+   "sku": "LMM-27533",
+   "kind": "LMM",
+   "sourceId": 27533,
+   "name": "Vivo Y11d (128GB/4GB; 50MP Dual Camera; 6500mAh)",
+   "category": "smartphones",
+   "priceCents": 2099900,
+   "compareAtCents": 2400000,
+   "costCents": 1805900,
+   "variants": []
+  },
+  {
+   "slug": "vivo-y500",
+   "sku": "LMM-27511",
+   "kind": "LMM",
+   "sourceId": 27511,
+   "name": "Vivo Y500 (256GB/8GB; 50MP Sony Camera; 8100mAh)",
+   "category": "smartphones",
+   "priceCents": 3999900,
+   "compareAtCents": 4300000,
+   "costCents": 3439900,
+   "variants": [
+    {
+     "name": "8GB",
+     "priceCents": 4449900,
+     "compareAtCents": 4800000,
+     "costCents": 3826900
+    },
+    {
+     "name": "6GB",
+     "priceCents": 3999900,
+     "compareAtCents": 4300000,
+     "costCents": 3439900
+    }
+   ]
+  },
+  {
+   "slug": "realme-c100i",
+   "sku": "LMM-26464",
+   "kind": "LMM",
+   "sourceId": 26464,
+   "name": "Realme C100i (128GB/4GB; 8MP Dual Camera; 5000mAh)",
+   "category": "smartphones",
+   "priceCents": 1749900,
+   "compareAtCents": 1950000,
+   "costCents": 1504900,
+   "variants": [
+    {
+     "name": "128GB",
+     "priceCents": 1949900,
+     "compareAtCents": 2150000,
+     "costCents": 1676900
+    },
+    {
+     "name": "64GB",
+     "priceCents": 1749900,
+     "compareAtCents": 1950000,
+     "costCents": 1504900
+    }
+   ]
+  },
+  {
+   "slug": "itel-city-200",
+   "sku": "LMM-25425",
+   "kind": "LMM",
+   "sourceId": 25425,
+   "name": "Itel City 200 (128GB/4GB; 50MP Dual Camera; 5200mAh)",
+   "category": "smartphones",
+   "priceCents": 1499900,
+   "compareAtCents": 1800000,
+   "costCents": 1289900,
+   "variants": []
+  },
+  {
+   "slug": "oppo-a6",
+   "sku": "LMM-24840",
+   "kind": "LMM",
+   "sourceId": 24840,
+   "name": "Oppo A6 (256GB/8GB; 50MP Dual Camera; 7000mAh)",
+   "category": "smartphones",
+   "priceCents": 3149900,
+   "compareAtCents": 3350000,
+   "costCents": 2708900,
+   "variants": [
+    {
+     "name": "6GB",
+     "priceCents": 3149900,
+     "compareAtCents": 3350000,
+     "costCents": 2708900
+    },
+    {
+     "name": "8GB",
+     "priceCents": 3399900,
+     "compareAtCents": 3650000,
+     "costCents": 2923900
+    }
+   ]
+  },
+  {
+   "slug": "vivo-y05",
+   "sku": "LMM-24808",
+   "kind": "LMM",
+   "sourceId": 24808,
+   "name": "Vivo Y05 (128GB/4GB; 8MP Dual Camera; 6500mAh)",
+   "category": "smartphones",
+   "priceCents": 1849900,
+   "compareAtCents": 2050000,
+   "costCents": 1590900,
+   "variants": [
+    {
+     "name": "128GB",
+     "priceCents": 1999900,
+     "compareAtCents": 2150000,
+     "costCents": 1719900
+    },
+    {
+     "name": "64GB",
+     "priceCents": 1849900,
+     "compareAtCents": 2050000,
+     "costCents": 1590900
+    }
+   ]
+  },
+  {
+   "slug": "vivo-y31d",
+   "sku": "LMM-22618",
+   "kind": "LMM",
+   "sourceId": 22618,
+   "name": "Vivo Y31d (50MP Dual Camera; 7200mAh Battery; 44W Fast Charging)",
+   "category": "smartphones",
+   "priceCents": 2549900,
+   "compareAtCents": 2700000,
+   "costCents": 2192900,
+   "variants": [
+    {
+     "name": "128GB / 4GB",
+     "priceCents": 2549900,
+     "compareAtCents": 2700000,
+     "costCents": 2192900
+    },
+    {
+     "name": "256GB / 6GB",
+     "priceCents": 3199900,
+     "compareAtCents": 3400000,
+     "costCents": 2751900
+    },
+    {
+     "name": "128GB / 6GB",
+     "priceCents": 2699900,
+     "compareAtCents": 2900000,
+     "costCents": 2321900
+    }
+   ]
+  },
+  {
+   "slug": "samsung-65-inch-crystal-uhd-4k-hdr-smart-tv-65u8000f",
+   "sku": "LMM-21159",
+   "kind": "LMM",
+   "sourceId": 21159,
+   "name": "Samsung 65 inch Crystal UHD 4K HDR Smart TV – 65U8000F",
+   "category": "tvs",
+   "priceCents": 7249900,
+   "compareAtCents": 8000000,
+   "costCents": 6234900,
+   "variants": []
+  },
+  {
+   "slug": "realme-note-60x",
+   "sku": "LMM-20333",
+   "kind": "LMM",
+   "sourceId": 20333,
+   "name": "Realme Note 60x (128GB/4GB; 8MP Dual Camera; 5000mAh)",
+   "category": "smartphones",
+   "priceCents": 1299900,
+   "compareAtCents": 1400000,
+   "costCents": 1117900,
+   "variants": [
+    {
+     "name": "128GB",
+     "priceCents": 1449900,
+     "compareAtCents": 1600000,
+     "costCents": 1246900
+    },
+    {
+     "name": "64GB",
+     "priceCents": 1299900,
+     "compareAtCents": 1400000,
+     "costCents": 1117900
+    }
+   ]
+  },
+  {
+   "slug": "apple-iphone-15",
+   "sku": "LMM-21276",
+   "kind": "LMM",
+   "sourceId": 21276,
+   "name": "iPhone 15 (48MP Dual Camera, Apple A16 Bionic Chip – Certified Renewed)",
+   "category": "smartphones",
+   "priceCents": 6749900,
+   "compareAtCents": 8800000,
+   "costCents": 5804900,
+   "variants": [
+    {
+     "name": "256GB",
+     "priceCents": 7549900,
+     "compareAtCents": 9850000,
+     "costCents": 6492900
+    },
+    {
+     "name": "128GB",
+     "priceCents": 6749900,
+     "compareAtCents": 8800000,
+     "costCents": 5804900
+    }
+   ]
+  },
+  {
+   "slug": "samsung-galaxy-s23-ultra",
+   "sku": "LMM-22977",
+   "kind": "LMM",
+   "sourceId": 22977,
+   "name": "Galaxy S23 Ultra (256GB/12GB; 200MP Quad Camera; 5000mAh – Certified Renewed)",
+   "category": "smartphones",
+   "priceCents": 6299900,
+   "compareAtCents": 6900000,
+   "costCents": 5417900,
+   "variants": []
+  },
+  {
+   "slug": "iphone-14-plus",
+   "sku": "LMM-49705",
+   "kind": "LMM",
+   "sourceId": 49705,
+   "name": "iPhone 14 Plus (12MP Dual Camera, Apple A15 Bionic Chip – Certified Renewed)",
+   "category": "smartphones",
+   "priceCents": 5699900,
+   "compareAtCents": 7000000,
+   "costCents": 4901900,
+   "variants": [
+    {
+     "name": "128GB",
+     "priceCents": 5699900,
+     "compareAtCents": 7000000,
+     "costCents": 4901900
+    },
+    {
+     "name": "256GB",
+     "priceCents": 6349900,
+     "compareAtCents": 7800000,
+     "costCents": 5460900
+    }
+   ]
+  },
+  {
+   "slug": "iphone-18-pro",
+   "sku": "LMM-42262",
+   "kind": "LMM",
+   "sourceId": 42262,
+   "name": "iPhone 18 Pro (48MP Pro Fusion Camera, Apple A20 Pro Chip – Brand New)",
+   "category": "smartphones",
+   "priceCents": 16499900,
+   "compareAtCents": 17400000,
+   "costCents": 14189900,
+   "variants": []
+  },
+  {
+   "slug": "itel-washing-machine-8kg-front-load",
+   "sku": "LMM-49536",
+   "kind": "LMM",
+   "sourceId": 49536,
+   "name": "Itel Washing Machine (8kg Front Load; 1200 RPM; BLDC Motor)",
+   "category": "washing-machines",
+   "priceCents": 2999900,
+   "compareAtCents": 3400000,
+   "costCents": 2549900,
+   "variants": []
+  },
+  {
+   "slug": "samsung-a08",
+   "sku": "LMM-44763",
+   "kind": "LMM",
+   "sourceId": 44763,
+   "name": "Samsung A08 (64GB/4GB; 50MP Dual Camera; 6000mAh)",
+   "category": "smartphones",
+   "priceCents": 1599900,
+   "compareAtCents": 1750000,
+   "costCents": 1375900,
+   "variants": []
+  },
+  {
+   "slug": "samsung-a18",
+   "sku": "LMM-44752",
+   "kind": "LMM",
+   "sourceId": 44752,
+   "name": "Samsung A18 (128GB/4GB; 50MP Triple Camera; 5000mAh)",
+   "category": "smartphones",
+   "priceCents": 2349900,
+   "compareAtCents": 2500000,
+   "costCents": 2020900,
+   "variants": []
+  },
+  {
+   "slug": "apple-iphone-16-pro",
+   "sku": "LMM-21290",
+   "kind": "LMM",
+   "sourceId": 21290,
+   "name": "iPhone 16 Pro (48MP Triple Camera, Apple A18 Pro Chip – Brand New)",
+   "category": "smartphones",
+   "priceCents": 12099900,
+   "compareAtCents": 13200000,
+   "costCents": 10405900,
+   "variants": [
+    {
+     "name": "128GB",
+     "priceCents": 12099900,
+     "compareAtCents": 13200000,
+     "costCents": 10405900
+    },
+    {
+     "name": "256GB",
+     "priceCents": 12999900,
+     "compareAtCents": 14100000,
+     "costCents": 11179900
+    }
+   ]
+  },
+  {
+   "slug": "oppo-a6-pro",
+   "sku": "LMM-21471",
+   "kind": "LMM",
+   "sourceId": 21471,
+   "name": "Oppo A6 Pro 5G (256GB/8GB; 50MP Dual Camera; 7000mAh)",
+   "category": "smartphones",
+   "priceCents": 4049900,
+   "compareAtCents": 4300000,
+   "costCents": 3482900,
+   "variants": [
+    {
+     "name": "4G",
+     "priceCents": 4049900,
+     "compareAtCents": 4300000,
+     "costCents": 3482900
+    },
+    {
+     "name": "5G",
+     "priceCents": 4349900,
+     "compareAtCents": 4650000,
+     "costCents": 3740900
+    }
+   ]
+  },
+  {
+   "slug": "infinix-smart-20",
+   "sku": "LMM-24627",
+   "kind": "LMM",
+   "sourceId": 24627,
+   "name": "Infinix Smart 20 (128GB/4GB; 8MP Dual Camera; 5200mAh)",
+   "category": "smartphones",
+   "priceCents": 1399900,
+   "compareAtCents": 1500000,
+   "costCents": 1203900,
+   "variants": [
+    {
+     "name": "128GB",
+     "priceCents": 1699900,
+     "compareAtCents": 1850000,
+     "costCents": 1461900
+    },
+    {
+     "name": "64GB",
+     "priceCents": 1399900,
+     "compareAtCents": 1500000,
+     "costCents": 1203900
+    }
+   ]
+  },
+  {
+   "slug": "tecno-camon-50",
+   "sku": "LMM-23029",
+   "kind": "LMM",
+   "sourceId": 23029,
+   "name": "Tecno Camon 50 (256GB/8GB; 50MP Dual Camera; 6150mAh)",
+   "category": "smartphones",
+   "priceCents": 3149900,
+   "compareAtCents": 3400000,
+   "costCents": 2708900,
+   "variants": []
+  },
+  {
+   "slug": "oppo-a6x",
+   "sku": "LMM-21823",
+   "kind": "LMM",
+   "sourceId": 21823,
+   "name": "Oppo A6x (256GB/4GB; 13MP Dual Camera; 6500mAh)",
+   "category": "smartphones",
+   "priceCents": 1849900,
+   "compareAtCents": 2050000,
+   "costCents": 1590900,
+   "variants": [
+    {
+     "name": "256GB",
+     "priceCents": 2299900,
+     "compareAtCents": 2550000,
+     "costCents": 1977900
+    },
+    {
+     "name": "128GB",
+     "priceCents": 2099900,
+     "compareAtCents": 2300000,
+     "costCents": 1805900
+    },
+    {
+     "name": "64GB",
+     "priceCents": 1849900,
+     "compareAtCents": 2050000,
+     "costCents": 1590900
+    }
+   ]
+  },
+  {
+   "slug": "samsung-55-inch-crystal-uhd-4k-hdr-smart-tv-55u8000f",
+   "sku": "LMM-21053",
+   "kind": "LMM",
+   "sourceId": 21053,
+   "name": "Samsung 55 inch Crystal UHD 4K HDR Smart TV – 55U8000F",
+   "category": "tvs",
+   "priceCents": 6149900,
+   "compareAtCents": 6700000,
+   "costCents": 5288900,
+   "variants": []
+  },
+  {
+   "slug": "itel-a300c",
+   "sku": "LMM-45011",
+   "kind": "LMM",
+   "sourceId": 45011,
+   "name": "Itel A300C (64GB/3GB; 8MP Dual Camera; 6000mAh)",
+   "category": "smartphones",
+   "priceCents": 1199900,
+   "compareAtCents": 1400000,
+   "costCents": 1031900,
+   "variants": []
+  },
+  {
+   "slug": "elimutab-et01-pro",
+   "sku": "LMM-19822",
+   "kind": "LMM",
+   "sourceId": 19822,
+   "name": "Elimutab ET01 Pro (32GB/3GB; 3MP Camera; 4500mAh)",
+   "category": "tablets",
+   "priceCents": 1149900,
+   "compareAtCents": 1350000,
+   "costCents": 988900,
+   "variants": []
+  },
+  {
+   "slug": "apple-iphone-14",
+   "sku": "LMM-21269",
+   "kind": "LMM",
+   "sourceId": 21269,
+   "name": "iPhone 14 (12MP Dual Camera, Apple A15 Bionic Chip – Certified Renewed)",
+   "category": "smartphones",
+   "priceCents": 5199900,
+   "compareAtCents": 6300000,
+   "costCents": 4471900,
+   "variants": [
+    {
+     "name": "256GB",
+     "priceCents": 5849900,
+     "compareAtCents": 7100000,
+     "costCents": 5030900
+    },
+    {
+     "name": "128GB",
+     "priceCents": 5199900,
+     "compareAtCents": 6300000,
+     "costCents": 4471900
+    }
+   ]
+  },
+  {
+   "slug": "oppo-reno-16f",
+   "sku": "LMM-45076",
+   "kind": "LMM",
+   "sourceId": 45076,
+   "name": "Oppo Reno 16F 5G (256GB/8GB; 50MP Triple Camera; 7000mAh)",
+   "category": "smartphones",
+   "priceCents": 5949900,
+   "compareAtCents": 6200000,
+   "costCents": 5116900,
+   "variants": []
+  },
+  {
+   "slug": "mkopa-x4e",
+   "sku": "LMM-44790",
+   "kind": "LMM",
+   "sourceId": 44790,
+   "name": "MKOPA X4e (64GB/4GB; 13MP Dual Camera; 5000mAh)",
+   "category": "smartphones",
+   "priceCents": 1699900,
+   "compareAtCents": 1950000,
+   "costCents": 1461900,
+   "variants": []
+  },
+  {
+   "slug": "mkopa-x4",
+   "sku": "LMM-44774",
+   "kind": "LMM",
+   "sourceId": 44774,
+   "name": "MKOPA X4 (128GB/4GB; 50MP Dual Camera; 5000mAh)",
+   "category": "smartphones",
+   "priceCents": 2099900,
+   "compareAtCents": 2350000,
+   "costCents": 1805900,
+   "variants": []
+  },
+  {
+   "slug": "redmi-note-17",
+   "sku": "LMM-43117",
+   "kind": "LMM",
+   "sourceId": 43117,
+   "name": "Redmi Note 17 (256GB/8GB; 50MP Dual Camera; 7700mAh)",
+   "category": "smartphones",
+   "priceCents": 2649900,
+   "compareAtCents": 2900000,
+   "costCents": 2278900,
+   "variants": [
+    {
+     "name": "256GB / 8GB",
+     "priceCents": 3049900,
+     "compareAtCents": 3350000,
+     "costCents": 2622900
+    },
+    {
+     "name": "256GB / 6GB",
+     "priceCents": 2899900,
+     "compareAtCents": 3200000,
+     "costCents": 2493900
+    },
+    {
+     "name": "128GB / 6GB",
+     "priceCents": 2649900,
+     "compareAtCents": 2900000,
+     "costCents": 2278900
+    }
+   ]
+  },
+  {
+   "slug": "infinix-gt50-pro",
+   "sku": "LMM-41329",
+   "kind": "LMM",
+   "sourceId": 41329,
+   "name": "Infinix GT50 Pro (256GB/12GB; 50MP Dual Camera; 6500mAh)",
+   "category": "smartphones",
+   "priceCents": 5649900,
+   "compareAtCents": 6000000,
+   "costCents": 4858900,
+   "variants": []
+  },
+  {
+   "slug": "tecno-spark-50-pro",
+   "sku": "LMM-40744",
+   "kind": "LMM",
+   "sourceId": 40744,
+   "name": "Tecno Spark 50 Pro (128GB/4GB; 50MP Triple Camera; 6700mAh)",
+   "category": "smartphones",
+   "priceCents": 1999900,
+   "compareAtCents": 2150000,
+   "costCents": 1719900,
+   "variants": [
+    {
+     "name": "256GB",
+     "priceCents": 2399900,
+     "compareAtCents": 2600000,
+     "costCents": 2063900
+    },
+    {
+     "name": "128GB",
+     "priceCents": 1999900,
+     "compareAtCents": 2150000,
+     "costCents": 1719900
+    }
+   ]
+  },
+  {
+   "slug": "iphone-16-plus",
+   "sku": "LMM-49702",
+   "kind": "LMM",
+   "sourceId": 49702,
+   "name": "iPhone 16 Plus (48MP Dual Camera, Apple A18 Chip – Brand New)",
+   "category": "smartphones",
+   "priceCents": 10099900,
+   "compareAtCents": 10800000,
+   "costCents": 8685900,
+   "variants": [
+    {
+     "name": "128GB",
+     "priceCents": 10099900,
+     "compareAtCents": 10800000,
+     "costCents": 8685900
+    },
+    {
+     "name": "256GB",
+     "priceCents": 11499900,
+     "compareAtCents": 12400000,
+     "costCents": 9889900
+    }
+   ]
+  },
+  {
+   "slug": "apple-iphone-16",
+   "sku": "LMM-21285",
+   "kind": "LMM",
+   "sourceId": 21285,
+   "name": "iPhone 16 (48MP Dual Camera, Apple A18 Chip – Brand New)",
+   "category": "smartphones",
+   "priceCents": 8749900,
+   "compareAtCents": 9600000,
+   "costCents": 7524900,
+   "variants": [
+    {
+     "name": "256GB / Physical SIM + eSIM",
+     "priceCents": 11499900,
+     "compareAtCents": 12700000,
+     "costCents": 9889900
+    },
+    {
+     "name": "128GB / Physical SIM + eSIM",
+     "priceCents": 9549900,
+     "compareAtCents": 10500000,
+     "costCents": 8212900
+    },
+    {
+     "name": "256GB / eSIM Dual",
+     "priceCents": 9999900,
+     "compareAtCents": 11100000,
+     "costCents": 8599900
+    },
+    {
+     "name": "128GB / eSIM Dual",
+     "priceCents": 8749900,
+     "compareAtCents": 9600000,
+     "costCents": 7524900
+    }
+   ]
+  },
+  {
+   "slug": "iphone-16e",
+   "sku": "LMM-49703",
+   "kind": "LMM",
+   "sourceId": 49703,
+   "name": "iPhone 16e (48MP Fusion Camera, Apple A18 Chip – Brand New)",
+   "category": "smartphones",
+   "priceCents": 6949900,
+   "compareAtCents": 7550000,
+   "costCents": 5976900,
+   "variants": [
+    {
+     "name": "128GB",
+     "priceCents": 6949900,
+     "compareAtCents": 7550000,
+     "costCents": 5976900
+    },
+    {
+     "name": "256GB",
+     "priceCents": 8199900,
+     "compareAtCents": 8900000,
+     "costCents": 7051900
+    }
+   ]
+  },
+  {
+   "slug": "infinix-hot-70",
+   "sku": "LMM-26483",
+   "kind": "LMM",
+   "sourceId": 26483,
+   "name": "Infinix Hot 70 (128GB/4GB; 50MP Dual Camera; 6000mAh)",
+   "category": "smartphones",
+   "priceCents": 1699900,
+   "compareAtCents": 2000000,
+   "costCents": 1461900,
+   "variants": [
+    {
+     "name": "128GB / 4GB",
+     "priceCents": 1699900,
+     "compareAtCents": 2000000,
+     "costCents": 1461900
+    },
+    {
+     "name": "128GB / 6GB",
+     "priceCents": 1899900,
+     "compareAtCents": 2250000,
+     "costCents": 1633900
+    },
+    {
+     "name": "256GB / 4GB",
+     "priceCents": 1999900,
+     "compareAtCents": 2350000,
+     "costCents": 1719900
+    },
+    {
+     "name": "256GB / 6GB",
+     "priceCents": 2599900,
+     "compareAtCents": 3050000,
+     "costCents": 2235900
+    }
+   ]
+  },
+  {
+   "slug": "apple-iphone-15-pro",
+   "sku": "LMM-21281",
+   "kind": "LMM",
+   "sourceId": 21281,
+   "name": "iPhone 15 Pro (48MP Triple Camera, Apple A17 Pro Chip – Certified Renewed)",
+   "category": "smartphones",
+   "priceCents": 7849900,
+   "compareAtCents": 9550000,
+   "costCents": 6750900,
+   "variants": [
+    {
+     "name": "256GB",
+     "priceCents": 8249900,
+     "compareAtCents": 10100000,
+     "costCents": 7094900
+    },
+    {
+     "name": "128GB",
+     "priceCents": 7849900,
+     "compareAtCents": 9550000,
+     "costCents": 6750900
+    }
+   ]
+  },
+  {
+   "slug": "infinix-hot-70-pro",
+   "sku": "LMM-26824",
+   "kind": "LMM",
+   "sourceId": 26824,
+   "name": "Infinix Hot 70 Pro 5G (256GB/8GB; 50MP Dual Camera; 6000mAh)",
+   "category": "smartphones",
+   "priceCents": 3449900,
+   "compareAtCents": 3650000,
+   "costCents": 2966900,
+   "variants": []
+  },
+  {
+   "slug": "iphone-15-plus",
+   "sku": "LMM-49704",
+   "kind": "LMM",
+   "sourceId": 49704,
+   "name": "iPhone 15 Plus (48MP Dual Camera, Apple A16 Bionic Chip – Certified Renewed)",
+   "category": "smartphones",
+   "priceCents": 7249900,
+   "compareAtCents": 9500000,
+   "costCents": 6234900,
+   "variants": [
+    {
+     "name": "128GB",
+     "priceCents": 7249900,
+     "compareAtCents": 9500000,
+     "costCents": 6234900
+    },
+    {
+     "name": "256GB",
+     "priceCents": 8049900,
+     "compareAtCents": 10600000,
+     "costCents": 6922900
+    }
+   ]
+  },
+  {
+   "slug": "tecno-spark-50",
+   "sku": "LMM-25318",
+   "kind": "LMM",
+   "sourceId": 25318,
+   "name": "Tecno Spark 50 (128GB/4GB; 50MP Triple Camera; 6700mAh)",
+   "category": "smartphones",
+   "priceCents": 1849900,
+   "compareAtCents": 2000000,
+   "costCents": 1590900,
+   "variants": [
+    {
+     "name": "256GB",
+     "priceCents": 2199900,
+     "compareAtCents": 2400000,
+     "costCents": 1891900
+    },
+    {
+     "name": "128GB",
+     "priceCents": 1849900,
+     "compareAtCents": 2000000,
+     "costCents": 1590900
+    }
+   ]
+  },
+  {
+   "slug": "tecno-pova-curve-2-5g",
+   "sku": "LMM-27008",
+   "kind": "LMM",
+   "sourceId": 27008,
+   "name": "Tecno POVA Curve 2 5G (256GB/12GB; 50MP Dual Camera; 8000mAh)",
+   "category": "smartphones",
+   "priceCents": 4149900,
+   "compareAtCents": 4350000,
+   "costCents": 3568900,
+   "variants": []
+  },
+  {
+   "slug": "tecno-camon-50-ultra-5g",
+   "sku": "LMM-26980",
+   "kind": "LMM",
+   "sourceId": 26980,
+   "name": "Tecno Camon 50 Ultra 5G (512GB/8GB; 50MP Triple Camera; 6500mAh)",
+   "category": "smartphones",
+   "priceCents": 5399900,
+   "compareAtCents": 5750000,
+   "costCents": 4643900,
+   "variants": []
+  },
+  {
+   "slug": "tecno-pop-20",
+   "sku": "LMM-22637",
+   "kind": "LMM",
+   "sourceId": 22637,
+   "name": "Tecno Pop 20 (128GB/4GB; 13MP Dual Camera; 5000mAh)",
+   "category": "smartphones",
+   "priceCents": 1399900,
+   "compareAtCents": 1550000,
+   "costCents": 1203900,
+   "variants": [
+    {
+     "name": "128GB",
+     "priceCents": 1549900,
+     "compareAtCents": 1750000,
+     "costCents": 1332900
+    },
+    {
+     "name": "64GB",
+     "priceCents": 1399900,
+     "compareAtCents": 1550000,
+     "costCents": 1203900
+    }
+   ]
+  },
+  {
+   "slug": "infinix-note-60-pro",
+   "sku": "LMM-24037",
+   "kind": "LMM",
+   "sourceId": 24037,
+   "name": "Infinix Note 60 Pro 5G (256GB/8GB; 50MP Pro Camera; 6000mAh)",
+   "category": "smartphones",
+   "priceCents": 4049900,
+   "compareAtCents": 4400000,
+   "costCents": 3482900,
+   "variants": []
+  },
+  {
+   "slug": "oppo-reno-15",
+   "sku": "LMM-24154",
+   "kind": "LMM",
+   "sourceId": 24154,
+   "name": "Oppo Reno 15 5G (512GB/12GB; 50MP Triple Camera; 6500mAh)",
+   "category": "smartphones",
+   "priceCents": 6749900,
+   "compareAtCents": 7600000,
+   "costCents": 5804900,
+   "variants": []
+  },
+  {
+   "slug": "realme-c85-pro",
+   "sku": "LMM-25491",
+   "kind": "LMM",
+   "sourceId": 25491,
+   "name": "Realme C85 Pro (256GB/8GB; 50MP Triple Camera; 7000mAh)",
+   "category": "smartphones",
+   "priceCents": 3049900,
+   "compareAtCents": 3200000,
+   "costCents": 2622900,
+   "variants": []
+  },
+  {
+   "slug": "vivo-v70",
+   "sku": "LMM-24537",
+   "kind": "LMM",
+   "sourceId": 24537,
+   "name": "Vivo V70 5G (512GB/12GB; 50MP Triple Camera; 6500mAh)",
+   "category": "smartphones",
+   "priceCents": 6949900,
+   "compareAtCents": 7250000,
+   "costCents": 5976900,
+   "variants": [
+    {
+     "name": "512GB",
+     "priceCents": 8349900,
+     "compareAtCents": 8700000,
+     "costCents": 7180900
+    },
+    {
+     "name": "256GB",
+     "priceCents": 6949900,
+     "compareAtCents": 7250000,
+     "costCents": 5976900
+    }
+   ]
+  },
+  {
+   "slug": "infinix-note-edge",
+   "sku": "LMM-22331",
+   "kind": "LMM",
+   "sourceId": 22331,
+   "name": "Infinix Note Edge 5G (256GB/8GB; 50MP Pro Camera; 6150mAh)",
+   "category": "smartphones",
+   "priceCents": 3149900,
+   "compareAtCents": 3450000,
+   "costCents": 2708900,
+   "variants": []
+  },
+  {
+   "slug": "vivo-v70-fe",
+   "sku": "LMM-24565",
+   "kind": "LMM",
+   "sourceId": 24565,
+   "name": "Vivo V70 FE (512GB/8GB; 200MP Triple Camera; 7000mAh)",
+   "category": "smartphones",
+   "priceCents": 4999900,
+   "compareAtCents": 5200000,
+   "costCents": 4299900,
+   "variants": [
+    {
+     "name": "256GB",
+     "priceCents": 4999900,
+     "compareAtCents": 5200000,
+     "costCents": 4299900
+    },
+    {
+     "name": "512GB",
+     "priceCents": 5849900,
+     "compareAtCents": 6100000,
+     "costCents": 5030900
+    }
+   ]
+  },
+  {
+   "slug": "tecno-megapad-se",
+   "sku": "LMM-21688",
+   "kind": "LMM",
+   "sourceId": 21688,
+   "name": "Tecno MegaPad SE (128GB/4GB; 8MP Dual Camera; 7000mAh)",
+   "category": "tablets",
+   "priceCents": 1799900,
+   "compareAtCents": 2100000,
+   "costCents": 1547900,
+   "variants": []
+  },
+  {
+   "slug": "redmi-a5",
+   "sku": "LMM-21103",
+   "kind": "LMM",
+   "sourceId": 21103,
+   "name": "Redmi A5 (128GB/4GB; 32MP AI Dual Camera; 5200mAh)",
+   "category": "smartphones",
+   "priceCents": 929900,
+   "compareAtCents": 1000000,
+   "costCents": 799700,
+   "variants": [
+    {
+     "name": "128GB",
+     "priceCents": 1099900,
+     "compareAtCents": 1200000,
+     "costCents": 945900
+    },
+    {
+     "name": "64GB",
+     "priceCents": 929900,
+     "compareAtCents": 1000000,
+     "costCents": 799700
+    }
+   ]
+  },
+  {
+   "slug": "samsung-43-inch-4k-crystal-uhd-smart-tv-43u8000f",
+   "sku": "LMM-21027",
+   "kind": "LMM",
+   "sourceId": 21027,
+   "name": "Samsung 43 inch Crystal UHD 4K HDR Smart TV – 43U8000F",
+   "category": "tvs",
+   "priceCents": 3749900,
+   "compareAtCents": 4400000,
+   "costCents": 3224900,
+   "variants": []
+  },
+  {
+   "slug": "samsung-43-inch-full-hd-smart-tv-43f6000f",
+   "sku": "LMM-20999",
+   "kind": "LMM",
+   "sourceId": 20999,
+   "name": "Samsung 43 inch Full HD Smart TV – 43F6000F",
+   "category": "tvs",
+   "priceCents": 3099900,
+   "compareAtCents": 3900000,
+   "costCents": 2665900,
+   "variants": []
+  },
+  {
+   "slug": "samsung-32-inch-full-hd-smart-tv-32h5000f",
+   "sku": "LMM-27887",
+   "kind": "LMM",
+   "sourceId": 27887,
+   "name": "Samsung 32-Inch HD Smart TV – H5000F",
+   "category": "tvs",
+   "priceCents": 1949900,
+   "compareAtCents": 2550000,
+   "costCents": 1676900,
+   "variants": []
+  },
+  {
+   "slug": "samsung-a17",
+   "sku": "LMM-20087",
+   "kind": "LMM",
+   "sourceId": 20087,
+   "name": "Samsung A17 (128GB/4GB; 50MP Triple Camera; 5000mAh)",
+   "category": "smartphones",
+   "priceCents": 2099900,
+   "compareAtCents": 2350000,
+   "costCents": 1805900,
+   "variants": [
+    {
+     "name": "4GB",
+     "priceCents": 2099900,
+     "compareAtCents": 2350000,
+     "costCents": 1805900
+    },
+    {
+     "name": "6GB",
+     "priceCents": 2549900,
+     "compareAtCents": 2800000,
+     "costCents": 2192900
+    }
+   ]
+  },
+  {
+   "slug": "infinix-zero-flip",
+   "sku": "LMM-42006",
+   "kind": "LMM",
+   "sourceId": 42006,
+   "name": "Infinix Zero Flip 5G (512GB/8GB; 50MP Camera; 4720mAh)",
+   "category": "smartphones",
+   "priceCents": 4049900,
+   "compareAtCents": 6350000,
+   "costCents": 3482900,
+   "variants": []
+  },
+  {
+   "slug": "samsung-a56-5g",
+   "sku": "LMM-13687",
+   "kind": "LMM",
+   "sourceId": 13687,
+   "name": "Samsung A56 5G (256GB/8GB; 50MP Triple Camera; 5000mAh)",
+   "category": "smartphones",
+   "priceCents": 3999900,
+   "compareAtCents": 4350000,
+   "costCents": 3439900,
+   "variants": [
+    {
+     "name": "128GB",
+     "priceCents": 3999900,
+     "compareAtCents": 4350000,
+     "costCents": 3439900
+    },
+    {
+     "name": "256GB",
+     "priceCents": 4399900,
+     "compareAtCents": 4850000,
+     "costCents": 3783900
+    }
+   ]
+  },
+  {
+   "slug": "samsung-a36",
+   "sku": "LMM-13682",
+   "kind": "LMM",
+   "sourceId": 13682,
+   "name": "Samsung A36 5G (256GB/8GB; 50MP Triple Camera; 5000mAh)",
+   "category": "smartphones",
+   "priceCents": 3249900,
+   "compareAtCents": 3600000,
+   "costCents": 2794900,
+   "variants": [
+    {
+     "name": "128GB",
+     "priceCents": 3249900,
+     "compareAtCents": 3600000,
+     "costCents": 2794900
+    },
+    {
+     "name": "256GB",
+     "priceCents": 3699900,
+     "compareAtCents": 4000000,
+     "costCents": 3181900
+    }
+   ]
+  },
+  {
+   "slug": "samsung-a26",
+   "sku": "LMM-13673",
+   "kind": "LMM",
+   "sourceId": 13673,
+   "name": "Samsung A26 5G (256GB/8GB; 50MP Triple Camera; 5000mAh)",
+   "category": "smartphones",
+   "priceCents": 2699900,
+   "compareAtCents": 3050000,
+   "costCents": 2321900,
+   "variants": [
+    {
+     "name": "128GB",
+     "priceCents": 2699900,
+     "compareAtCents": 3050000,
+     "costCents": 2321900
+    },
+    {
+     "name": "256GB",
+     "priceCents": 3149900,
+     "compareAtCents": 3500000,
+     "costCents": 2708900
+    }
+   ]
+  },
+  {
+   "slug": "samsung-a06",
+   "sku": "LMM-11842",
+   "kind": "LMM",
+   "sourceId": 11842,
+   "name": "Samsung A06 (128GB/4GB; 50MP Dual Camera; 5000mAh)",
+   "category": "smartphones",
+   "priceCents": 1249900,
+   "compareAtCents": 1450000,
+   "costCents": 1074900,
+   "variants": [
+    {
+     "name": "128GB",
+     "priceCents": 1499900,
+     "compareAtCents": 1750000,
+     "costCents": 1289900
+    },
+    {
+     "name": "64GB",
+     "priceCents": 1249900,
+     "compareAtCents": 1450000,
+     "costCents": 1074900
+    }
+   ]
+  },
+  {
+   "slug": "philips-s7710-omni-10",
+   "sku": "LMM-18523",
+   "kind": "LMM",
+   "sourceId": 18523,
+   "name": "Philips Omni 10 (256GB/8GB; 108MP Dual Camera; 5000mAh)",
+   "category": "smartphones",
+   "priceCents": 1399900,
+   "compareAtCents": 1500000,
+   "costCents": 1203900,
+   "variants": []
+  },
+  {
+   "slug": "philips-s6310-essence-20",
+   "sku": "LMM-18491",
+   "kind": "LMM",
+   "sourceId": 18491,
+   "name": "Philips Essense 20 (256GB/8GB; 50MP Dual Camera; 5000mAh)",
+   "category": "smartphones",
+   "priceCents": 1049900,
+   "compareAtCents": 1150000,
+   "costCents": 902900,
+   "variants": [
+    {
+     "name": "128GB",
+     "priceCents": 1049900,
+     "compareAtCents": 1150000,
+     "costCents": 902900
+    },
+    {
+     "name": "256GB",
+     "priceCents": 1299900,
+     "compareAtCents": 1450000,
+     "costCents": 1117900
+    }
+   ]
+  },
+  {
+   "slug": "philips-s6210-essense-10",
+   "sku": "LMM-18475",
+   "kind": "LMM",
+   "sourceId": 18475,
+   "name": "Philips Essense 10 (128GB/3GB; 13MP Dual Camera; 5000mAh)",
+   "category": "smartphones",
+   "priceCents": 819900,
+   "compareAtCents": 950000,
+   "costCents": 705100,
+   "variants": [
+    {
+     "name": "128GB",
+     "priceCents": 969900,
+     "compareAtCents": 1100000,
+     "costCents": 834100
+    },
+    {
+     "name": "64GB",
+     "priceCents": 819900,
+     "compareAtCents": 950000,
+     "costCents": 705100
+    }
+   ]
+  },
+  {
+   "slug": "apple-iphone-14-pro",
+   "sku": "LMM-21272",
+   "kind": "LMM",
+   "sourceId": 21272,
+   "name": "iPhone 14 Pro (48MP Triple Camera, Apple A16 Bionic Chip – Certified Renewed)",
+   "category": "smartphones",
+   "priceCents": 6749900,
+   "compareAtCents": 7950000,
+   "costCents": 5804900,
+   "variants": [
+    {
+     "name": "256GB",
+     "priceCents": 7249900,
+     "compareAtCents": 8550000,
+     "costCents": 6234900
+    },
+    {
+     "name": "128GB",
+     "priceCents": 6749900,
+     "compareAtCents": 7950000,
+     "costCents": 5804900
+    }
+   ]
+  },
+  {
+   "slug": "motorola-moto-g-power",
+   "sku": "LMM-26555",
+   "kind": "LMM",
+   "sourceId": 26555,
+   "name": "Motorola Moto G Power 5G (128GB/4GB; 50MP Triple Camera; 5000mAh – Certified Renewed)",
+   "category": "smartphones",
+   "priceCents": 1499900,
+   "compareAtCents": 1700000,
+   "costCents": 1289900,
+   "variants": []
+  },
+  {
+   "slug": "apple-iphone-14-pro-max",
+   "sku": "LMM-21274",
+   "kind": "LMM",
+   "sourceId": 21274,
+   "name": "iPhone 14 Pro Max (48MP Triple Camera, Apple A16 Bionic Chip – Certified Renewed)",
+   "category": "smartphones",
+   "priceCents": 7249900,
+   "compareAtCents": 8700000,
+   "costCents": 6234900,
+   "variants": [
+    {
+     "name": "256GB",
+     "priceCents": 7749900,
+     "compareAtCents": 9300000,
+     "costCents": 6664900
+    },
+    {
+     "name": "128GB",
+     "priceCents": 7249900,
+     "compareAtCents": 8700000,
+     "costCents": 6234900
+    }
+   ]
+  },
+  {
+   "slug": "apple-iphone-13-pro-max",
+   "sku": "LMM-21267",
+   "kind": "LMM",
+   "sourceId": 21267,
+   "name": "iPhone 13 Pro Max (12MP Triple Camera, Apple A15 Bionic Chip – Certified Renewed)",
+   "category": "smartphones",
+   "priceCents": 6699900,
+   "compareAtCents": 8000000,
+   "costCents": 5761900,
+   "variants": [
+    {
+     "name": "512GB",
+     "priceCents": 7149900,
+     "compareAtCents": 8550000,
+     "costCents": 6148900
+    },
+    {
+     "name": "256GB",
+     "priceCents": 6699900,
+     "compareAtCents": 8000000,
+     "costCents": 5761900
+    }
+   ]
+  },
+  {
+   "slug": "iphone-13-mini",
+   "sku": "LMM-49706",
+   "kind": "LMM",
+   "sourceId": 49706,
+   "name": "iPhone 13 Mini (12MP Dual Camera, Apple A15 Bionic Chip – Certified Renewed)",
+   "category": "smartphones",
+   "priceCents": 3849900,
+   "compareAtCents": 4600000,
+   "costCents": 3310900,
+   "variants": [
+    {
+     "name": "128GB",
+     "priceCents": 3849900,
+     "compareAtCents": 4600000,
+     "costCents": 3310900
+    },
+    {
+     "name": "256GB",
+     "priceCents": 4349900,
+     "compareAtCents": 5200000,
+     "costCents": 3740900
+    }
+   ]
+  },
+  {
+   "slug": "samsung-galaxy-s22-plus",
+   "sku": "LMM-43655",
+   "kind": "LMM",
+   "sourceId": 43655,
+   "name": "Galaxy S22 Plus (128GB/8GB; 50MP Triple Camera; 4500mAh – Certified Renewed)",
+   "category": "smartphones",
+   "priceCents": 3249900,
+   "compareAtCents": 3650000,
+   "costCents": 2794900,
+   "variants": []
+  },
+  {
+   "slug": "apple-iphone-13-pro",
+   "sku": "LMM-21264",
+   "kind": "LMM",
+   "sourceId": 21264,
+   "name": "iPhone 13 Pro (12MP Triple Camera, Apple A15 Bionic Chip – Certified Renewed)",
+   "category": "smartphones",
+   "priceCents": 5799900,
+   "compareAtCents": 6600000,
+   "costCents": 4987900,
+   "variants": [
+    {
+     "name": "256GB",
+     "priceCents": 6299900,
+     "compareAtCents": 7150000,
+     "costCents": 5417900
+    },
+    {
+     "name": "128GB",
+     "priceCents": 5799900,
+     "compareAtCents": 6600000,
+     "costCents": 4987900
+    }
+   ]
+  },
+  {
+   "slug": "apple-iphone-13",
+   "sku": "LMM-21260",
+   "kind": "LMM",
+   "sourceId": 21260,
+   "name": "iPhone 13 (12MP Dual Camera, Apple A15 Bionic Chip – Certified Renewed)",
+   "category": "smartphones",
+   "priceCents": 4699900,
+   "compareAtCents": 5500000,
+   "costCents": 4041900,
+   "variants": [
+    {
+     "name": "256GB",
+     "priceCents": 5249900,
+     "compareAtCents": 6200000,
+     "costCents": 4514900
+    },
+    {
+     "name": "128GB",
+     "priceCents": 4699900,
+     "compareAtCents": 5500000,
+     "costCents": 4041900
+    }
+   ]
+  },
+  {
+   "slug": "iphone-12-mini",
+   "sku": "LMM-26259",
+   "kind": "LMM",
+   "sourceId": 26259,
+   "name": "iPhone 12 Mini (12MP Dual Camera, Apple A14 Bionic Chip – Certified Renewed)",
+   "category": "smartphones",
+   "priceCents": 3549900,
+   "compareAtCents": 4150000,
+   "costCents": 3052900,
+   "variants": []
+  },
+  {
+   "slug": "apple-iphone-12-pro-max",
+   "sku": "LMM-21258",
+   "kind": "LMM",
+   "sourceId": 21258,
+   "name": "iPhone 12 Pro Max (12MP Triple Camera, Apple A14 Bionic Chip – Certified Renewed)",
+   "category": "smartphones",
+   "priceCents": 5099900,
+   "compareAtCents": 6300000,
+   "costCents": 4385900,
+   "variants": [
+    {
+     "name": "256GB",
+     "priceCents": 5599900,
+     "compareAtCents": 6900000,
+     "costCents": 4815900
+    },
+    {
+     "name": "128GB",
+     "priceCents": 5099900,
+     "compareAtCents": 6300000,
+     "costCents": 4385900
+    }
+   ]
+  },
+  {
+   "slug": "apple-iphone-12-pro",
+   "sku": "LMM-21255",
+   "kind": "LMM",
+   "sourceId": 21255,
+   "name": "iPhone 12 Pro (12MP Triple Camera, Apple A14 Bionic Chip – Certified Renewed)",
+   "category": "smartphones",
+   "priceCents": 4349900,
+   "compareAtCents": 5050000,
+   "costCents": 3740900,
+   "variants": [
+    {
+     "name": "256GB",
+     "priceCents": 4999900,
+     "compareAtCents": 5850000,
+     "costCents": 4299900
+    },
+    {
+     "name": "128GB",
+     "priceCents": 4349900,
+     "compareAtCents": 5050000,
+     "costCents": 3740900
+    }
+   ]
+  },
+  {
+   "slug": "apple-iphone-12",
+   "sku": "LMM-21247",
+   "kind": "LMM",
+   "sourceId": 21247,
+   "name": "iPhone 12 (12MP Dual Camera, Apple A14 Bionic Chip – Certified Renewed)",
+   "category": "smartphones",
+   "priceCents": 3649900,
+   "compareAtCents": 4300000,
+   "costCents": 3138900,
+   "variants": [
+    {
+     "name": "256GB",
+     "priceCents": 4149900,
+     "compareAtCents": 4900000,
+     "costCents": 3568900
+    },
+    {
+     "name": "128GB",
+     "priceCents": 3649900,
+     "compareAtCents": 4300000,
+     "costCents": 3138900
+    }
+   ]
+  },
+  {
+   "slug": "samsung-galaxy-s20-ultra",
+   "sku": "LMM-22860",
+   "kind": "LMM",
+   "sourceId": 22860,
+   "name": "Galaxy S20 Ultra (128GB/8GB; 108MP Quad Camera; 5000mAh – Certified Renewed)",
+   "category": "smartphones",
+   "priceCents": 3099900,
+   "compareAtCents": 3600000,
+   "costCents": 2665900,
+   "variants": []
+  },
+  {
+   "slug": "iphone-18-pro-max",
+   "sku": "LMM-49698",
+   "kind": "LMM",
+   "sourceId": 49698,
+   "name": "iPhone 18 Pro Max (48MP Pro Fusion Camera, Apple A20 Pro Chip – Brand New)",
+   "category": "smartphones",
+   "priceCents": 17899900,
+   "compareAtCents": 19500000,
+   "costCents": 15393900,
+   "variants": [
+    {
+     "name": "256GB",
+     "priceCents": 17899900,
+     "compareAtCents": 19500000,
+     "costCents": 15393900
+    },
+    {
+     "name": "512GB",
+     "priceCents": 20299900,
+     "compareAtCents": 22200000,
+     "costCents": 17457900
+    },
+    {
+     "name": "1TB",
+     "priceCents": 24899900,
+     "compareAtCents": 27200000,
+     "costCents": 21413900
+    }
+   ]
+  },
+  {
+   "slug": "motorola-moto-g-stylus",
+   "sku": "LMM-23785",
+   "kind": "LMM",
+   "sourceId": 23785,
+   "name": "Motorola Moto G Stylus 5G (128GB/8GB; 50MP Dual Camera; 5000mAh – Certified Renewed)",
+   "category": "smartphones",
+   "priceCents": 2199900,
+   "compareAtCents": 2600000,
+   "costCents": 1891900,
+   "variants": []
+  },
+  {
+   "slug": "iphone-17-pro",
+   "sku": "LMM-21301",
+   "kind": "LMM",
+   "sourceId": 21301,
+   "name": "iPhone 17 Pro (48MP Pro Fusion Camera, Apple A19 Pro Chip – Brand New)",
+   "category": "smartphones",
+   "priceCents": 14299900,
+   "compareAtCents": 15200000,
+   "costCents": 12297900,
+   "variants": [
+    {
+     "name": "512GB",
+     "priceCents": 16999900,
+     "compareAtCents": 18100000,
+     "costCents": 14619900
+    },
+    {
+     "name": "256GB",
+     "priceCents": 14299900,
+     "compareAtCents": 15200000,
+     "costCents": 12297900
+    }
+   ]
+  },
+  {
+   "slug": "vivo-y05e",
+   "sku": "LMM-44984",
+   "kind": "LMM",
+   "sourceId": 44984,
+   "name": "Vivo Y05E (64GB/4GB; 8MP Camera; 5150mAh)",
+   "category": "smartphones",
+   "priceCents": 1849900,
+   "compareAtCents": 1950000,
+   "costCents": 1590900,
+   "variants": []
+  },
+  {
+   "slug": "redmi-note-17-pro-5g",
+   "sku": "LMM-43160",
+   "kind": "LMM",
+   "sourceId": 43160,
+   "name": "Redmi Note 17 Pro 5G (512GB/8GB; 50MP Dual Camera; 8340mAh)",
+   "category": "smartphones",
+   "priceCents": 3999900,
+   "compareAtCents": 4400000,
+   "costCents": 3439900,
+   "variants": [
+    {
+     "name": "512GB",
+     "priceCents": 4749900,
+     "compareAtCents": 5250000,
+     "costCents": 4084900
+    },
+    {
+     "name": "256GB",
+     "priceCents": 3999900,
+     "compareAtCents": 4400000,
+     "costCents": 3439900
+    }
+   ]
+  },
+  {
+   "slug": "tecno-camon-50-pro",
+   "sku": "LMM-23060",
+   "kind": "LMM",
+   "sourceId": 23060,
+   "name": "Tecno Camon 50 Pro (256GB/8GB; 50MP Triple Camera; 6150mAh)",
+   "category": "smartphones",
+   "priceCents": 4049900,
+   "compareAtCents": 4300000,
+   "costCents": 3482900,
+   "variants": []
+  },
+  {
+   "slug": "oppo-reno-15f-5g",
+   "sku": "LMM-23083",
+   "kind": "LMM",
+   "sourceId": 23083,
+   "name": "Oppo Reno 15F 5G (512GB/12GB; 50MP Triple Camera; 7000mAh)",
+   "category": "smartphones",
+   "priceCents": 5149900,
+   "compareAtCents": 5500000,
+   "costCents": 4428900,
+   "variants": []
+  },
+  {
+   "slug": "honor-x6c",
+   "sku": "LMM-24173",
+   "kind": "LMM",
+   "sourceId": 24173,
+   "name": "Honor X6c (256GB/6GB; 50MP Dual Camera; 5300mAh)",
+   "category": "smartphones",
+   "priceCents": 1699900,
+   "compareAtCents": 1950000,
+   "costCents": 1461900,
+   "variants": [
+    {
+     "name": "128GB",
+     "priceCents": 1699900,
+     "compareAtCents": 1950000,
+     "costCents": 1461900
+    },
+    {
+     "name": "256GB",
+     "priceCents": 1949900,
+     "compareAtCents": 2250000,
+     "costCents": 1676900
+    }
+   ]
+  },
+  {
+   "slug": "samsung-50-inch-4k-crystal-uhd-smart-tv-50u8000f",
+   "sku": "LMM-21037",
+   "kind": "LMM",
+   "sourceId": 21037,
+   "name": "Samsung 50 inch Crystal UHD 4K HDR Smart TV – 50U8000F",
+   "category": "tvs",
+   "priceCents": 4849900,
+   "compareAtCents": 5300000,
+   "costCents": 4170900,
+   "variants": []
+  },
+  {
+   "slug": "samsung-32-inch-smart-led-tv-32h5000f",
+   "sku": "LMM-20935",
+   "kind": "LMM",
+   "sourceId": 20935,
+   "name": "Samsung 32 inch HD Smart TV – 32H5000F",
+   "category": "tvs",
+   "priceCents": 1949900,
+   "compareAtCents": 2550000,
+   "costCents": 1676900,
+   "variants": []
+  },
+  {
+   "slug": "samsung-galaxy-s25-ultra",
+   "sku": "LMM-24978",
+   "kind": "LMM",
+   "sourceId": 24978,
+   "name": "Galaxy S25 Ultra (256GB/12GB; 200MP Quad Camera; 5000mAh – Certified Renewed)",
+   "category": "smartphones",
+   "priceCents": 10899900,
+   "compareAtCents": 11900000,
+   "costCents": 9373900,
+   "variants": []
+  },
+  {
+   "slug": "vivo-y21d",
+   "sku": "LMM-18851",
+   "kind": "LMM",
+   "sourceId": 18851,
+   "name": "Vivo Y21d (256GB/6GB; 50MP Dual Camera; 6500mAh)",
+   "category": "smartphones",
+   "priceCents": 1699900,
+   "compareAtCents": 2050000,
+   "costCents": 1461900,
+   "variants": [
+    {
+     "name": "128GB",
+     "priceCents": 1699900,
+     "compareAtCents": 2050000,
+     "costCents": 1461900
+    },
+    {
+     "name": "256GB",
+     "priceCents": 1999900,
+     "compareAtCents": 2400000,
+     "costCents": 1719900
+    }
+   ]
+  },
+  {
+   "slug": "samsung-galaxy-s22-ultra",
+   "sku": "LMM-25005",
+   "kind": "LMM",
+   "sourceId": 25005,
+   "name": "Galaxy S22 Ultra (256GB/12GB; 108MP Quad Camera; 5000mAh – Certified Renewed)",
+   "category": "smartphones",
+   "priceCents": 5299900,
+   "compareAtCents": 6000000,
+   "costCents": 4557900,
+   "variants": []
+  },
+  {
+   "slug": "samsung-galaxy-s21-ultra",
+   "sku": "LMM-22940",
+   "kind": "LMM",
+   "sourceId": 22940,
+   "name": "Galaxy S21 Ultra (128GB/8GB; 108MP Quad Camera; 5000mAh – Certified Renewed)",
+   "category": "smartphones",
+   "priceCents": 3649900,
+   "compareAtCents": 4200000,
+   "costCents": 3138900,
+   "variants": []
+  },
+  {
+   "slug": "samsung-galaxy-s20-plus",
+   "sku": "LMM-22804",
+   "kind": "LMM",
+   "sourceId": 22804,
+   "name": "Galaxy S20 Plus 5G (128GB/8GB; 64MP Quad Camera; 4500mAh – Certified Renewed)",
+   "category": "smartphones",
+   "priceCents": 2799900,
+   "compareAtCents": 3100000,
+   "costCents": 2407900,
+   "variants": []
+  }
+ ]
+}

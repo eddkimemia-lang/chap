@@ -49,6 +49,7 @@ const CATEGORY_ART_DIR = path.join(ROOT, "public", "categories", "lmm");
 const MANIFEST_FILE = path.join(PRODUCT_IMG_DIR, "manifest.json");
 const CREDITS_FILE = path.join(PRODUCT_IMG_DIR, "CREDITS.md");
 const SNAPSHOT_FILE = path.join(ROOT, "prisma", "lmm-catalog.json");
+const PRICE_BOOK_FILE = path.join(ROOT, "prisma", "price-book.json");
 
 const args = process.argv.slice(2);
 const flag = (name) => args.includes(name);
@@ -1022,7 +1023,7 @@ async function importToDb(catalog, logoResults) {
         deliveryEstimateText: item.deliveryEstimateText,
         weightGrams: item.weightGrams,
         priceCents: item.priceCents,
-        compareAtCents: null,
+        compareAtCents: item.compareAtCents ?? null,
         costCents: item.costCents,
         resellerCommissionPct: null,
         stock: item.stock,
@@ -1041,7 +1042,7 @@ async function importToDb(catalog, logoResults) {
         sku: v.sku,
         options: v.options,
         priceCents: v.priceCents,
-        compareAtCents: null,
+        compareAtCents: v.compareAtCents ?? null,
         costCents: v.costCents,
         stock: v.stock,
         active: v.active,
@@ -1189,6 +1190,36 @@ function writeManifest(catalog, logoResults) {
 }
 
 /**
+ * Apply the audited competitive price book (`prisma/price-book.json`) to the imported catalogue.
+ * The source store's list price is a Lipa Mdogo Mdogo deposit for many products, so prices are
+ * benchmarked against live Kenyan retail prices and stored per product/variant in the price book;
+ * re-running the importer keeps those prices instead of reverting to source deposits.
+ */
+function applyPriceBook(catalog) {
+  if (!existsSync(PRICE_BOOK_FILE)) return 0;
+  const book = JSON.parse(readFileSync(PRICE_BOOK_FILE, "utf8"));
+  const bySlug = new Map((book.products ?? []).filter((p) => p.kind === "LMM").map((p) => [p.slug, p]));
+  let applied = 0;
+  for (const item of catalog) {
+    const entry = bySlug.get(item.slug);
+    if (!entry) continue;
+    item.priceCents = entry.priceCents;
+    item.compareAtCents = entry.compareAtCents ?? null;
+    item.costCents = entry.costCents;
+    const vByName = new Map((entry.variants ?? []).map((v) => [v.name, v]));
+    for (const v of item.variants) {
+      const pv = vByName.get(v.name);
+      if (!pv) continue;
+      v.priceCents = pv.priceCents;
+      v.compareAtCents = pv.compareAtCents ?? null;
+      v.costCents = pv.costCents;
+    }
+    applied += 1;
+  }
+  return applied;
+}
+
+/**
  * Write the DB-ready catalogue snapshot (`prisma/lmm-catalog.json`).
  * `scripts/sync-lmm-catalog.mjs` applies it to a database without network access —
  * used by `vercel-build` so production/preview databases receive the catalogue.
@@ -1226,6 +1257,7 @@ function writeSnapshot(catalog) {
       weightGrams: item.weightGrams,
       deliveryEstimateText: item.deliveryEstimateText,
       priceCents: item.priceCents,
+      compareAtCents: item.compareAtCents ?? null,
       costCents: item.costCents,
       stock: item.stock,
       seoTitle: item.seoTitle,
@@ -1236,6 +1268,7 @@ function writeSnapshot(catalog) {
         sku: v.sku,
         options: v.options,
         priceCents: v.priceCents,
+        compareAtCents: v.compareAtCents ?? null,
         costCents: v.costCents,
         stock: v.stock,
         active: v.active,
@@ -1257,6 +1290,8 @@ async function main() {
   log(`[catalog] ${sourceProducts.length} source products · ${iphoneIds.size} iPhone-category members`);
 
   const catalog = await buildCatalog(sourceProducts, iphoneIds);
+  const priced = applyPriceBook(catalog);
+  if (priced > 0) log(`[pricing] applied competitive price book to ${priced}/${catalog.length} products`);
   const brandsInUse = new Set(catalog.map((p) => p.brand).filter(Boolean));
 
   const categoryCount = {};

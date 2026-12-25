@@ -21,6 +21,7 @@ import { PrismaClient } from "@prisma/client";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SNAPSHOT_FILE = path.join(ROOT, "prisma", "lmm-catalog.json");
+const PRICE_BOOK_FILE = path.join(ROOT, "prisma", "price-book.json");
 const BRAND_LOGO_DIR = path.join(ROOT, "public", "brands");
 
 /** Categories/brands created by earlier importer versions for cars & land — removed if unused. */
@@ -108,6 +109,8 @@ async function main() {
     prunedProducts: 0,
     prunedCategories: 0,
     prunedBrands: 0,
+    pricesUpdated: 0,
+    dealsRebalanced: 0,
   };
 
   try {
@@ -217,7 +220,7 @@ async function main() {
         deliveryEstimateText: item.deliveryEstimateText,
         weightGrams: item.weightGrams,
         priceCents: item.priceCents,
-        compareAtCents: null,
+        compareAtCents: item.compareAtCents ?? null,
         costCents: item.costCents,
         resellerCommissionPct: null,
         stock: item.stock,
@@ -236,7 +239,7 @@ async function main() {
         sku: v.sku,
         options: v.options,
         priceCents: v.priceCents,
-        compareAtCents: null,
+        compareAtCents: v.compareAtCents ?? null,
         costCents: v.costCents,
         stock: v.stock,
         active: v.active,
@@ -315,8 +318,90 @@ async function main() {
       }
     }
 
+    // 7. Apply the competitive price book (prisma/price-book.json) to every product — seeded and
+    //    imported — by slug and variant name, so prices stay in sync with the audited market data.
+    if (existsSync(PRICE_BOOK_FILE)) {
+      const book = JSON.parse(readFileSync(PRICE_BOOK_FILE, "utf8"));
+      for (const entry of book.products ?? []) {
+        const product = await db.product.findUnique({
+          where: { slug: entry.slug },
+          select: {
+            id: true,
+            priceCents: true,
+            compareAtCents: true,
+            costCents: true,
+            variants: { select: { id: true, name: true, priceCents: true, compareAtCents: true, costCents: true } },
+          },
+        });
+        if (!product) continue;
+        let changed = false;
+        if (
+          product.priceCents !== entry.priceCents ||
+          product.compareAtCents !== (entry.compareAtCents ?? null) ||
+          product.costCents !== entry.costCents
+        ) {
+          await db.product.update({
+            where: { id: product.id },
+            data: { priceCents: entry.priceCents, compareAtCents: entry.compareAtCents ?? null, costCents: entry.costCents },
+          });
+          changed = true;
+        }
+        for (const v of entry.variants ?? []) {
+          const match = product.variants.find((pv) => pv.name === v.name);
+          if (!match) continue;
+          if (
+            match.priceCents === v.priceCents &&
+            match.compareAtCents === (v.compareAtCents ?? null) &&
+            match.costCents === v.costCents
+          ) {
+            continue;
+          }
+          await db.productVariant.update({
+            where: { id: match.id },
+            data: { priceCents: v.priceCents, compareAtCents: v.compareAtCents ?? null, costCents: v.costCents },
+          });
+          changed = true;
+        }
+        if (changed) stats.pricesUpdated += 1;
+      }
+    }
+
+    // 8. Rebalance active campaign deals against the new prices: a deal that is now at/above the
+    //    regular price or below the category margin floor gets a sensible discount, or is removed
+    //    when there is no headroom left.
+    const dealRows = await db.campaignProduct.findMany({
+      include: {
+        product: {
+          select: { priceCents: true, costCents: true, minMarginPct: true, category: { select: { minMarginPct: true } } },
+        },
+      },
+    });
+    for (const row of dealRows) {
+      const p = row.product;
+      if (!p.priceCents) continue;
+      const floorPct = Math.max(p.minMarginPct ?? 0, p.category.minMarginPct ?? 8);
+      const cost = p.costCents ?? 0;
+      // Contribution margin after the ~1.5% payment fee must stay at or above the category floor.
+      const floorRaw = cost > 0 ? cost / (1 - (floorPct + 1.5) / 100) : p.priceCents * 0.9;
+      const floorPrice = Math.ceil(floorRaw / 100) * 100; // whole-KES floor
+      const wholeKes = row.dealPriceCents % 100 === 0;
+      if (row.dealPriceCents < p.priceCents && row.dealPriceCents >= floorPrice && wholeKes) continue;
+      let target = Math.min(row.dealPriceCents, Math.floor(p.priceCents * 0.95));
+      target = Math.max(target, floorPrice);
+      // Round to a clean psychological whole-KES price (ending 499/999) without going below floor.
+      const rounded = Math.floor(target / 50000) * 50000 - 100;
+      if (rounded >= floorPrice) target = rounded;
+      target = Math.max(floorPrice, Math.floor(target / 100) * 100);
+      if (target >= p.priceCents || target <= 0) {
+        await db.campaignProduct.delete({ where: { id: row.id } });
+      } else {
+        await db.campaignProduct.update({ where: { id: row.id }, data: { dealPriceCents: target } });
+      }
+      stats.dealsRebalanced += 1;
+    }
+
     console.log(
-      `[lmm-sync] ${products.length} snapshot products → ${stats.productsCreated} created, ${stats.productsUpdated} updated, ${stats.productsSkipped} skipped · ${stats.variants} variants · ${stats.images} images · ${stats.brandsCreated} brands created · pruned ${stats.prunedProducts} product(s), ${stats.prunedCategories} category(ies), ${stats.prunedBrands} brand(s)`,
+      `[lmm-sync] ${products.length} snapshot products → ${stats.productsCreated} created, ${stats.productsUpdated} updated, ${stats.productsSkipped} skipped · ${stats.variants} variants · ${stats.images} images · ${stats.brandsCreated} brands created · price book applied to ${stats.pricesUpdated} product(s) · deals rebalanced ${stats.dealsRebalanced} · pruned ${stats.prunedProducts} product(s), ${stats.prunedCategories} category(ies), ${stats.prunedBrands} brand(s)`,
     );
   } finally {
     await db.$disconnect();

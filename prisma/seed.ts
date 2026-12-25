@@ -11,7 +11,7 @@
  */
 import { PrismaClient, type Prisma, type Role, type ProductStatus, type OrderStatus, type PaymentStatus, type SubOrderStatus, type CommissionStatus, type SettlementStatus, type RefundStatus } from "@prisma/client";
 import { randomBytes, randomInt, scryptSync } from "node:crypto";
-import { existsSync, mkdirSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import {
   BLOG_POSTS,
@@ -658,6 +658,37 @@ async function main() {
   }
   console.log(`  ✓ ${PRODUCTS.length} products, ${Object.keys(catIds).length} categories`);
 
+  // Apply the audited competitive price book (benchmarked against live Kenyan retail prices).
+  const priceBookPath = join(process.cwd(), "prisma", "price-book.json");
+  if (existsSync(priceBookPath)) {
+    const priceBook = JSON.parse(readFileSync(priceBookPath, "utf8")) as {
+      products: { slug: string; priceCents: number; compareAtCents: number; costCents: number; variants?: { name: string; priceCents: number; compareAtCents: number; costCents: number }[] }[];
+    };
+    let applied = 0;
+    for (const entry of priceBook.products) {
+      const ref = prod[entry.slug];
+      if (!ref) continue;
+      await db.product.update({
+        where: { id: ref.id },
+        data: { priceCents: entry.priceCents, compareAtCents: entry.compareAtCents, costCents: entry.costCents },
+      });
+      for (const v of entry.variants ?? []) {
+        const match = ref.variants.find((x) => x.name === v.name);
+        if (!match) continue;
+        await db.productVariant.update({
+          where: { id: match.id },
+          data: { priceCents: v.priceCents, compareAtCents: v.compareAtCents, costCents: v.costCents },
+        });
+        match.priceCents = v.priceCents;
+        match.costCents = v.costCents;
+      }
+      ref.priceCents = entry.priceCents;
+      ref.costCents = entry.costCents;
+      applied += 1;
+    }
+    console.log(`  ✓ competitive price book applied to ${applied} seeded products`);
+  }
+
   // Warehouse inventory for in-house stock (sums match product.stock)
   for (const [slug, p] of Object.entries(prod)) {
     const def = PRODUCTS.find((x) => x.slug === slug);
@@ -786,7 +817,19 @@ async function main() {
     });
     campaignIds[c.slug] = created.id;
     for (const [ci, [slug, deal]] of c.items.entries()) {
-      await db.campaignProduct.create({ data: { campaignId: created.id, productId: prod[slug].id, dealPriceCents: k(deal), sortOrder: ci } });
+      const ref = prod[slug];
+      const def = PRODUCTS.find((x) => x.slug === slug);
+      const topSlug = def ? parentSlugFor[def.cat] : undefined;
+      const floorPct = (topSlug ? topMeta[topSlug]?.minMarginPct : undefined) ?? 8;
+      // Keep deals below the regular price and above the category margin floor (after ~1.5% fees).
+      const floorRaw = ref.costCents > 0 ? ref.costCents / (1 - (floorPct + 1.5) / 100) : ref.priceCents * 0.9;
+      const floorPrice = Math.ceil(floorRaw / 100) * 100;
+      let dealCents = Math.max(Math.min(k(deal), Math.floor(ref.priceCents * 0.95)), floorPrice);
+      const roundedDeal = Math.floor(dealCents / 50000) * 50000 - 100;
+      if (roundedDeal >= floorPrice) dealCents = roundedDeal;
+      dealCents = Math.max(floorPrice, Math.floor(dealCents / 100) * 100);
+      if (dealCents >= ref.priceCents) continue;
+      await db.campaignProduct.create({ data: { campaignId: created.id, productId: ref.id, dealPriceCents: dealCents, sortOrder: ci } });
     }
   }
 
