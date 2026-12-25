@@ -1,0 +1,2012 @@
+{
+  "generatedAt": "2026-12-25T06:15:31.053Z",
+  "source": "https://lipamdogomdogo.com",
+  "sourceApi": "https://lipamdogomdogo.com/wp-json/wc/store/v1/products",
+  "note": "Product photos and manufacturer brand logos belong to their respective owners. Used here for the CHAP demo catalogue — replace with licensed photography before a commercial launch.",
+  "totals": {
+    "products": 104,
+    "images": 689,
+    "brandLogos": 12
+  },
+  "brandLogos": [
+    {
+      "brand": "Apple",
+      "local": "/brands/apple.webp",
+      "source": "https://lipamdogomdogo.com/wp-content/uploads/2026/02/Apple-Logo.webp"
+    },
+    {
+      "brand": "Samsung",
+      "local": "/brands/samsung.webp",
+      "source": "https://lipamdogomdogo.com/wp-content/uploads/2025/08/Samsung-Logo.webp"
+    },
+    {
+      "brand": "Tecno",
+      "local": "/brands/tecno.webp",
+      "source": "https://lipamdogomdogo.com/wp-content/uploads/2025/08/Tecno-Logo.webp"
+    },
+    {
+      "brand": "Infinix",
+      "local": "/brands/infinix.webp",
+      "source": "https://lipamdogomdogo.com/wp-content/uploads/2025/08/Infinix-Logo.webp"
+    },
+    {
+      "brand": "Itel",
+      "local": "/brands/itel.webp",
+      "source": "https://lipamdogomdogo.com/wp-content/uploads/2025/08/Itel-Logo.webp"
+    },
+    {
+      "brand": "Oppo",
+      "local": "/brands/oppo.webp",
+      "source": "https://lipamdogomdogo.com/wp-content/uploads/2025/08/Oppo-Logo.webp"
+    },
+    {
+      "brand": "Redmi",
+      "local": "/brands/redmi.webp",
+      "source": "https://lipamdogomdogo.com/wp-content/uploads/2025/08/Redmi-Logo.webp"
+    },
+    {
+      "brand": "Vivo",
+      "local": "/brands/vivo.webp",
+      "source": "https://lipamdogomdogo.com/wp-content/uploads/2025/08/vivo-logo.webp"
+    },
+    {
+      "brand": "Realme",
+      "local": "/brands/realme.webp",
+      "source": "https://lipamdogomdogo.com/wp-content/uploads/2024/11/Realme-Logo.webp"
+    },
+    {
+      "brand": "HMD",
+      "local": "/brands/hmd.webp",
+      "source": "https://lipamdogomdogo.com/wp-content/uploads/2025/08/HMD-Logo.webp"
+    },
+    {
+      "brand": "Motorola",
+      "local": "/brands/motorola.webp",
+      "source": "https://lipamdogomdogo.com/wp-content/uploads/2026/06/Motorola-Phones-Logo.webp"
+    },
+    {
+      "brand": "Honor",
+      "local": "/brands/honor.webp",
+      "source": "https://lipamdogomdogo.com/wp-content/uploads/2026/06/Honor-Phones-Logo.webp"
+    }
+  ],
+  "products": [
+    {
+      "id": 49698,
+      "slug": "iphone-18-pro-max",
+      "name": "iPhone 18 Pro Max (48MP Pro Fusion Camera, Apple A20 Pro Chip – Brand New)",
+      "sku": "LMM-49698",
+      "priceKes": 205000,
+      "category": "smartphones",
+      "brand": "Apple",
+      "sourceUrl": "https://lipamdogomdogo.com/product/iphone-18-pro-max/",
+      "images": [
+        "/products/lmm/iphone-18-pro-max/01.webp",
+        "/products/lmm/iphone-18-pro-max/02.webp",
+        "/products/lmm/iphone-18-pro-max/03.webp",
+        "/products/lmm/iphone-18-pro-max/04.webp"
+      ]
+    },
+    {
+      "id": 42262,
+      "slug": "iphone-18-pro",
+      "name": "iPhone 18 Pro (48MP Pro Fusion Camera, Apple A20 Pro Chip – Brand New)",
+      "sku": "LMM-42262",
+      "priceKes": 200000,
+      "category": "smartphones",
+      "brand": "Apple",
+      "sourceUrl": "https://lipamdogomdogo.com/product/iphone-18-pro/",
+      "images": [
+        "/products/lmm/iphone-18-pro/01.webp",
+        "/products/lmm/iphone-18-pro/02.webp",
+        "/products/lmm/iphone-18-pro/03.webp",
+        "/products/lmm/iphone-18-pro/04.webp",
+        "/products/lmm/iphone-18-pro/05.webp",
+        "/products/lmm/iphone-18-pro/06.webp",
+        "/products/lmm/iphone-18-pro/07.webp",
+        "/products/lmm/iphone-18-pro/08.webp",
+        "/products/lmm/iphone-18-pro/09.webp",
+        "/products/lmm/iphone-18-pro/10.webp"
+      ]
+    },
+    {
+      "id": 49699,
+      "slug": "iphone-duo",
+      "name": "iPhone Duo (48MP Dual Fusion Camera, Apple A20 Pro Chip – Brand New)",
+      "sku": "LMM-49699",
+      "priceKes": 310000,
+      "category": "smartphones",
+      "brand": "Apple",
+      "sourceUrl": "https://lipamdogomdogo.com/product/iphone-duo/",
+      "images": [
+        "/products/lmm/iphone-duo/01.webp",
+        "/products/lmm/iphone-duo/02.webp"
+      ]
+    },
+    {
+      "id": 21303,
+      "slug": "iphone-17-pro-max",
+      "name": "iPhone 17 Pro Max (48MP Triple Camera, Apple A19 Pro Chip – Brand New)",
+      "sku": "LMM-21303",
+      "priceKes": 180000,
+      "category": "smartphones",
+      "brand": "Apple",
+      "sourceUrl": "https://lipamdogomdogo.com/product/iphone-17-pro-max/",
+      "images": [
+        "/products/lmm/iphone-17-pro-max/01.webp",
+        "/products/lmm/iphone-17-pro-max/02.webp",
+        "/products/lmm/iphone-17-pro-max/03.webp",
+        "/products/lmm/iphone-17-pro-max/04.webp",
+        "/products/lmm/iphone-17-pro-max/05.webp",
+        "/products/lmm/iphone-17-pro-max/06.webp",
+        "/products/lmm/iphone-17-pro-max/07.webp",
+        "/products/lmm/iphone-17-pro-max/08.webp",
+        "/products/lmm/iphone-17-pro-max/09.webp"
+      ]
+    },
+    {
+      "id": 21301,
+      "slug": "iphone-17-pro",
+      "name": "iPhone 17 Pro (48MP Pro Fusion Camera, Apple A19 Pro Chip – Brand New)",
+      "sku": "LMM-21301",
+      "priceKes": 168000,
+      "category": "smartphones",
+      "brand": "Apple",
+      "sourceUrl": "https://lipamdogomdogo.com/product/iphone-17-pro/",
+      "images": [
+        "/products/lmm/iphone-17-pro/01.webp",
+        "/products/lmm/iphone-17-pro/02.webp",
+        "/products/lmm/iphone-17-pro/03.webp",
+        "/products/lmm/iphone-17-pro/04.webp",
+        "/products/lmm/iphone-17-pro/05.webp",
+        "/products/lmm/iphone-17-pro/06.webp",
+        "/products/lmm/iphone-17-pro/07.webp",
+        "/products/lmm/iphone-17-pro/08.webp",
+        "/products/lmm/iphone-17-pro/09.webp"
+      ]
+    },
+    {
+      "id": 49700,
+      "slug": "iphone-air",
+      "name": "iPhone Air (48MP Fusion Camera, Apple A19 Pro Chip – Brand New)",
+      "sku": "LMM-49700",
+      "priceKes": 125000,
+      "category": "smartphones",
+      "brand": "Apple",
+      "sourceUrl": "https://lipamdogomdogo.com/product/iphone-air/",
+      "images": [
+        "/products/lmm/iphone-air/01.webp",
+        "/products/lmm/iphone-air/02.webp",
+        "/products/lmm/iphone-air/03.webp",
+        "/products/lmm/iphone-air/04.webp"
+      ]
+    },
+    {
+      "id": 21297,
+      "slug": "iphone-17",
+      "name": "iPhone 17 (48MP Dual Fusion Camera, Apple A19 Chip – Brand New)",
+      "sku": "LMM-21297",
+      "priceKes": 120000,
+      "category": "smartphones",
+      "brand": "Apple",
+      "sourceUrl": "https://lipamdogomdogo.com/product/iphone-17/",
+      "images": [
+        "/products/lmm/iphone-17/01.webp",
+        "/products/lmm/iphone-17/02.webp",
+        "/products/lmm/iphone-17/03.webp",
+        "/products/lmm/iphone-17/04.webp",
+        "/products/lmm/iphone-17/05.webp",
+        "/products/lmm/iphone-17/06.webp",
+        "/products/lmm/iphone-17/07.webp",
+        "/products/lmm/iphone-17/08.webp",
+        "/products/lmm/iphone-17/09.webp",
+        "/products/lmm/iphone-17/10.webp",
+        "/products/lmm/iphone-17/11.webp",
+        "/products/lmm/iphone-17/12.webp",
+        "/products/lmm/iphone-17/13.webp"
+      ]
+    },
+    {
+      "id": 49701,
+      "slug": "iphone-17e",
+      "name": "iPhone 17e (48MP Fusion Camera, Apple A19 Chip – Brand New)",
+      "sku": "LMM-49701",
+      "priceKes": 96000,
+      "category": "smartphones",
+      "brand": "Apple",
+      "sourceUrl": "https://lipamdogomdogo.com/product/iphone-17e/",
+      "images": [
+        "/products/lmm/iphone-17e/01.webp",
+        "/products/lmm/iphone-17e/02.webp",
+        "/products/lmm/iphone-17e/03.webp"
+      ]
+    },
+    {
+      "id": 21288,
+      "slug": "iphone-16-pro-max",
+      "name": "iPhone 16 Pro Max (48MP Triple Camera, Apple A18 Pro Chip – Brand New)",
+      "sku": "LMM-21288",
+      "priceKes": 160000,
+      "category": "smartphones",
+      "brand": "Apple",
+      "sourceUrl": "https://lipamdogomdogo.com/product/iphone-16-pro-max/",
+      "images": [
+        "/products/lmm/iphone-16-pro-max/01.webp",
+        "/products/lmm/iphone-16-pro-max/02.webp",
+        "/products/lmm/iphone-16-pro-max/03.webp",
+        "/products/lmm/iphone-16-pro-max/04.webp",
+        "/products/lmm/iphone-16-pro-max/05.webp",
+        "/products/lmm/iphone-16-pro-max/06.webp",
+        "/products/lmm/iphone-16-pro-max/07.webp",
+        "/products/lmm/iphone-16-pro-max/08.webp",
+        "/products/lmm/iphone-16-pro-max/09.webp",
+        "/products/lmm/iphone-16-pro-max/10.webp",
+        "/products/lmm/iphone-16-pro-max/11.webp"
+      ]
+    },
+    {
+      "id": 49614,
+      "slug": "samsung-a07s",
+      "name": "Samsung A07s (64GB/4GB; 50MP Dual Camera; 5000mAh)",
+      "sku": "LMM-49614",
+      "priceKes": 2500,
+      "category": "smartphones",
+      "brand": "Samsung",
+      "sourceUrl": "https://lipamdogomdogo.com/product/samsung-a07s/",
+      "images": [
+        "/products/lmm/samsung-a07s/01.webp",
+        "/products/lmm/samsung-a07s/02.webp",
+        "/products/lmm/samsung-a07s/03.webp"
+      ]
+    },
+    {
+      "id": 49536,
+      "slug": "itel-washing-machine-8kg-front-load",
+      "name": "Itel Washing Machine (8kg Front Load; 1200 RPM; BLDC Motor)",
+      "sku": "LMM-49536",
+      "priceKes": 9900,
+      "category": "washing-machines",
+      "brand": "Itel",
+      "sourceUrl": "https://lipamdogomdogo.com/product/itel-washing-machine-8kg-front-load/",
+      "images": [
+        "/products/lmm/itel-washing-machine-8kg-front-load/01.webp",
+        "/products/lmm/itel-washing-machine-8kg-front-load/02.webp",
+        "/products/lmm/itel-washing-machine-8kg-front-load/03.webp",
+        "/products/lmm/itel-washing-machine-8kg-front-load/04.webp",
+        "/products/lmm/itel-washing-machine-8kg-front-load/05.webp",
+        "/products/lmm/itel-washing-machine-8kg-front-load/06.webp"
+      ]
+    },
+    {
+      "id": 49517,
+      "slug": "vivo-v80",
+      "name": "Vivo V80 5G (512GB/8GB; 50MP Triple Camera; 7200mAh)",
+      "sku": "LMM-49517",
+      "priceKes": 14000,
+      "category": "smartphones",
+      "brand": "Vivo",
+      "sourceUrl": "https://lipamdogomdogo.com/product/vivo-v80/",
+      "images": [
+        "/products/lmm/vivo-v80/01.webp",
+        "/products/lmm/vivo-v80/02.webp",
+        "/products/lmm/vivo-v80/03.webp"
+      ]
+    },
+    {
+      "id": 45076,
+      "slug": "oppo-reno-16f",
+      "name": "Oppo Reno 16F 5G (256GB/8GB; 50MP Triple Camera; 7000mAh)",
+      "sku": "LMM-45076",
+      "priceKes": 14200,
+      "category": "smartphones",
+      "brand": "Oppo",
+      "sourceUrl": "https://lipamdogomdogo.com/product/oppo-reno-16f/",
+      "images": [
+        "/products/lmm/oppo-reno-16f/01.webp",
+        "/products/lmm/oppo-reno-16f/02.webp",
+        "/products/lmm/oppo-reno-16f/03.webp",
+        "/products/lmm/oppo-reno-16f/04.webp"
+      ]
+    },
+    {
+      "id": 45051,
+      "slug": "oppo-reno-16",
+      "name": "Oppo Reno 16 5G (256GB/8GB; 50MP Triple Camera; 6700mAh)",
+      "sku": "LMM-45051",
+      "priceKes": 16300,
+      "category": "smartphones",
+      "brand": "Oppo",
+      "sourceUrl": "https://lipamdogomdogo.com/product/oppo-reno-16/",
+      "images": [
+        "/products/lmm/oppo-reno-16/01.webp",
+        "/products/lmm/oppo-reno-16/02.webp",
+        "/products/lmm/oppo-reno-16/03.webp",
+        "/products/lmm/oppo-reno-16/04.webp",
+        "/products/lmm/oppo-reno-16/05.webp"
+      ]
+    },
+    {
+      "id": 44984,
+      "slug": "vivo-y05e",
+      "name": "Vivo Y05E (64GB/4GB; 8MP Camera; 5150mAh)",
+      "sku": "LMM-44984",
+      "priceKes": 2000,
+      "category": "smartphones",
+      "brand": "Vivo",
+      "sourceUrl": "https://lipamdogomdogo.com/product/vivo-y05e/",
+      "images": [
+        "/products/lmm/vivo-y05e/01.webp",
+        "/products/lmm/vivo-y05e/02.webp",
+        "/products/lmm/vivo-y05e/03.webp",
+        "/products/lmm/vivo-y05e/04.webp",
+        "/products/lmm/vivo-y05e/05.webp",
+        "/products/lmm/vivo-y05e/06.webp",
+        "/products/lmm/vivo-y05e/07.webp",
+        "/products/lmm/vivo-y05e/08.webp",
+        "/products/lmm/vivo-y05e/09.webp"
+      ]
+    },
+    {
+      "id": 44790,
+      "slug": "mkopa-x4e",
+      "name": "MKOPA X4e (64GB/4GB; 13MP Dual Camera; 5000mAh)",
+      "sku": "LMM-44790",
+      "priceKes": 2500,
+      "category": "smartphones",
+      "brand": "HMD",
+      "sourceUrl": "https://lipamdogomdogo.com/product/mkopa-x4e/",
+      "images": [
+        "/products/lmm/mkopa-x4e/01.webp"
+      ]
+    },
+    {
+      "id": 44774,
+      "slug": "mkopa-x4",
+      "name": "MKOPA X4 (128GB/4GB; 50MP Dual Camera; 5000mAh)",
+      "sku": "LMM-44774",
+      "priceKes": 3100,
+      "category": "smartphones",
+      "brand": "HMD",
+      "sourceUrl": "https://lipamdogomdogo.com/product/mkopa-x4/",
+      "images": [
+        "/products/lmm/mkopa-x4/01.webp"
+      ]
+    },
+    {
+      "id": 44763,
+      "slug": "samsung-a08",
+      "name": "Samsung A08 (64GB/4GB; 50MP Dual Camera; 6000mAh)",
+      "sku": "LMM-44763",
+      "priceKes": 4800,
+      "category": "smartphones",
+      "brand": "Samsung",
+      "sourceUrl": "https://lipamdogomdogo.com/product/samsung-a08/",
+      "images": [
+        "/products/lmm/samsung-a08/01.webp"
+      ]
+    },
+    {
+      "id": 44752,
+      "slug": "samsung-a18",
+      "name": "Samsung A18 (128GB/4GB; 50MP Triple Camera; 5000mAh)",
+      "sku": "LMM-44752",
+      "priceKes": 7200,
+      "category": "smartphones",
+      "brand": "Samsung",
+      "sourceUrl": "https://lipamdogomdogo.com/product/samsung-a18/",
+      "images": [
+        "/products/lmm/samsung-a18/01.webp"
+      ]
+    },
+    {
+      "id": 43720,
+      "slug": "itel-power-80",
+      "name": "Itel Power 80 (128GB/4GB; 50MP Dual Camera; 7000mAh)",
+      "sku": "LMM-43720",
+      "priceKes": 4500,
+      "category": "smartphones",
+      "brand": "Itel",
+      "sourceUrl": "https://lipamdogomdogo.com/product/itel-power-80/",
+      "images": [
+        "/products/lmm/itel-power-80/01.webp"
+      ]
+    },
+    {
+      "id": 43160,
+      "slug": "redmi-note-17-pro-5g",
+      "name": "Redmi Note 17 Pro 5G (512GB/8GB; 50MP Dual Camera; 8340mAh)",
+      "sku": "LMM-43160",
+      "priceKes": 4000,
+      "category": "smartphones",
+      "brand": "Redmi",
+      "sourceUrl": "https://lipamdogomdogo.com/product/redmi-note-17-pro-5g/",
+      "images": [
+        "/products/lmm/redmi-note-17-pro-5g/01.webp",
+        "/products/lmm/redmi-note-17-pro-5g/02.webp",
+        "/products/lmm/redmi-note-17-pro-5g/03.webp",
+        "/products/lmm/redmi-note-17-pro-5g/04.webp",
+        "/products/lmm/redmi-note-17-pro-5g/05.webp"
+      ]
+    },
+    {
+      "id": 43117,
+      "slug": "redmi-note-17",
+      "name": "Redmi Note 17 (256GB/8GB; 50MP Dual Camera; 7700mAh)",
+      "sku": "LMM-43117",
+      "priceKes": 2600,
+      "category": "smartphones",
+      "brand": "Redmi",
+      "sourceUrl": "https://lipamdogomdogo.com/product/redmi-note-17/",
+      "images": [
+        "/products/lmm/redmi-note-17/01.webp"
+      ]
+    },
+    {
+      "id": 21290,
+      "slug": "apple-iphone-16-pro",
+      "name": "iPhone 16 Pro (48MP Triple Camera, Apple A18 Pro Chip – Brand New)",
+      "sku": "LMM-21290",
+      "priceKes": 145000,
+      "category": "smartphones",
+      "brand": "Apple",
+      "sourceUrl": "https://lipamdogomdogo.com/product/apple-iphone-16-pro/",
+      "images": [
+        "/products/lmm/apple-iphone-16-pro/01.webp",
+        "/products/lmm/apple-iphone-16-pro/02.webp",
+        "/products/lmm/apple-iphone-16-pro/03.webp",
+        "/products/lmm/apple-iphone-16-pro/04.webp",
+        "/products/lmm/apple-iphone-16-pro/05.webp",
+        "/products/lmm/apple-iphone-16-pro/06.webp",
+        "/products/lmm/apple-iphone-16-pro/07.webp",
+        "/products/lmm/apple-iphone-16-pro/08.webp",
+        "/products/lmm/apple-iphone-16-pro/09.webp",
+        "/products/lmm/apple-iphone-16-pro/10.webp",
+        "/products/lmm/apple-iphone-16-pro/11.webp",
+        "/products/lmm/apple-iphone-16-pro/12.webp",
+        "/products/lmm/apple-iphone-16-pro/13.webp"
+      ]
+    },
+    {
+      "id": 41329,
+      "slug": "infinix-gt50-pro",
+      "name": "Infinix GT50 Pro (256GB/12GB; 50MP Dual Camera; 6500mAh)",
+      "sku": "LMM-41329",
+      "priceKes": 8100,
+      "category": "smartphones",
+      "brand": "Infinix",
+      "sourceUrl": "https://lipamdogomdogo.com/product/infinix-gt50-pro/",
+      "images": [
+        "/products/lmm/infinix-gt50-pro/01.webp",
+        "/products/lmm/infinix-gt50-pro/02.webp",
+        "/products/lmm/infinix-gt50-pro/03.webp",
+        "/products/lmm/infinix-gt50-pro/04.webp",
+        "/products/lmm/infinix-gt50-pro/05.webp",
+        "/products/lmm/infinix-gt50-pro/06.webp",
+        "/products/lmm/infinix-gt50-pro/07.webp",
+        "/products/lmm/infinix-gt50-pro/08.webp"
+      ]
+    },
+    {
+      "id": 40744,
+      "slug": "tecno-spark-50-pro",
+      "name": "Tecno Spark 50 Pro (128GB/4GB; 50MP Triple Camera; 6700mAh)",
+      "sku": "LMM-40744",
+      "priceKes": 4800,
+      "category": "smartphones",
+      "brand": "Tecno",
+      "sourceUrl": "https://lipamdogomdogo.com/product/tecno-spark-50-pro/",
+      "images": [
+        "/products/lmm/tecno-spark-50-pro/01.webp",
+        "/products/lmm/tecno-spark-50-pro/02.webp",
+        "/products/lmm/tecno-spark-50-pro/03.webp",
+        "/products/lmm/tecno-spark-50-pro/04.webp"
+      ]
+    },
+    {
+      "id": 27533,
+      "slug": "vivo-y11d",
+      "name": "Vivo Y11d (128GB/4GB; 50MP Dual Camera; 6500mAh)",
+      "sku": "LMM-27533",
+      "priceKes": 4400,
+      "category": "smartphones",
+      "brand": "Vivo",
+      "sourceUrl": "https://lipamdogomdogo.com/product/vivo-y11d/",
+      "images": [
+        "/products/lmm/vivo-y11d/01.webp",
+        "/products/lmm/vivo-y11d/02.webp",
+        "/products/lmm/vivo-y11d/03.webp",
+        "/products/lmm/vivo-y11d/04.webp",
+        "/products/lmm/vivo-y11d/05.webp",
+        "/products/lmm/vivo-y11d/06.webp",
+        "/products/lmm/vivo-y11d/07.webp"
+      ]
+    },
+    {
+      "id": 27511,
+      "slug": "vivo-y500",
+      "name": "Vivo Y500 (256GB/8GB; 50MP Sony Camera; 8100mAh)",
+      "sku": "LMM-27511",
+      "priceKes": 7100,
+      "category": "smartphones",
+      "brand": "Vivo",
+      "sourceUrl": "https://lipamdogomdogo.com/product/vivo-y500/",
+      "images": [
+        "/products/lmm/vivo-y500/01.webp",
+        "/products/lmm/vivo-y500/02.webp",
+        "/products/lmm/vivo-y500/03.webp",
+        "/products/lmm/vivo-y500/04.webp",
+        "/products/lmm/vivo-y500/05.webp",
+        "/products/lmm/vivo-y500/06.webp",
+        "/products/lmm/vivo-y500/07.webp"
+      ]
+    },
+    {
+      "id": 49702,
+      "slug": "iphone-16-plus",
+      "name": "iPhone 16 Plus (48MP Dual Camera, Apple A18 Chip – Brand New)",
+      "sku": "LMM-49702",
+      "priceKes": 114000,
+      "category": "smartphones",
+      "brand": "Apple",
+      "sourceUrl": "https://lipamdogomdogo.com/product/iphone-16-plus/",
+      "images": [
+        "/products/lmm/iphone-16-plus/01.webp",
+        "/products/lmm/iphone-16-plus/02.webp",
+        "/products/lmm/iphone-16-plus/03.webp",
+        "/products/lmm/iphone-16-plus/04.webp",
+        "/products/lmm/iphone-16-plus/05.webp"
+      ]
+    },
+    {
+      "id": 21285,
+      "slug": "apple-iphone-16",
+      "name": "iPhone 16 (48MP Dual Camera, Apple A18 Chip – Brand New)",
+      "sku": "LMM-21285",
+      "priceKes": 100000,
+      "category": "smartphones",
+      "brand": "Apple",
+      "sourceUrl": "https://lipamdogomdogo.com/product/apple-iphone-16/",
+      "images": [
+        "/products/lmm/apple-iphone-16/01.webp",
+        "/products/lmm/apple-iphone-16/02.webp",
+        "/products/lmm/apple-iphone-16/03.webp",
+        "/products/lmm/apple-iphone-16/04.webp",
+        "/products/lmm/apple-iphone-16/05.webp",
+        "/products/lmm/apple-iphone-16/06.webp",
+        "/products/lmm/apple-iphone-16/07.webp",
+        "/products/lmm/apple-iphone-16/08.webp",
+        "/products/lmm/apple-iphone-16/09.webp",
+        "/products/lmm/apple-iphone-16/10.webp",
+        "/products/lmm/apple-iphone-16/11.webp"
+      ]
+    },
+    {
+      "id": 49703,
+      "slug": "iphone-16e",
+      "name": "iPhone 16e (48MP Fusion Camera, Apple A18 Chip – Brand New)",
+      "sku": "LMM-49703",
+      "priceKes": 79000,
+      "category": "smartphones",
+      "brand": "Apple",
+      "sourceUrl": "https://lipamdogomdogo.com/product/iphone-16e/",
+      "images": [
+        "/products/lmm/iphone-16e/01.webp",
+        "/products/lmm/iphone-16e/02.webp"
+      ]
+    },
+    {
+      "id": 21280,
+      "slug": "apple-iphone-15-pro-max",
+      "name": "iPhone 15 Pro Max (48MP Triple Camera, A17 Pro Chip – Certified Renewed)",
+      "sku": "LMM-21280",
+      "priceKes": 101000,
+      "category": "smartphones",
+      "brand": "Apple",
+      "sourceUrl": "https://lipamdogomdogo.com/product/apple-iphone-15-pro-max/",
+      "images": [
+        "/products/lmm/apple-iphone-15-pro-max/01.webp",
+        "/products/lmm/apple-iphone-15-pro-max/02.webp",
+        "/products/lmm/apple-iphone-15-pro-max/03.webp",
+        "/products/lmm/apple-iphone-15-pro-max/04.webp",
+        "/products/lmm/apple-iphone-15-pro-max/05.webp",
+        "/products/lmm/apple-iphone-15-pro-max/06.webp",
+        "/products/lmm/apple-iphone-15-pro-max/07.webp",
+        "/products/lmm/apple-iphone-15-pro-max/08.webp",
+        "/products/lmm/apple-iphone-15-pro-max/09.webp",
+        "/products/lmm/apple-iphone-15-pro-max/10.webp"
+      ]
+    },
+    {
+      "id": 21281,
+      "slug": "apple-iphone-15-pro",
+      "name": "iPhone 15 Pro (48MP Triple Camera, Apple A17 Pro Chip – Certified Renewed)",
+      "sku": "LMM-21281",
+      "priceKes": 90000,
+      "category": "smartphones",
+      "brand": "Apple",
+      "sourceUrl": "https://lipamdogomdogo.com/product/apple-iphone-15-pro/",
+      "images": [
+        "/products/lmm/apple-iphone-15-pro/01.webp",
+        "/products/lmm/apple-iphone-15-pro/02.webp",
+        "/products/lmm/apple-iphone-15-pro/03.webp",
+        "/products/lmm/apple-iphone-15-pro/04.webp",
+        "/products/lmm/apple-iphone-15-pro/05.webp",
+        "/products/lmm/apple-iphone-15-pro/06.webp",
+        "/products/lmm/apple-iphone-15-pro/07.webp",
+        "/products/lmm/apple-iphone-15-pro/08.webp",
+        "/products/lmm/apple-iphone-15-pro/09.webp",
+        "/products/lmm/apple-iphone-15-pro/10.webp",
+        "/products/lmm/apple-iphone-15-pro/11.webp"
+      ]
+    },
+    {
+      "id": 26824,
+      "slug": "infinix-hot-70-pro",
+      "name": "Infinix Hot 70 Pro 5G (256GB/8GB; 50MP Dual Camera; 6000mAh)",
+      "sku": "LMM-26824",
+      "priceKes": 5200,
+      "category": "smartphones",
+      "brand": "Infinix",
+      "sourceUrl": "https://lipamdogomdogo.com/product/infinix-hot-70-pro/",
+      "images": [
+        "/products/lmm/infinix-hot-70-pro/01.webp",
+        "/products/lmm/infinix-hot-70-pro/02.webp",
+        "/products/lmm/infinix-hot-70-pro/03.webp",
+        "/products/lmm/infinix-hot-70-pro/04.webp",
+        "/products/lmm/infinix-hot-70-pro/05.webp",
+        "/products/lmm/infinix-hot-70-pro/06.webp"
+      ]
+    },
+    {
+      "id": 49704,
+      "slug": "iphone-15-plus",
+      "name": "iPhone 15 Plus (48MP Dual Camera, Apple A16 Bionic Chip – Certified Renewed)",
+      "sku": "LMM-49704",
+      "priceKes": 75000,
+      "category": "smartphones",
+      "brand": "Apple",
+      "sourceUrl": "https://lipamdogomdogo.com/product/iphone-15-plus/",
+      "images": [
+        "/products/lmm/iphone-15-plus/01.webp",
+        "/products/lmm/iphone-15-plus/02.webp",
+        "/products/lmm/iphone-15-plus/03.webp",
+        "/products/lmm/iphone-15-plus/04.webp",
+        "/products/lmm/iphone-15-plus/05.webp"
+      ]
+    },
+    {
+      "id": 26483,
+      "slug": "infinix-hot-70",
+      "name": "Infinix Hot 70 (128GB/4GB; 50MP Dual Camera; 6000mAh)",
+      "sku": "LMM-26483",
+      "priceKes": 4400,
+      "category": "smartphones",
+      "brand": "Infinix",
+      "sourceUrl": "https://lipamdogomdogo.com/product/infinix-hot-70/",
+      "images": [
+        "/products/lmm/infinix-hot-70/01.webp",
+        "/products/lmm/infinix-hot-70/02.webp",
+        "/products/lmm/infinix-hot-70/03.webp",
+        "/products/lmm/infinix-hot-70/04.webp",
+        "/products/lmm/infinix-hot-70/05.webp",
+        "/products/lmm/infinix-hot-70/06.webp",
+        "/products/lmm/infinix-hot-70/07.webp",
+        "/products/lmm/infinix-hot-70/08.webp",
+        "/products/lmm/infinix-hot-70/09.webp",
+        "/products/lmm/infinix-hot-70/10.webp",
+        "/products/lmm/infinix-hot-70/11.webp",
+        "/products/lmm/infinix-hot-70/12.webp",
+        "/products/lmm/infinix-hot-70/13.webp"
+      ]
+    },
+    {
+      "id": 23060,
+      "slug": "tecno-camon-50-pro",
+      "name": "Tecno Camon 50 Pro (256GB/8GB; 50MP Triple Camera; 6150mAh)",
+      "sku": "LMM-23060",
+      "priceKes": 9600,
+      "category": "smartphones",
+      "brand": "Tecno",
+      "sourceUrl": "https://lipamdogomdogo.com/product/tecno-camon-50-pro/",
+      "images": [
+        "/products/lmm/tecno-camon-50-pro/01.webp",
+        "/products/lmm/tecno-camon-50-pro/02.webp",
+        "/products/lmm/tecno-camon-50-pro/03.webp",
+        "/products/lmm/tecno-camon-50-pro/04.webp",
+        "/products/lmm/tecno-camon-50-pro/05.webp",
+        "/products/lmm/tecno-camon-50-pro/06.webp"
+      ]
+    },
+    {
+      "id": 27008,
+      "slug": "tecno-pova-curve-2-5g",
+      "name": "Tecno POVA Curve 2 5G (256GB/12GB; 50MP Dual Camera; 8000mAh)",
+      "sku": "LMM-27008",
+      "priceKes": 9800,
+      "category": "smartphones",
+      "brand": "Tecno",
+      "sourceUrl": "https://lipamdogomdogo.com/product/tecno-pova-curve-2-5g/",
+      "images": [
+        "/products/lmm/tecno-pova-curve-2-5g/01.webp",
+        "/products/lmm/tecno-pova-curve-2-5g/02.webp",
+        "/products/lmm/tecno-pova-curve-2-5g/03.webp"
+      ]
+    },
+    {
+      "id": 26980,
+      "slug": "tecno-camon-50-ultra-5g",
+      "name": "Tecno Camon 50 Ultra 5G (512GB/8GB; 50MP Triple Camera; 6500mAh)",
+      "sku": "LMM-26980",
+      "priceKes": 12800,
+      "category": "smartphones",
+      "brand": "Tecno",
+      "sourceUrl": "https://lipamdogomdogo.com/product/tecno-camon-50-ultra-5g/",
+      "images": [
+        "/products/lmm/tecno-camon-50-ultra-5g/01.webp",
+        "/products/lmm/tecno-camon-50-ultra-5g/02.webp",
+        "/products/lmm/tecno-camon-50-ultra-5g/03.webp",
+        "/products/lmm/tecno-camon-50-ultra-5g/04.webp",
+        "/products/lmm/tecno-camon-50-ultra-5g/05.webp"
+      ]
+    },
+    {
+      "id": 22637,
+      "slug": "tecno-pop-20",
+      "name": "Tecno Pop 20 (128GB/4GB; 13MP Dual Camera; 5000mAh)",
+      "sku": "LMM-22637",
+      "priceKes": 3300,
+      "category": "smartphones",
+      "brand": "Tecno",
+      "sourceUrl": "https://lipamdogomdogo.com/product/tecno-pop-20/",
+      "images": [
+        "/products/lmm/tecno-pop-20/01.webp",
+        "/products/lmm/tecno-pop-20/02.webp",
+        "/products/lmm/tecno-pop-20/03.webp",
+        "/products/lmm/tecno-pop-20/04.webp",
+        "/products/lmm/tecno-pop-20/05.webp",
+        "/products/lmm/tecno-pop-20/06.webp",
+        "/products/lmm/tecno-pop-20/07.webp",
+        "/products/lmm/tecno-pop-20/08.webp"
+      ]
+    },
+    {
+      "id": 25318,
+      "slug": "tecno-spark-50",
+      "name": "Tecno Spark 50 (128GB/4GB; 50MP Triple Camera; 6700mAh)",
+      "sku": "LMM-25318",
+      "priceKes": 4400,
+      "category": "smartphones",
+      "brand": "Tecno",
+      "sourceUrl": "https://lipamdogomdogo.com/product/tecno-spark-50/",
+      "images": [
+        "/products/lmm/tecno-spark-50/01.webp",
+        "/products/lmm/tecno-spark-50/02.webp",
+        "/products/lmm/tecno-spark-50/03.webp",
+        "/products/lmm/tecno-spark-50/04.webp",
+        "/products/lmm/tecno-spark-50/05.webp",
+        "/products/lmm/tecno-spark-50/06.webp",
+        "/products/lmm/tecno-spark-50/07.webp",
+        "/products/lmm/tecno-spark-50/08.webp",
+        "/products/lmm/tecno-spark-50/09.webp",
+        "/products/lmm/tecno-spark-50/10.webp"
+      ]
+    },
+    {
+      "id": 26464,
+      "slug": "realme-c100i",
+      "name": "Realme C100i (128GB/4GB; 8MP Dual Camera; 5000mAh)",
+      "sku": "LMM-26464",
+      "priceKes": 4100,
+      "category": "smartphones",
+      "brand": "Realme",
+      "sourceUrl": "https://lipamdogomdogo.com/product/realme-c100i/",
+      "images": [
+        "/products/lmm/realme-c100i/01.webp"
+      ]
+    },
+    {
+      "id": 24037,
+      "slug": "infinix-note-60-pro",
+      "name": "Infinix Note 60 Pro 5G (256GB/8GB; 50MP Pro Camera; 6000mAh)",
+      "sku": "LMM-24037",
+      "priceKes": 10200,
+      "category": "smartphones",
+      "brand": "Infinix",
+      "sourceUrl": "https://lipamdogomdogo.com/product/infinix-note-60-pro/",
+      "images": [
+        "/products/lmm/infinix-note-60-pro/01.webp",
+        "/products/lmm/infinix-note-60-pro/02.webp",
+        "/products/lmm/infinix-note-60-pro/03.webp",
+        "/products/lmm/infinix-note-60-pro/04.webp",
+        "/products/lmm/infinix-note-60-pro/05.webp",
+        "/products/lmm/infinix-note-60-pro/06.webp"
+      ]
+    },
+    {
+      "id": 21471,
+      "slug": "oppo-a6-pro",
+      "name": "Oppo A6 Pro 5G (256GB/8GB; 50MP Dual Camera; 7000mAh)",
+      "sku": "LMM-21471",
+      "priceKes": 9600,
+      "category": "smartphones",
+      "brand": "Oppo",
+      "sourceUrl": "https://lipamdogomdogo.com/product/oppo-a6-pro/",
+      "images": [
+        "/products/lmm/oppo-a6-pro/01.webp",
+        "/products/lmm/oppo-a6-pro/02.webp",
+        "/products/lmm/oppo-a6-pro/03.webp",
+        "/products/lmm/oppo-a6-pro/04.webp",
+        "/products/lmm/oppo-a6-pro/05.webp",
+        "/products/lmm/oppo-a6-pro/06.webp",
+        "/products/lmm/oppo-a6-pro/07.webp",
+        "/products/lmm/oppo-a6-pro/08.webp",
+        "/products/lmm/oppo-a6-pro/09.webp",
+        "/products/lmm/oppo-a6-pro/10.webp",
+        "/products/lmm/oppo-a6-pro/11.webp",
+        "/products/lmm/oppo-a6-pro/12.webp"
+      ]
+    },
+    {
+      "id": 24154,
+      "slug": "oppo-reno-15",
+      "name": "Oppo Reno 15 5G (512GB/12GB; 50MP Triple Camera; 6500mAh)",
+      "sku": "LMM-24154",
+      "priceKes": 15200,
+      "category": "smartphones",
+      "brand": "Oppo",
+      "sourceUrl": "https://lipamdogomdogo.com/product/oppo-reno-15/",
+      "images": [
+        "/products/lmm/oppo-reno-15/01.webp",
+        "/products/lmm/oppo-reno-15/02.webp"
+      ]
+    },
+    {
+      "id": 23083,
+      "slug": "oppo-reno-15f-5g",
+      "name": "Oppo Reno 15F 5G (512GB/12GB; 50MP Triple Camera; 7000mAh)",
+      "sku": "LMM-23083",
+      "priceKes": 12200,
+      "category": "smartphones",
+      "brand": "Oppo",
+      "sourceUrl": "https://lipamdogomdogo.com/product/oppo-reno-15f-5g/",
+      "images": [
+        "/products/lmm/oppo-reno-15f-5g/01.webp",
+        "/products/lmm/oppo-reno-15f-5g/02.webp"
+      ]
+    },
+    {
+      "id": 22331,
+      "slug": "infinix-note-edge",
+      "name": "Infinix Note Edge 5G (256GB/8GB; 50MP Pro Camera; 6150mAh)",
+      "sku": "LMM-22331",
+      "priceKes": 7900,
+      "category": "smartphones",
+      "brand": "Infinix",
+      "sourceUrl": "https://lipamdogomdogo.com/product/infinix-note-edge/",
+      "images": [
+        "/products/lmm/infinix-note-edge/01.webp",
+        "/products/lmm/infinix-note-edge/02.webp",
+        "/products/lmm/infinix-note-edge/03.webp",
+        "/products/lmm/infinix-note-edge/04.webp",
+        "/products/lmm/infinix-note-edge/05.webp",
+        "/products/lmm/infinix-note-edge/06.webp",
+        "/products/lmm/infinix-note-edge/07.webp",
+        "/products/lmm/infinix-note-edge/08.webp",
+        "/products/lmm/infinix-note-edge/09.webp",
+        "/products/lmm/infinix-note-edge/10.webp",
+        "/products/lmm/infinix-note-edge/11.webp",
+        "/products/lmm/infinix-note-edge/12.webp",
+        "/products/lmm/infinix-note-edge/13.webp",
+        "/products/lmm/infinix-note-edge/14.webp"
+      ]
+    },
+    {
+      "id": 25491,
+      "slug": "realme-c85-pro",
+      "name": "Realme C85 Pro (256GB/8GB; 50MP Triple Camera; 7000mAh)",
+      "sku": "LMM-25491",
+      "priceKes": 7200,
+      "category": "smartphones",
+      "brand": "Realme",
+      "sourceUrl": "https://lipamdogomdogo.com/product/realme-c85-pro/",
+      "images": [
+        "/products/lmm/realme-c85-pro/01.webp"
+      ]
+    },
+    {
+      "id": 25425,
+      "slug": "itel-city-200",
+      "name": "Itel City 200 (128GB/4GB; 50MP Dual Camera; 5200mAh)",
+      "sku": "LMM-25425",
+      "priceKes": 3600,
+      "category": "smartphones",
+      "brand": "Itel",
+      "sourceUrl": "https://lipamdogomdogo.com/product/itel-city-200/",
+      "images": [
+        "/products/lmm/itel-city-200/01.webp",
+        "/products/lmm/itel-city-200/02.webp",
+        "/products/lmm/itel-city-200/03.webp",
+        "/products/lmm/itel-city-200/04.webp"
+      ]
+    },
+    {
+      "id": 24840,
+      "slug": "oppo-a6",
+      "name": "Oppo A6 (256GB/8GB; 50MP Dual Camera; 7000mAh)",
+      "sku": "LMM-24840",
+      "priceKes": 7500,
+      "category": "smartphones",
+      "brand": "Oppo",
+      "sourceUrl": "https://lipamdogomdogo.com/product/oppo-a6/",
+      "images": [
+        "/products/lmm/oppo-a6/01.webp",
+        "/products/lmm/oppo-a6/02.webp",
+        "/products/lmm/oppo-a6/03.webp",
+        "/products/lmm/oppo-a6/04.webp",
+        "/products/lmm/oppo-a6/05.webp",
+        "/products/lmm/oppo-a6/06.webp",
+        "/products/lmm/oppo-a6/07.webp"
+      ]
+    },
+    {
+      "id": 24808,
+      "slug": "vivo-y05",
+      "name": "Vivo Y05 (128GB/4GB; 8MP Dual Camera; 6500mAh)",
+      "sku": "LMM-24808",
+      "priceKes": 2400,
+      "category": "smartphones",
+      "brand": "Vivo",
+      "sourceUrl": "https://lipamdogomdogo.com/product/vivo-y05/",
+      "images": [
+        "/products/lmm/vivo-y05/01.webp",
+        "/products/lmm/vivo-y05/02.webp",
+        "/products/lmm/vivo-y05/03.webp",
+        "/products/lmm/vivo-y05/04.webp",
+        "/products/lmm/vivo-y05/05.webp",
+        "/products/lmm/vivo-y05/06.webp",
+        "/products/lmm/vivo-y05/07.webp"
+      ]
+    },
+    {
+      "id": 24627,
+      "slug": "infinix-smart-20",
+      "name": "Infinix Smart 20 (128GB/4GB; 8MP Dual Camera; 5200mAh)",
+      "sku": "LMM-24627",
+      "priceKes": 3300,
+      "category": "smartphones",
+      "brand": "Infinix",
+      "sourceUrl": "https://lipamdogomdogo.com/product/infinix-smart-20/",
+      "images": [
+        "/products/lmm/infinix-smart-20/01.webp",
+        "/products/lmm/infinix-smart-20/02.webp",
+        "/products/lmm/infinix-smart-20/03.webp",
+        "/products/lmm/infinix-smart-20/04.webp",
+        "/products/lmm/infinix-smart-20/05.webp",
+        "/products/lmm/infinix-smart-20/06.webp",
+        "/products/lmm/infinix-smart-20/07.webp",
+        "/products/lmm/infinix-smart-20/08.webp",
+        "/products/lmm/infinix-smart-20/09.webp",
+        "/products/lmm/infinix-smart-20/10.webp",
+        "/products/lmm/infinix-smart-20/11.webp",
+        "/products/lmm/infinix-smart-20/12.webp",
+        "/products/lmm/infinix-smart-20/13.webp",
+        "/products/lmm/infinix-smart-20/14.webp"
+      ]
+    },
+    {
+      "id": 24565,
+      "slug": "vivo-v70-fe",
+      "name": "Vivo V70 FE (512GB/8GB; 200MP Triple Camera; 7000mAh)",
+      "sku": "LMM-24565",
+      "priceKes": 9000,
+      "category": "smartphones",
+      "brand": "Vivo",
+      "sourceUrl": "https://lipamdogomdogo.com/product/vivo-v70-fe/",
+      "images": [
+        "/products/lmm/vivo-v70-fe/01.webp",
+        "/products/lmm/vivo-v70-fe/02.webp",
+        "/products/lmm/vivo-v70-fe/03.webp",
+        "/products/lmm/vivo-v70-fe/04.webp",
+        "/products/lmm/vivo-v70-fe/05.webp",
+        "/products/lmm/vivo-v70-fe/06.webp",
+        "/products/lmm/vivo-v70-fe/07.webp"
+      ]
+    },
+    {
+      "id": 24537,
+      "slug": "vivo-v70",
+      "name": "Vivo V70 5G (512GB/12GB; 50MP Triple Camera; 6500mAh)",
+      "sku": "LMM-24537",
+      "priceKes": 7500,
+      "category": "smartphones",
+      "brand": "Vivo",
+      "sourceUrl": "https://lipamdogomdogo.com/product/vivo-v70/",
+      "images": [
+        "/products/lmm/vivo-v70/01.webp",
+        "/products/lmm/vivo-v70/02.webp",
+        "/products/lmm/vivo-v70/03.webp",
+        "/products/lmm/vivo-v70/04.webp",
+        "/products/lmm/vivo-v70/05.webp",
+        "/products/lmm/vivo-v70/06.webp"
+      ]
+    },
+    {
+      "id": 23029,
+      "slug": "tecno-camon-50",
+      "name": "Tecno Camon 50 (256GB/8GB; 50MP Dual Camera; 6150mAh)",
+      "sku": "LMM-23029",
+      "priceKes": 7600,
+      "category": "smartphones",
+      "brand": "Tecno",
+      "sourceUrl": "https://lipamdogomdogo.com/product/tecno-camon-50/",
+      "images": [
+        "/products/lmm/tecno-camon-50/01.webp",
+        "/products/lmm/tecno-camon-50/02.webp",
+        "/products/lmm/tecno-camon-50/03.webp",
+        "/products/lmm/tecno-camon-50/04.webp",
+        "/products/lmm/tecno-camon-50/05.webp",
+        "/products/lmm/tecno-camon-50/06.webp"
+      ]
+    },
+    {
+      "id": 22618,
+      "slug": "vivo-y31d",
+      "name": "Vivo Y31d (50MP Dual Camera; 7200mAh Battery; 44W Fast Charging)",
+      "sku": "LMM-22618",
+      "priceKes": 4500,
+      "category": "smartphones",
+      "brand": "Vivo",
+      "sourceUrl": "https://lipamdogomdogo.com/product/vivo-y31d/",
+      "images": [
+        "/products/lmm/vivo-y31d/01.webp",
+        "/products/lmm/vivo-y31d/02.webp",
+        "/products/lmm/vivo-y31d/03.webp",
+        "/products/lmm/vivo-y31d/04.webp",
+        "/products/lmm/vivo-y31d/05.webp",
+        "/products/lmm/vivo-y31d/06.webp",
+        "/products/lmm/vivo-y31d/07.webp",
+        "/products/lmm/vivo-y31d/08.webp"
+      ]
+    },
+    {
+      "id": 21823,
+      "slug": "oppo-a6x",
+      "name": "Oppo A6x (256GB/4GB; 13MP Dual Camera; 6500mAh)",
+      "sku": "LMM-21823",
+      "priceKes": 4400,
+      "category": "smartphones",
+      "brand": "Oppo",
+      "sourceUrl": "https://lipamdogomdogo.com/product/oppo-a6x/",
+      "images": [
+        "/products/lmm/oppo-a6x/01.webp",
+        "/products/lmm/oppo-a6x/02.webp",
+        "/products/lmm/oppo-a6x/03.webp",
+        "/products/lmm/oppo-a6x/04.webp",
+        "/products/lmm/oppo-a6x/05.webp",
+        "/products/lmm/oppo-a6x/06.webp",
+        "/products/lmm/oppo-a6x/07.webp"
+      ]
+    },
+    {
+      "id": 21688,
+      "slug": "tecno-megapad-se",
+      "name": "Tecno MegaPad SE (128GB/4GB; 8MP Dual Camera; 7000mAh)",
+      "sku": "LMM-21688",
+      "priceKes": 4200,
+      "category": "tablets",
+      "brand": "Tecno",
+      "sourceUrl": "https://lipamdogomdogo.com/product/tecno-megapad-se/",
+      "images": [
+        "/products/lmm/tecno-megapad-se/01.webp",
+        "/products/lmm/tecno-megapad-se/02.webp",
+        "/products/lmm/tecno-megapad-se/03.webp",
+        "/products/lmm/tecno-megapad-se/04.webp",
+        "/products/lmm/tecno-megapad-se/05.webp",
+        "/products/lmm/tecno-megapad-se/06.webp"
+      ]
+    },
+    {
+      "id": 24173,
+      "slug": "honor-x6c",
+      "name": "Honor X6c (256GB/6GB; 50MP Dual Camera; 5300mAh)",
+      "sku": "LMM-24173",
+      "priceKes": 4200,
+      "category": "smartphones",
+      "brand": "Honor",
+      "sourceUrl": "https://lipamdogomdogo.com/product/honor-x6c/",
+      "images": [
+        "/products/lmm/honor-x6c/01.webp",
+        "/products/lmm/honor-x6c/02.webp",
+        "/products/lmm/honor-x6c/03.webp"
+      ]
+    },
+    {
+      "id": 21159,
+      "slug": "samsung-65-inch-crystal-uhd-4k-hdr-smart-tv-65u8000f",
+      "name": "Samsung 65 inch Crystal UHD 4K HDR Smart TV – 65U8000F",
+      "sku": "LMM-21159",
+      "priceKes": 33000,
+      "category": "tvs",
+      "brand": "Samsung",
+      "sourceUrl": "https://lipamdogomdogo.com/product/samsung-65-inch-crystal-uhd-4k-hdr-smart-tv-65u8000f/",
+      "images": [
+        "/products/lmm/samsung-65-inch-crystal-uhd-4k-hdr-smart-tv-65u8000f/01.webp",
+        "/products/lmm/samsung-65-inch-crystal-uhd-4k-hdr-smart-tv-65u8000f/02.webp",
+        "/products/lmm/samsung-65-inch-crystal-uhd-4k-hdr-smart-tv-65u8000f/03.webp",
+        "/products/lmm/samsung-65-inch-crystal-uhd-4k-hdr-smart-tv-65u8000f/04.webp",
+        "/products/lmm/samsung-65-inch-crystal-uhd-4k-hdr-smart-tv-65u8000f/05.webp"
+      ]
+    },
+    {
+      "id": 21103,
+      "slug": "redmi-a5",
+      "name": "Redmi A5 (128GB/4GB; 32MP AI Dual Camera; 5200mAh)",
+      "sku": "LMM-21103",
+      "priceKes": 2200,
+      "category": "smartphones",
+      "brand": "Redmi",
+      "sourceUrl": "https://lipamdogomdogo.com/product/redmi-a5/",
+      "images": [
+        "/products/lmm/redmi-a5/01.webp"
+      ]
+    },
+    {
+      "id": 21053,
+      "slug": "samsung-55-inch-crystal-uhd-4k-hdr-smart-tv-55u8000f",
+      "name": "Samsung 55 inch Crystal UHD 4K HDR Smart TV – 55U8000F",
+      "sku": "LMM-21053",
+      "priceKes": 22000,
+      "category": "tvs",
+      "brand": "Samsung",
+      "sourceUrl": "https://lipamdogomdogo.com/product/samsung-55-inch-crystal-uhd-4k-hdr-smart-tv-55u8000f/",
+      "images": [
+        "/products/lmm/samsung-55-inch-crystal-uhd-4k-hdr-smart-tv-55u8000f/01.webp",
+        "/products/lmm/samsung-55-inch-crystal-uhd-4k-hdr-smart-tv-55u8000f/02.webp",
+        "/products/lmm/samsung-55-inch-crystal-uhd-4k-hdr-smart-tv-55u8000f/03.webp",
+        "/products/lmm/samsung-55-inch-crystal-uhd-4k-hdr-smart-tv-55u8000f/04.webp",
+        "/products/lmm/samsung-55-inch-crystal-uhd-4k-hdr-smart-tv-55u8000f/05.webp"
+      ]
+    },
+    {
+      "id": 21037,
+      "slug": "samsung-50-inch-4k-crystal-uhd-smart-tv-50u8000f",
+      "name": "Samsung 50 inch Crystal UHD 4K HDR Smart TV – 50U8000F",
+      "sku": "LMM-21037",
+      "priceKes": 20000,
+      "category": "tvs",
+      "brand": "Samsung",
+      "sourceUrl": "https://lipamdogomdogo.com/product/samsung-50-inch-4k-crystal-uhd-smart-tv-50u8000f/",
+      "images": [
+        "/products/lmm/samsung-50-inch-4k-crystal-uhd-smart-tv-50u8000f/01.webp",
+        "/products/lmm/samsung-50-inch-4k-crystal-uhd-smart-tv-50u8000f/02.webp",
+        "/products/lmm/samsung-50-inch-4k-crystal-uhd-smart-tv-50u8000f/03.webp",
+        "/products/lmm/samsung-50-inch-4k-crystal-uhd-smart-tv-50u8000f/04.webp",
+        "/products/lmm/samsung-50-inch-4k-crystal-uhd-smart-tv-50u8000f/05.webp"
+      ]
+    },
+    {
+      "id": 21027,
+      "slug": "samsung-43-inch-4k-crystal-uhd-smart-tv-43u8000f",
+      "name": "Samsung 43 inch Crystal UHD 4K HDR Smart TV – 43U8000F",
+      "sku": "LMM-21027",
+      "priceKes": 16000,
+      "category": "tvs",
+      "brand": "Samsung",
+      "sourceUrl": "https://lipamdogomdogo.com/product/samsung-43-inch-4k-crystal-uhd-smart-tv-43u8000f/",
+      "images": [
+        "/products/lmm/samsung-43-inch-4k-crystal-uhd-smart-tv-43u8000f/01.webp",
+        "/products/lmm/samsung-43-inch-4k-crystal-uhd-smart-tv-43u8000f/02.webp",
+        "/products/lmm/samsung-43-inch-4k-crystal-uhd-smart-tv-43u8000f/03.webp",
+        "/products/lmm/samsung-43-inch-4k-crystal-uhd-smart-tv-43u8000f/04.webp",
+        "/products/lmm/samsung-43-inch-4k-crystal-uhd-smart-tv-43u8000f/05.webp"
+      ]
+    },
+    {
+      "id": 20999,
+      "slug": "samsung-43-inch-full-hd-smart-tv-43f6000f",
+      "name": "Samsung 43 inch Full HD Smart TV – 43F6000F",
+      "sku": "LMM-20999",
+      "priceKes": 11000,
+      "category": "tvs",
+      "brand": "Samsung",
+      "sourceUrl": "https://lipamdogomdogo.com/product/samsung-43-inch-full-hd-smart-tv-43f6000f/",
+      "images": [
+        "/products/lmm/samsung-43-inch-full-hd-smart-tv-43f6000f/01.webp",
+        "/products/lmm/samsung-43-inch-full-hd-smart-tv-43f6000f/02.webp",
+        "/products/lmm/samsung-43-inch-full-hd-smart-tv-43f6000f/03.webp",
+        "/products/lmm/samsung-43-inch-full-hd-smart-tv-43f6000f/04.webp",
+        "/products/lmm/samsung-43-inch-full-hd-smart-tv-43f6000f/05.webp",
+        "/products/lmm/samsung-43-inch-full-hd-smart-tv-43f6000f/06.webp",
+        "/products/lmm/samsung-43-inch-full-hd-smart-tv-43f6000f/07.webp"
+      ]
+    },
+    {
+      "id": 27887,
+      "slug": "samsung-32-inch-full-hd-smart-tv-32h5000f",
+      "name": "Samsung 32-Inch HD Smart TV – H5000F",
+      "sku": "LMM-27887",
+      "priceKes": 7500,
+      "category": "tvs",
+      "brand": "Samsung",
+      "sourceUrl": "https://lipamdogomdogo.com/product/samsung-32-inch-full-hd-smart-tv-32h5000f/",
+      "images": [
+        "/products/lmm/samsung-32-inch-full-hd-smart-tv-32h5000f/01.webp",
+        "/products/lmm/samsung-32-inch-full-hd-smart-tv-32h5000f/02.webp",
+        "/products/lmm/samsung-32-inch-full-hd-smart-tv-32h5000f/03.webp",
+        "/products/lmm/samsung-32-inch-full-hd-smart-tv-32h5000f/04.webp",
+        "/products/lmm/samsung-32-inch-full-hd-smart-tv-32h5000f/05.webp",
+        "/products/lmm/samsung-32-inch-full-hd-smart-tv-32h5000f/06.webp",
+        "/products/lmm/samsung-32-inch-full-hd-smart-tv-32h5000f/07.webp"
+      ]
+    },
+    {
+      "id": 20935,
+      "slug": "samsung-32-inch-smart-led-tv-32h5000f",
+      "name": "Samsung 32 inch HD Smart TV – 32H5000F",
+      "sku": "LMM-20935",
+      "priceKes": 7500,
+      "category": "tvs",
+      "brand": "Samsung",
+      "sourceUrl": "https://lipamdogomdogo.com/product/samsung-32-inch-smart-led-tv-32h5000f/",
+      "images": [
+        "/products/lmm/samsung-32-inch-smart-led-tv-32h5000f/01.webp",
+        "/products/lmm/samsung-32-inch-smart-led-tv-32h5000f/02.webp",
+        "/products/lmm/samsung-32-inch-smart-led-tv-32h5000f/03.webp",
+        "/products/lmm/samsung-32-inch-smart-led-tv-32h5000f/04.webp",
+        "/products/lmm/samsung-32-inch-smart-led-tv-32h5000f/05.webp",
+        "/products/lmm/samsung-32-inch-smart-led-tv-32h5000f/06.webp",
+        "/products/lmm/samsung-32-inch-smart-led-tv-32h5000f/07.webp"
+      ]
+    },
+    {
+      "id": 20333,
+      "slug": "realme-note-60x",
+      "name": "Realme Note 60x (128GB/4GB; 8MP Dual Camera; 5000mAh)",
+      "sku": "LMM-20333",
+      "priceKes": 2500,
+      "category": "smartphones",
+      "brand": "Realme",
+      "sourceUrl": "https://lipamdogomdogo.com/product/realme-note-60x/",
+      "images": [
+        "/products/lmm/realme-note-60x/01.webp",
+        "/products/lmm/realme-note-60x/02.webp",
+        "/products/lmm/realme-note-60x/03.webp",
+        "/products/lmm/realme-note-60x/04.webp",
+        "/products/lmm/realme-note-60x/05.webp",
+        "/products/lmm/realme-note-60x/06.webp",
+        "/products/lmm/realme-note-60x/07.webp",
+        "/products/lmm/realme-note-60x/08.webp",
+        "/products/lmm/realme-note-60x/09.webp",
+        "/products/lmm/realme-note-60x/10.webp"
+      ]
+    },
+    {
+      "id": 20303,
+      "slug": "itel-s26-ultra",
+      "name": "Itel S26 Ultra (256GB/8GB; 50MP Dual Camera; 6000mAh)",
+      "sku": "LMM-20303",
+      "priceKes": 5500,
+      "category": "smartphones",
+      "brand": "Itel",
+      "sourceUrl": "https://lipamdogomdogo.com/product/itel-s26-ultra/",
+      "images": [
+        "/products/lmm/itel-s26-ultra/01.webp",
+        "/products/lmm/itel-s26-ultra/02.webp",
+        "/products/lmm/itel-s26-ultra/03.webp",
+        "/products/lmm/itel-s26-ultra/04.webp"
+      ]
+    },
+    {
+      "id": 20087,
+      "slug": "samsung-a17",
+      "name": "Samsung A17 (128GB/4GB; 50MP Triple Camera; 5000mAh)",
+      "sku": "LMM-20087",
+      "priceKes": 6800,
+      "category": "smartphones",
+      "brand": "Samsung",
+      "sourceUrl": "https://lipamdogomdogo.com/product/samsung-a17/",
+      "images": [
+        "/products/lmm/samsung-a17/01.webp",
+        "/products/lmm/samsung-a17/02.webp",
+        "/products/lmm/samsung-a17/03.webp"
+      ]
+    },
+    {
+      "id": 45011,
+      "slug": "itel-a300c",
+      "name": "Itel A300C (64GB/3GB; 8MP Dual Camera; 6000mAh)",
+      "sku": "LMM-45011",
+      "priceKes": 2800,
+      "category": "smartphones",
+      "brand": "Itel",
+      "sourceUrl": "https://lipamdogomdogo.com/product/itel-a300c/",
+      "images": [
+        "/products/lmm/itel-a300c/01.webp",
+        "/products/lmm/itel-a300c/02.webp",
+        "/products/lmm/itel-a300c/03.webp",
+        "/products/lmm/itel-a300c/04.webp",
+        "/products/lmm/itel-a300c/05.webp",
+        "/products/lmm/itel-a300c/06.webp",
+        "/products/lmm/itel-a300c/07.webp",
+        "/products/lmm/itel-a300c/08.webp",
+        "/products/lmm/itel-a300c/09.webp",
+        "/products/lmm/itel-a300c/10.webp",
+        "/products/lmm/itel-a300c/11.webp",
+        "/products/lmm/itel-a300c/12.webp"
+      ]
+    },
+    {
+      "id": 19822,
+      "slug": "elimutab-et01-pro",
+      "name": "Elimutab ET01 Pro (32GB/3GB; 3MP Camera; 4500mAh)",
+      "sku": "LMM-19822",
+      "priceKes": 2900,
+      "category": "tablets",
+      "brand": null,
+      "sourceUrl": "https://lipamdogomdogo.com/product/elimutab-et01-pro/",
+      "images": [
+        "/products/lmm/elimutab-et01-pro/01.webp",
+        "/products/lmm/elimutab-et01-pro/02.webp",
+        "/products/lmm/elimutab-et01-pro/03.webp"
+      ]
+    },
+    {
+      "id": 18851,
+      "slug": "vivo-y21d",
+      "name": "Vivo Y21d (256GB/6GB; 50MP Dual Camera; 6500mAh)",
+      "sku": "LMM-18851",
+      "priceKes": 3900,
+      "category": "smartphones",
+      "brand": "Vivo",
+      "sourceUrl": "https://lipamdogomdogo.com/product/vivo-y21d/",
+      "images": [
+        "/products/lmm/vivo-y21d/01.webp",
+        "/products/lmm/vivo-y21d/02.webp",
+        "/products/lmm/vivo-y21d/03.webp",
+        "/products/lmm/vivo-y21d/04.webp",
+        "/products/lmm/vivo-y21d/05.webp",
+        "/products/lmm/vivo-y21d/06.webp",
+        "/products/lmm/vivo-y21d/07.webp",
+        "/products/lmm/vivo-y21d/08.webp",
+        "/products/lmm/vivo-y21d/09.webp",
+        "/products/lmm/vivo-y21d/10.webp"
+      ]
+    },
+    {
+      "id": 42006,
+      "slug": "infinix-zero-flip",
+      "name": "Infinix Zero Flip 5G (512GB/8GB; 50MP Camera; 4720mAh)",
+      "sku": "LMM-42006",
+      "priceKes": 12700,
+      "category": "smartphones",
+      "brand": "Infinix",
+      "sourceUrl": "https://lipamdogomdogo.com/product/infinix-zero-flip/",
+      "images": [
+        "/products/lmm/infinix-zero-flip/01.webp",
+        "/products/lmm/infinix-zero-flip/02.webp",
+        "/products/lmm/infinix-zero-flip/03.webp",
+        "/products/lmm/infinix-zero-flip/04.webp",
+        "/products/lmm/infinix-zero-flip/05.webp",
+        "/products/lmm/infinix-zero-flip/06.webp"
+      ]
+    },
+    {
+      "id": 17962,
+      "slug": "samsung-a07",
+      "name": "Samsung A07 (128GB/4GB; 50MP Dual Camera; 5000mAh)",
+      "sku": "LMM-17962",
+      "priceKes": 3900,
+      "category": "smartphones",
+      "brand": "Samsung",
+      "sourceUrl": "https://lipamdogomdogo.com/product/samsung-a07/",
+      "images": [
+        "/products/lmm/samsung-a07/01.webp",
+        "/products/lmm/samsung-a07/02.webp",
+        "/products/lmm/samsung-a07/03.webp",
+        "/products/lmm/samsung-a07/04.webp",
+        "/products/lmm/samsung-a07/05.webp"
+      ]
+    },
+    {
+      "id": 13687,
+      "slug": "samsung-a56-5g",
+      "name": "Samsung A56 5G (256GB/8GB; 50MP Triple Camera; 5000mAh)",
+      "sku": "LMM-13687",
+      "priceKes": 19500,
+      "category": "smartphones",
+      "brand": "Samsung",
+      "sourceUrl": "https://lipamdogomdogo.com/product/samsung-a56-5g/",
+      "images": [
+        "/products/lmm/samsung-a56-5g/01.webp",
+        "/products/lmm/samsung-a56-5g/02.webp",
+        "/products/lmm/samsung-a56-5g/03.webp",
+        "/products/lmm/samsung-a56-5g/04.webp",
+        "/products/lmm/samsung-a56-5g/05.webp",
+        "/products/lmm/samsung-a56-5g/06.webp",
+        "/products/lmm/samsung-a56-5g/07.webp",
+        "/products/lmm/samsung-a56-5g/08.webp",
+        "/products/lmm/samsung-a56-5g/09.webp",
+        "/products/lmm/samsung-a56-5g/10.webp",
+        "/products/lmm/samsung-a56-5g/11.webp",
+        "/products/lmm/samsung-a56-5g/12.webp"
+      ]
+    },
+    {
+      "id": 13682,
+      "slug": "samsung-a36",
+      "name": "Samsung A36 5G (256GB/8GB; 50MP Triple Camera; 5000mAh)",
+      "sku": "LMM-13682",
+      "priceKes": 15500,
+      "category": "smartphones",
+      "brand": "Samsung",
+      "sourceUrl": "https://lipamdogomdogo.com/product/samsung-a36/",
+      "images": [
+        "/products/lmm/samsung-a36/01.webp",
+        "/products/lmm/samsung-a36/02.webp",
+        "/products/lmm/samsung-a36/03.webp",
+        "/products/lmm/samsung-a36/04.webp",
+        "/products/lmm/samsung-a36/05.webp",
+        "/products/lmm/samsung-a36/06.webp",
+        "/products/lmm/samsung-a36/07.webp",
+        "/products/lmm/samsung-a36/08.webp",
+        "/products/lmm/samsung-a36/09.webp",
+        "/products/lmm/samsung-a36/10.webp"
+      ]
+    },
+    {
+      "id": 13673,
+      "slug": "samsung-a26",
+      "name": "Samsung A26 5G (256GB/8GB; 50MP Triple Camera; 5000mAh)",
+      "sku": "LMM-13673",
+      "priceKes": 13000,
+      "category": "smartphones",
+      "brand": "Samsung",
+      "sourceUrl": "https://lipamdogomdogo.com/product/samsung-a26/",
+      "images": [
+        "/products/lmm/samsung-a26/01.webp",
+        "/products/lmm/samsung-a26/02.webp",
+        "/products/lmm/samsung-a26/03.webp",
+        "/products/lmm/samsung-a26/04.webp",
+        "/products/lmm/samsung-a26/05.webp",
+        "/products/lmm/samsung-a26/06.webp",
+        "/products/lmm/samsung-a26/07.webp",
+        "/products/lmm/samsung-a26/08.webp",
+        "/products/lmm/samsung-a26/09.webp",
+        "/products/lmm/samsung-a26/10.webp",
+        "/products/lmm/samsung-a26/11.webp",
+        "/products/lmm/samsung-a26/12.webp",
+        "/products/lmm/samsung-a26/13.webp"
+      ]
+    },
+    {
+      "id": 24978,
+      "slug": "samsung-galaxy-s25-ultra",
+      "name": "Galaxy S25 Ultra (256GB/12GB; 200MP Quad Camera; 5000mAh – Certified Renewed)",
+      "sku": "LMM-24978",
+      "priceKes": 40600,
+      "category": "smartphones",
+      "brand": "Samsung",
+      "sourceUrl": "https://lipamdogomdogo.com/product/samsung-galaxy-s25-ultra/",
+      "images": [
+        "/products/lmm/samsung-galaxy-s25-ultra/01.webp"
+      ]
+    },
+    {
+      "id": 18523,
+      "slug": "philips-s7710-omni-10",
+      "name": "Philips Omni 10 (256GB/8GB; 108MP Dual Camera; 5000mAh)",
+      "sku": "LMM-18523",
+      "priceKes": 5900,
+      "category": "smartphones",
+      "brand": "Philips",
+      "sourceUrl": "https://lipamdogomdogo.com/product/philips-s7710-omni-10/",
+      "images": [
+        "/products/lmm/philips-s7710-omni-10/01.webp"
+      ]
+    },
+    {
+      "id": 18491,
+      "slug": "philips-s6310-essence-20",
+      "name": "Philips Essense 20 (256GB/8GB; 50MP Dual Camera; 5000mAh)",
+      "sku": "LMM-18491",
+      "priceKes": 3600,
+      "category": "smartphones",
+      "brand": "Philips",
+      "sourceUrl": "https://lipamdogomdogo.com/product/philips-s6310-essence-20/",
+      "images": [
+        "/products/lmm/philips-s6310-essence-20/01.webp",
+        "/products/lmm/philips-s6310-essence-20/02.webp",
+        "/products/lmm/philips-s6310-essence-20/03.webp",
+        "/products/lmm/philips-s6310-essence-20/04.webp",
+        "/products/lmm/philips-s6310-essence-20/05.webp",
+        "/products/lmm/philips-s6310-essence-20/06.webp",
+        "/products/lmm/philips-s6310-essence-20/07.webp"
+      ]
+    },
+    {
+      "id": 18475,
+      "slug": "philips-s6210-essense-10",
+      "name": "Philips Essense 10 (128GB/3GB; 13MP Dual Camera; 5000mAh)",
+      "sku": "LMM-18475",
+      "priceKes": 2700,
+      "category": "smartphones",
+      "brand": "Philips",
+      "sourceUrl": "https://lipamdogomdogo.com/product/philips-s6210-essense-10/",
+      "images": [
+        "/products/lmm/philips-s6210-essense-10/01.webp",
+        "/products/lmm/philips-s6210-essense-10/02.webp",
+        "/products/lmm/philips-s6210-essense-10/03.webp",
+        "/products/lmm/philips-s6210-essense-10/04.webp",
+        "/products/lmm/philips-s6210-essense-10/05.webp",
+        "/products/lmm/philips-s6210-essense-10/06.webp",
+        "/products/lmm/philips-s6210-essense-10/07.webp"
+      ]
+    },
+    {
+      "id": 11842,
+      "slug": "samsung-a06",
+      "name": "Samsung A06 (128GB/4GB; 50MP Dual Camera; 5000mAh)",
+      "sku": "LMM-11842",
+      "priceKes": 3500,
+      "category": "smartphones",
+      "brand": "Samsung",
+      "sourceUrl": "https://lipamdogomdogo.com/product/samsung-a06/",
+      "images": [
+        "/products/lmm/samsung-a06/01.webp",
+        "/products/lmm/samsung-a06/02.webp",
+        "/products/lmm/samsung-a06/03.webp",
+        "/products/lmm/samsung-a06/04.webp",
+        "/products/lmm/samsung-a06/05.webp",
+        "/products/lmm/samsung-a06/06.webp"
+      ]
+    },
+    {
+      "id": 23000,
+      "slug": "samsung-galaxy-s24-ultra",
+      "name": "Galaxy S24 Ultra (256GB/12GB; 200MP Quad Camera; 5000mAh – Certified Renewed)",
+      "sku": "LMM-23000",
+      "priceKes": 33200,
+      "category": "smartphones",
+      "brand": "Samsung",
+      "sourceUrl": "https://lipamdogomdogo.com/product/samsung-galaxy-s24-ultra/",
+      "images": [
+        "/products/lmm/samsung-galaxy-s24-ultra/01.webp",
+        "/products/lmm/samsung-galaxy-s24-ultra/02.webp",
+        "/products/lmm/samsung-galaxy-s24-ultra/03.webp",
+        "/products/lmm/samsung-galaxy-s24-ultra/04.webp",
+        "/products/lmm/samsung-galaxy-s24-ultra/05.webp",
+        "/products/lmm/samsung-galaxy-s24-ultra/06.webp",
+        "/products/lmm/samsung-galaxy-s24-ultra/07.webp",
+        "/products/lmm/samsung-galaxy-s24-ultra/08.webp"
+      ]
+    },
+    {
+      "id": 21276,
+      "slug": "apple-iphone-15",
+      "name": "iPhone 15 (48MP Dual Camera, Apple A16 Bionic Chip – Certified Renewed)",
+      "sku": "LMM-21276",
+      "priceKes": 70000,
+      "category": "smartphones",
+      "brand": "Apple",
+      "sourceUrl": "https://lipamdogomdogo.com/product/apple-iphone-15/",
+      "images": [
+        "/products/lmm/apple-iphone-15/01.webp",
+        "/products/lmm/apple-iphone-15/02.webp",
+        "/products/lmm/apple-iphone-15/03.webp",
+        "/products/lmm/apple-iphone-15/04.webp",
+        "/products/lmm/apple-iphone-15/05.webp",
+        "/products/lmm/apple-iphone-15/06.webp"
+      ]
+    },
+    {
+      "id": 21274,
+      "slug": "apple-iphone-14-pro-max",
+      "name": "iPhone 14 Pro Max (48MP Triple Camera, Apple A16 Bionic Chip – Certified Renewed)",
+      "sku": "LMM-21274",
+      "priceKes": 75000,
+      "category": "smartphones",
+      "brand": "Apple",
+      "sourceUrl": "https://lipamdogomdogo.com/product/apple-iphone-14-pro-max/",
+      "images": [
+        "/products/lmm/apple-iphone-14-pro-max/01.webp",
+        "/products/lmm/apple-iphone-14-pro-max/02.webp",
+        "/products/lmm/apple-iphone-14-pro-max/03.webp",
+        "/products/lmm/apple-iphone-14-pro-max/04.webp",
+        "/products/lmm/apple-iphone-14-pro-max/05.webp",
+        "/products/lmm/apple-iphone-14-pro-max/06.webp",
+        "/products/lmm/apple-iphone-14-pro-max/07.webp",
+        "/products/lmm/apple-iphone-14-pro-max/08.webp",
+        "/products/lmm/apple-iphone-14-pro-max/09.webp",
+        "/products/lmm/apple-iphone-14-pro-max/10.webp"
+      ]
+    },
+    {
+      "id": 21272,
+      "slug": "apple-iphone-14-pro",
+      "name": "iPhone 14 Pro (48MP Triple Camera, Apple A16 Bionic Chip – Certified Renewed)",
+      "sku": "LMM-21272",
+      "priceKes": 70000,
+      "category": "smartphones",
+      "brand": "Apple",
+      "sourceUrl": "https://lipamdogomdogo.com/product/apple-iphone-14-pro/",
+      "images": [
+        "/products/lmm/apple-iphone-14-pro/01.webp",
+        "/products/lmm/apple-iphone-14-pro/02.webp",
+        "/products/lmm/apple-iphone-14-pro/03.webp",
+        "/products/lmm/apple-iphone-14-pro/04.webp",
+        "/products/lmm/apple-iphone-14-pro/05.webp",
+        "/products/lmm/apple-iphone-14-pro/06.webp",
+        "/products/lmm/apple-iphone-14-pro/07.webp",
+        "/products/lmm/apple-iphone-14-pro/08.webp",
+        "/products/lmm/apple-iphone-14-pro/09.webp",
+        "/products/lmm/apple-iphone-14-pro/10.webp",
+        "/products/lmm/apple-iphone-14-pro/11.webp",
+        "/products/lmm/apple-iphone-14-pro/12.webp",
+        "/products/lmm/apple-iphone-14-pro/13.webp",
+        "/products/lmm/apple-iphone-14-pro/14.webp",
+        "/products/lmm/apple-iphone-14-pro/15.webp"
+      ]
+    },
+    {
+      "id": 26555,
+      "slug": "motorola-moto-g-power",
+      "name": "Motorola Moto G Power 5G (128GB/4GB; 50MP Triple Camera; 5000mAh – Certified Renewed)",
+      "sku": "LMM-26555",
+      "priceKes": 5500,
+      "category": "smartphones",
+      "brand": "Motorola",
+      "sourceUrl": "https://lipamdogomdogo.com/product/motorola-moto-g-power/",
+      "images": [
+        "/products/lmm/motorola-moto-g-power/01.webp",
+        "/products/lmm/motorola-moto-g-power/02.webp"
+      ]
+    },
+    {
+      "id": 22977,
+      "slug": "samsung-galaxy-s23-ultra",
+      "name": "Galaxy S23 Ultra (256GB/12GB; 200MP Quad Camera; 5000mAh – Certified Renewed)",
+      "sku": "LMM-22977",
+      "priceKes": 26900,
+      "category": "smartphones",
+      "brand": "Samsung",
+      "sourceUrl": "https://lipamdogomdogo.com/product/samsung-galaxy-s23-ultra/",
+      "images": [
+        "/products/lmm/samsung-galaxy-s23-ultra/01.webp",
+        "/products/lmm/samsung-galaxy-s23-ultra/02.webp",
+        "/products/lmm/samsung-galaxy-s23-ultra/03.webp",
+        "/products/lmm/samsung-galaxy-s23-ultra/04.webp",
+        "/products/lmm/samsung-galaxy-s23-ultra/05.webp",
+        "/products/lmm/samsung-galaxy-s23-ultra/06.webp",
+        "/products/lmm/samsung-galaxy-s23-ultra/07.webp"
+      ]
+    },
+    {
+      "id": 49705,
+      "slug": "iphone-14-plus",
+      "name": "iPhone 14 Plus (12MP Dual Camera, Apple A15 Bionic Chip – Certified Renewed)",
+      "sku": "LMM-49705",
+      "priceKes": 59000,
+      "category": "smartphones",
+      "brand": "Apple",
+      "sourceUrl": "https://lipamdogomdogo.com/product/iphone-14-plus/",
+      "images": [
+        "/products/lmm/iphone-14-plus/01.webp",
+        "/products/lmm/iphone-14-plus/02.webp",
+        "/products/lmm/iphone-14-plus/03.webp",
+        "/products/lmm/iphone-14-plus/04.webp",
+        "/products/lmm/iphone-14-plus/05.webp",
+        "/products/lmm/iphone-14-plus/06.webp"
+      ]
+    },
+    {
+      "id": 21269,
+      "slug": "apple-iphone-14",
+      "name": "iPhone 14 (12MP Dual Camera, Apple A15 Bionic Chip – Certified Renewed)",
+      "sku": "LMM-21269",
+      "priceKes": 54000,
+      "category": "smartphones",
+      "brand": "Apple",
+      "sourceUrl": "https://lipamdogomdogo.com/product/apple-iphone-14/",
+      "images": [
+        "/products/lmm/apple-iphone-14/01.webp",
+        "/products/lmm/apple-iphone-14/02.webp",
+        "/products/lmm/apple-iphone-14/03.webp",
+        "/products/lmm/apple-iphone-14/04.webp",
+        "/products/lmm/apple-iphone-14/05.webp",
+        "/products/lmm/apple-iphone-14/06.webp",
+        "/products/lmm/apple-iphone-14/07.webp",
+        "/products/lmm/apple-iphone-14/08.webp",
+        "/products/lmm/apple-iphone-14/09.webp",
+        "/products/lmm/apple-iphone-14/10.webp",
+        "/products/lmm/apple-iphone-14/11.webp",
+        "/products/lmm/apple-iphone-14/12.webp"
+      ]
+    },
+    {
+      "id": 21267,
+      "slug": "apple-iphone-13-pro-max",
+      "name": "iPhone 13 Pro Max (12MP Triple Camera, Apple A15 Bionic Chip – Certified Renewed)",
+      "sku": "LMM-21267",
+      "priceKes": 69500,
+      "category": "smartphones",
+      "brand": "Apple",
+      "sourceUrl": "https://lipamdogomdogo.com/product/apple-iphone-13-pro-max/",
+      "images": [
+        "/products/lmm/apple-iphone-13-pro-max/01.webp",
+        "/products/lmm/apple-iphone-13-pro-max/02.webp",
+        "/products/lmm/apple-iphone-13-pro-max/03.webp",
+        "/products/lmm/apple-iphone-13-pro-max/04.webp",
+        "/products/lmm/apple-iphone-13-pro-max/05.webp",
+        "/products/lmm/apple-iphone-13-pro-max/06.webp",
+        "/products/lmm/apple-iphone-13-pro-max/07.webp",
+        "/products/lmm/apple-iphone-13-pro-max/08.webp",
+        "/products/lmm/apple-iphone-13-pro-max/09.webp",
+        "/products/lmm/apple-iphone-13-pro-max/10.webp",
+        "/products/lmm/apple-iphone-13-pro-max/11.webp",
+        "/products/lmm/apple-iphone-13-pro-max/12.webp",
+        "/products/lmm/apple-iphone-13-pro-max/13.webp",
+        "/products/lmm/apple-iphone-13-pro-max/14.webp",
+        "/products/lmm/apple-iphone-13-pro-max/15.webp",
+        "/products/lmm/apple-iphone-13-pro-max/16.webp",
+        "/products/lmm/apple-iphone-13-pro-max/17.webp"
+      ]
+    },
+    {
+      "id": 25005,
+      "slug": "samsung-galaxy-s22-ultra",
+      "name": "Galaxy S22 Ultra (256GB/12GB; 108MP Quad Camera; 5000mAh – Certified Renewed)",
+      "sku": "LMM-25005",
+      "priceKes": 23400,
+      "category": "smartphones",
+      "brand": "Samsung",
+      "sourceUrl": "https://lipamdogomdogo.com/product/samsung-galaxy-s22-ultra/",
+      "images": [
+        "/products/lmm/samsung-galaxy-s22-ultra/01.webp",
+        "/products/lmm/samsung-galaxy-s22-ultra/02.webp"
+      ]
+    },
+    {
+      "id": 43655,
+      "slug": "samsung-galaxy-s22-plus",
+      "name": "Galaxy S22 Plus (128GB/8GB; 50MP Triple Camera; 4500mAh – Certified Renewed)",
+      "sku": "LMM-43655",
+      "priceKes": 9000,
+      "category": "smartphones",
+      "brand": "Samsung",
+      "sourceUrl": "https://lipamdogomdogo.com/product/samsung-galaxy-s22-plus/",
+      "images": [
+        "/products/lmm/samsung-galaxy-s22-plus/01.webp",
+        "/products/lmm/samsung-galaxy-s22-plus/02.webp",
+        "/products/lmm/samsung-galaxy-s22-plus/03.webp",
+        "/products/lmm/samsung-galaxy-s22-plus/04.webp",
+        "/products/lmm/samsung-galaxy-s22-plus/05.webp",
+        "/products/lmm/samsung-galaxy-s22-plus/06.webp"
+      ]
+    },
+    {
+      "id": 21264,
+      "slug": "apple-iphone-13-pro",
+      "name": "iPhone 13 Pro (12MP Triple Camera, Apple A15 Bionic Chip – Certified Renewed)",
+      "sku": "LMM-21264",
+      "priceKes": 60000,
+      "category": "smartphones",
+      "brand": "Apple",
+      "sourceUrl": "https://lipamdogomdogo.com/product/apple-iphone-13-pro/",
+      "images": [
+        "/products/lmm/apple-iphone-13-pro/01.webp",
+        "/products/lmm/apple-iphone-13-pro/02.webp",
+        "/products/lmm/apple-iphone-13-pro/03.webp",
+        "/products/lmm/apple-iphone-13-pro/04.webp",
+        "/products/lmm/apple-iphone-13-pro/05.webp",
+        "/products/lmm/apple-iphone-13-pro/06.webp",
+        "/products/lmm/apple-iphone-13-pro/07.webp",
+        "/products/lmm/apple-iphone-13-pro/08.webp",
+        "/products/lmm/apple-iphone-13-pro/09.webp",
+        "/products/lmm/apple-iphone-13-pro/10.webp",
+        "/products/lmm/apple-iphone-13-pro/11.webp",
+        "/products/lmm/apple-iphone-13-pro/12.webp",
+        "/products/lmm/apple-iphone-13-pro/13.webp",
+        "/products/lmm/apple-iphone-13-pro/14.webp",
+        "/products/lmm/apple-iphone-13-pro/15.webp",
+        "/products/lmm/apple-iphone-13-pro/16.webp",
+        "/products/lmm/apple-iphone-13-pro/17.webp",
+        "/products/lmm/apple-iphone-13-pro/18.webp"
+      ]
+    },
+    {
+      "id": 21260,
+      "slug": "apple-iphone-13",
+      "name": "iPhone 13 (12MP Dual Camera, Apple A15 Bionic Chip – Certified Renewed)",
+      "sku": "LMM-21260",
+      "priceKes": 50000,
+      "category": "smartphones",
+      "brand": "Apple",
+      "sourceUrl": "https://lipamdogomdogo.com/product/apple-iphone-13/",
+      "images": [
+        "/products/lmm/apple-iphone-13/01.webp",
+        "/products/lmm/apple-iphone-13/02.webp",
+        "/products/lmm/apple-iphone-13/03.webp",
+        "/products/lmm/apple-iphone-13/04.webp",
+        "/products/lmm/apple-iphone-13/05.webp",
+        "/products/lmm/apple-iphone-13/06.webp",
+        "/products/lmm/apple-iphone-13/07.webp",
+        "/products/lmm/apple-iphone-13/08.webp",
+        "/products/lmm/apple-iphone-13/09.webp",
+        "/products/lmm/apple-iphone-13/10.webp",
+        "/products/lmm/apple-iphone-13/11.webp",
+        "/products/lmm/apple-iphone-13/12.webp",
+        "/products/lmm/apple-iphone-13/13.webp",
+        "/products/lmm/apple-iphone-13/14.webp",
+        "/products/lmm/apple-iphone-13/15.webp",
+        "/products/lmm/apple-iphone-13/16.webp",
+        "/products/lmm/apple-iphone-13/17.webp",
+        "/products/lmm/apple-iphone-13/18.webp"
+      ]
+    },
+    {
+      "id": 49706,
+      "slug": "iphone-13-mini",
+      "name": "iPhone 13 Mini (12MP Dual Camera, Apple A15 Bionic Chip – Certified Renewed)",
+      "sku": "LMM-49706",
+      "priceKes": 40000,
+      "category": "smartphones",
+      "brand": "Apple",
+      "sourceUrl": "https://lipamdogomdogo.com/product/iphone-13-mini/",
+      "images": [
+        "/products/lmm/iphone-13-mini/01.webp",
+        "/products/lmm/iphone-13-mini/02.webp",
+        "/products/lmm/iphone-13-mini/03.webp",
+        "/products/lmm/iphone-13-mini/04.webp",
+        "/products/lmm/iphone-13-mini/05.webp",
+        "/products/lmm/iphone-13-mini/06.webp"
+      ]
+    },
+    {
+      "id": 22940,
+      "slug": "samsung-galaxy-s21-ultra",
+      "name": "Galaxy S21 Ultra (128GB/8GB; 108MP Quad Camera; 5000mAh – Certified Renewed)",
+      "sku": "LMM-22940",
+      "priceKes": 11000,
+      "category": "smartphones",
+      "brand": "Samsung",
+      "sourceUrl": "https://lipamdogomdogo.com/product/samsung-galaxy-s21-ultra/",
+      "images": [
+        "/products/lmm/samsung-galaxy-s21-ultra/01.webp",
+        "/products/lmm/samsung-galaxy-s21-ultra/02.webp",
+        "/products/lmm/samsung-galaxy-s21-ultra/03.webp",
+        "/products/lmm/samsung-galaxy-s21-ultra/04.webp",
+        "/products/lmm/samsung-galaxy-s21-ultra/05.webp"
+      ]
+    },
+    {
+      "id": 21258,
+      "slug": "apple-iphone-12-pro-max",
+      "name": "iPhone 12 Pro Max (12MP Triple Camera, Apple A14 Bionic Chip – Certified Renewed)",
+      "sku": "LMM-21258",
+      "priceKes": 53000,
+      "category": "smartphones",
+      "brand": "Apple",
+      "sourceUrl": "https://lipamdogomdogo.com/product/apple-iphone-12-pro-max/",
+      "images": [
+        "/products/lmm/apple-iphone-12-pro-max/01.webp",
+        "/products/lmm/apple-iphone-12-pro-max/02.webp",
+        "/products/lmm/apple-iphone-12-pro-max/03.webp",
+        "/products/lmm/apple-iphone-12-pro-max/04.webp",
+        "/products/lmm/apple-iphone-12-pro-max/05.webp",
+        "/products/lmm/apple-iphone-12-pro-max/06.webp",
+        "/products/lmm/apple-iphone-12-pro-max/07.webp",
+        "/products/lmm/apple-iphone-12-pro-max/08.webp",
+        "/products/lmm/apple-iphone-12-pro-max/09.webp"
+      ]
+    },
+    {
+      "id": 21255,
+      "slug": "apple-iphone-12-pro",
+      "name": "iPhone 12 Pro (12MP Triple Camera, Apple A14 Bionic Chip – Certified Renewed)",
+      "sku": "LMM-21255",
+      "priceKes": 45000,
+      "category": "smartphones",
+      "brand": "Apple",
+      "sourceUrl": "https://lipamdogomdogo.com/product/apple-iphone-12-pro/",
+      "images": [
+        "/products/lmm/apple-iphone-12-pro/01.webp",
+        "/products/lmm/apple-iphone-12-pro/02.webp",
+        "/products/lmm/apple-iphone-12-pro/03.webp",
+        "/products/lmm/apple-iphone-12-pro/04.webp",
+        "/products/lmm/apple-iphone-12-pro/05.webp",
+        "/products/lmm/apple-iphone-12-pro/06.webp",
+        "/products/lmm/apple-iphone-12-pro/07.webp",
+        "/products/lmm/apple-iphone-12-pro/08.webp",
+        "/products/lmm/apple-iphone-12-pro/09.webp",
+        "/products/lmm/apple-iphone-12-pro/10.webp"
+      ]
+    },
+    {
+      "id": 21247,
+      "slug": "apple-iphone-12",
+      "name": "iPhone 12 (12MP Dual Camera, Apple A14 Bionic Chip – Certified Renewed)",
+      "sku": "LMM-21247",
+      "priceKes": 39000,
+      "category": "smartphones",
+      "brand": "Apple",
+      "sourceUrl": "https://lipamdogomdogo.com/product/apple-iphone-12/",
+      "images": [
+        "/products/lmm/apple-iphone-12/01.webp",
+        "/products/lmm/apple-iphone-12/02.webp",
+        "/products/lmm/apple-iphone-12/03.webp",
+        "/products/lmm/apple-iphone-12/04.webp",
+        "/products/lmm/apple-iphone-12/05.webp",
+        "/products/lmm/apple-iphone-12/06.webp",
+        "/products/lmm/apple-iphone-12/07.webp",
+        "/products/lmm/apple-iphone-12/08.webp",
+        "/products/lmm/apple-iphone-12/09.webp",
+        "/products/lmm/apple-iphone-12/10.webp"
+      ]
+    },
+    {
+      "id": 26259,
+      "slug": "iphone-12-mini",
+      "name": "iPhone 12 Mini (12MP Dual Camera, Apple A14 Bionic Chip – Certified Renewed)",
+      "sku": "LMM-26259",
+      "priceKes": 37000,
+      "category": "smartphones",
+      "brand": "Apple",
+      "sourceUrl": "https://lipamdogomdogo.com/product/iphone-12-mini/",
+      "images": [
+        "/products/lmm/iphone-12-mini/01.webp",
+        "/products/lmm/iphone-12-mini/02.webp",
+        "/products/lmm/iphone-12-mini/03.webp",
+        "/products/lmm/iphone-12-mini/04.webp",
+        "/products/lmm/iphone-12-mini/05.webp",
+        "/products/lmm/iphone-12-mini/06.webp",
+        "/products/lmm/iphone-12-mini/07.webp",
+        "/products/lmm/iphone-12-mini/08.webp"
+      ]
+    },
+    {
+      "id": 22804,
+      "slug": "samsung-galaxy-s20-plus",
+      "name": "Galaxy S20 Plus 5G (128GB/8GB; 64MP Quad Camera; 4500mAh – Certified Renewed)",
+      "sku": "LMM-22804",
+      "priceKes": 8000,
+      "category": "smartphones",
+      "brand": "Samsung",
+      "sourceUrl": "https://lipamdogomdogo.com/product/samsung-galaxy-s20-plus/",
+      "images": [
+        "/products/lmm/samsung-galaxy-s20-plus/01.webp",
+        "/products/lmm/samsung-galaxy-s20-plus/02.webp",
+        "/products/lmm/samsung-galaxy-s20-plus/03.webp"
+      ]
+    },
+    {
+      "id": 22860,
+      "slug": "samsung-galaxy-s20-ultra",
+      "name": "Galaxy S20 Ultra (128GB/8GB; 108MP Quad Camera; 5000mAh – Certified Renewed)",
+      "sku": "LMM-22860",
+      "priceKes": 9500,
+      "category": "smartphones",
+      "brand": "Samsung",
+      "sourceUrl": "https://lipamdogomdogo.com/product/samsung-galaxy-s20-ultra/",
+      "images": [
+        "/products/lmm/samsung-galaxy-s20-ultra/01.webp",
+        "/products/lmm/samsung-galaxy-s20-ultra/02.webp"
+      ]
+    },
+    {
+      "id": 23785,
+      "slug": "motorola-moto-g-stylus",
+      "name": "Motorola Moto G Stylus 5G (128GB/8GB; 50MP Dual Camera; 5000mAh – Certified Renewed)",
+      "sku": "LMM-23785",
+      "priceKes": 6600,
+      "category": "smartphones",
+      "brand": "Motorola",
+      "sourceUrl": "https://lipamdogomdogo.com/product/motorola-moto-g-stylus/",
+      "images": [
+        "/products/lmm/motorola-moto-g-stylus/01.webp",
+        "/products/lmm/motorola-moto-g-stylus/02.webp",
+        "/products/lmm/motorola-moto-g-stylus/03.webp",
+        "/products/lmm/motorola-moto-g-stylus/04.webp"
+      ]
+    }
+  ]
+}

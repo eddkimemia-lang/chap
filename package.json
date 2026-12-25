@@ -9,7 +9,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "prisma generate && next build",
-    "vercel-build": "prisma generate && prisma migrate deploy && next build",
+    "vercel-build": "prisma generate && prisma migrate deploy && node scripts/sync-lmm-catalog.mjs && next build",
     "start": "next start",
     "db:migrate": "prisma migrate dev",
     "db:deploy": "prisma migrate deploy",
@@ -23,6 +23,8 @@
     "images:real": "node scripts/fetch-real-product-images.mjs",
     "images:categories": "node scripts/make-real-category-images.mjs",
     "images:home": "node scripts/make-home-artwork.mjs",
+    "import:lmm": "node scripts/import-lipamdogomdogo.mjs",
+    "lmm:sync": "node scripts/sync-lmm-catalog.mjs",
     "test": "vitest run",
     "test:watch": "vitest",
     "postinstall": "prisma generate"

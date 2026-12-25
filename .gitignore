@@ -4,6 +4,7 @@ out
 dist
 coverage
 *.tsbuildinfo
+scripts/.cache
 .DS_Store
 .env
 .env.local

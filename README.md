@@ -135,6 +135,38 @@ npm run dev          # http://localhost:3000
 npm run build && npm start
 ```
 
+### 3.6 Optional: import the Lipa Mdogo Mdogo catalogue
+```bash
+npm run import:lmm   # 104 products, 689 product images + 12 brand logos → PostgreSQL + public/
+```
+`scripts/import-lipamdogomdogo.mjs` reads the public WooCommerce Store API of
+[lipamdogomdogo.com](https://lipamdogomdogo.com/) and imports its phones, tablets, smart TVs and
+home appliances on top of the seeded CHAP data (run `npm run db:seed` first). Cars, motorbikes and
+land/property listings from the source are deliberately excluded. It is **idempotent**: every
+imported product uses SKU `LMM-<sourceId>` and variants `LMM-V-<variationId>`, so re-running updates
+them without touching CHAP's own products. What it does:
+
+- **Products** — names, prices, attributes, specs, variation prices/options and stock are mapped into
+  existing CHAP categories: phones/tablets → Phones & Tablets, smart TVs → TVs, washing machines →
+  Home Appliances. Descriptions, highlights and SEO copy are written fresh from the factual specs.
+- **Images** — product galleries are downloaded as optimised WebP (≤600px) into
+  `public/products/lmm/<slug>/`, tracked in `public/products/lmm/manifest.json` + `CREDITS.md`.
+- **Brand logos** — manufacturer logos (Apple, Samsung, Tecno, Infinix, …) are saved to
+  `public/brands/` and attached to each brand's `logoUrl`.
+- **Snapshot sync** — the DB-ready catalogue snapshot is written to `prisma/lmm-catalog.json` and
+  committed. `npm run lmm:sync` applies it to any database in `DATABASE_URL` without network access;
+  `npm run vercel-build` runs it automatically after `prisma migrate deploy`, so production and preview
+  databases receive the catalogue during deployment.
+- **Not copied** — the source store's own logo/brand identity and its marketing copy. Product photos and
+  manufacturer logos belong to their respective owners: confirm you have the right to use them (or swap
+  in your own licensed photography) before a commercial launch.
+
+Flags: `--refresh` (re-fetch catalogue + variation data), `--force-assets` (re-download every image),
+`--optimize-images` (recompress cached images in place), `--assets-only`, `--skip-assets`, `--skip-db`,
+`--prune` (remove `LMM-*` products, car/land categories and unused car brands that are no longer
+imported), `--limit N` (test with the first N products). Raw API responses are cached in
+`scripts/.cache/lmm/` (git-ignored).
+
 ---
 
 ## 4. Demo accounts (created by the seed)
@@ -241,6 +273,8 @@ The storefront **product gallery** shows the main image, thumbnail strip (when t
 | `npm run images:real` | Download real product photos from Kenyan retailers (PhonePlace Kenya, Avechi, Jumia Kenya and other specialist shops) into `public/products/real/` — one `<slug>.jpg` per seeded product, plus `manifest.json` and `CREDITS.md` with the source links |
 | `npm run images:categories` | Compose real category tiles (1:1) and category-page photo header banners (1600×420, `banners/<slug>.jpg`) into `public/categories/real/` for all 12 top-level + 30 subcategories from the real product photos, plus `manifest.json` |
 | `npm run images:home` | Compose the homepage & storefront photo artwork into `public/banners/` — hero ad backgrounds for each campaign, hero side cards, promo strips, Super Deals header, newsletter CTA, blog covers, page-header banners (blog, FAQ, resellers, suppliers, B2B, info pages) and the auth panel — using the real product photos, plus `manifest.json` |
+| `npm run import:lmm` | Import the lipamdogomdogo.com phone/tablet/TV/appliance catalogue (104 products, product images + manufacturer brand logos) into the database and `public/` — see §3.6 |
+| `npm run lmm:sync` | Apply the committed `prisma/lmm-catalog.json` snapshot to `DATABASE_URL` (no network/asset downloads). Runs automatically during `npm run vercel-build` |
 | `npm test` | Run the Vitest suite (62 tests) |
 | `npm run test:watch` | Vitest watch mode |
 
