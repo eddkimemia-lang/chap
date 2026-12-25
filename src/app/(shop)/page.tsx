@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 import { HeroCarousel, type HeroSlide } from "@/components/shop/HeroCarousel";
 import { CategoryTiles } from "@/components/shop/CategoryTiles";
+import { BrandMarquee } from "@/components/shop/BrandMarquee";
 import { ProductCard } from "@/components/shop/ProductCard";
 import { ProductRail, SectionHeader } from "@/components/shop/ProductRail";
 import { Countdown } from "@/components/shop/Countdown";
@@ -34,6 +35,7 @@ import { clampDepositPct, clampInterestPct } from "@/modules/installments/plans"
 import { SITE, defaultOgImage } from "@/lib/seo";
 import {
   getBestSellers,
+  getBrandLogos,
   getDealProducts,
   getNavCategories,
   getNewArrivals,
@@ -124,6 +126,7 @@ export default async function HomePage() {
   const now = new Date();
   const [
     categories,
+    brandLogos,
     dealResult,
     trending,
     bestSellers,
@@ -138,6 +141,7 @@ export default async function HomePage() {
     stripBanners,
   ] = await Promise.all([
     getNavCategories(),
+    getBrandLogos(),
     getDealProducts(10),
     getTrendingProducts(10),
     getBestSellers(10),
@@ -327,6 +331,20 @@ export default async function HomePage() {
         />
         <CategoryTiles categories={categories.map((c) => ({ id: c.id, name: c.name, slug: c.slug, imageUrl: c.imageUrl }))} />
       </section>
+
+      {/* Brands — slow left-to-right logo marquee */}
+      {brandLogos.length > 0 && (
+        <section className="container-chap pb-2 pt-1 sm:pb-3">
+          <SectionHeader
+            title="Shop by brand"
+            subtitle="Original products from the brands you know and love"
+            href="/products"
+            linkLabel="Browse all products"
+            icon={<BadgeCheck className="h-4 w-4" />}
+          />
+          <BrandMarquee brands={brandLogos} />
+        </section>
+      )}
 
       {/* CHAP Super Deals — photographic deal banner + product grid */}
       {deals.length > 0 && dealCampaign && (

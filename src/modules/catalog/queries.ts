@@ -659,6 +659,31 @@ export async function getRecommendedProducts(userId: string | null, recentProduc
   return pickRotated(fallback, limit, ctx.seedFor("recommended:fallback")).map((p) => toCard(p, deals));
 }
 
+export type BrandLogo = { id: string; name: string; slug: string; logoUrl: string };
+
+/**
+ * Brands that have a logo and at least one active product (homepage "Shop by brand" marquee).
+ * Cached for 60s across requests; ordered by active product count so the biggest brands lead.
+ */
+export const getBrandLogos = cache(async (): Promise<BrandLogo[]> => {
+  return cachedTtl("catalog:brand-logos", 60_000, async () => {
+    const rows = await db.brand.findMany({
+      where: { logoUrl: { not: null }, products: { some: { status: "ACTIVE" } } },
+      select: {
+        id: true,
+        name: true,
+        slug: true,
+        logoUrl: true,
+        _count: { select: { products: { where: { status: "ACTIVE" } } } },
+      },
+    });
+    return rows
+      .filter((b): b is typeof b & { logoUrl: string } => !!b.logoUrl)
+      .sort((a, b) => b._count.products - a._count.products || a.name.localeCompare(b.name))
+      .map((b) => ({ id: b.id, name: b.name, slug: b.slug, logoUrl: b.logoUrl }));
+  });
+});
+
 export async function getProductsByIds(ids: string[]): Promise<ProductCard[]> {
   if (ids.length === 0) return [];
   const rows = await db.product.findMany({ where: { id: { in: ids }, status: "ACTIVE" }, select: cardSelect, relationLoadStrategy: "join" });
