@@ -35,11 +35,21 @@ export const CONDITION_OPTIONS = [
   { value: "USED", label: "Used" },
 ];
 
+/**
+ * Optional rotation token (`?r=`) that keeps the visitor/refresh shuffle stable while paginating.
+ * Invalid/absent tokens are ignored → the server generates a fresh one for the request.
+ */
+export function parseRotationToken(v: string | string[] | undefined): string | undefined {
+  const raw = firstParam(v);
+  return raw && /^[a-zA-Z0-9_-]{8,48}$/.test(raw) ? raw : undefined;
+}
+
 export function parseListingParams(sp: RawSearchParams): ListingParams {
   const sortRaw = firstParam(sp.sort);
   const sort = SORT_OPTIONS.some((s) => s.value === sortRaw) ? sortRaw : "recommended";
   const page = Math.max(1, Math.floor(num(firstParam(sp.page)) ?? 1));
   return {
+    rotationToken: parseRotationToken(sp.r),
     q: firstParam(sp.q)?.trim() || undefined,
     category: firstParam(sp.category) || undefined,
     brands: allParams(sp.brand),

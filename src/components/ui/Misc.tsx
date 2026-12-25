@@ -107,6 +107,8 @@ export function Pagination({
       else sp.set(k, String(v));
     }
     sp.set("page", String(p));
+    // Page 1 is the clean entry point: dropping `r` lets the next refresh/visit reshuffle.
+    if (p <= 1) sp.delete("r");
     return `${basePath}?${sp.toString()}`;
   };
   const windowStart = Math.max(1, Math.min(page - 2, pages - 4));

@@ -27,6 +27,10 @@ export function CatalogView({
   const sort = firstParam(params.sort) ?? "recommended";
   const q = firstParam(params.q);
   const filterProps = { basePath, params, brands, categories, showCategoryFilter };
+  // Carry the visitor/refresh shuffle token through pagination; drop it for deterministic sorts.
+  const pageQuery = cleanQuery(params);
+  if (result.rotationToken) pageQuery.r = result.rotationToken;
+  else delete pageQuery.r;
 
   return (
     <div className="grid gap-6 lg:grid-cols-[250px_1fr]">
@@ -40,9 +44,19 @@ export function CatalogView({
         <MobileFilterDrawer {...filterProps} />
 
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-ink-100 bg-white px-4 py-3 shadow-card">
-          <p className="text-sm text-ink-600">
-            <span className="font-extrabold text-ink-900">{result.total.toLocaleString()}</span>{" "}
-            {result.total === 1 ? "product" : "products"} found
+          <p className="flex flex-wrap items-center gap-2 text-sm text-ink-600">
+            <span>
+              <span className="font-extrabold text-ink-900">{result.total.toLocaleString()}</span>{" "}
+              {result.total === 1 ? "product" : "products"} found
+            </span>
+            {result.rotationToken && (
+              <span
+                className="inline-flex items-center rounded-full bg-brand-50 px-2 py-0.5 text-[11px] font-bold text-brand-700"
+                title="This page is shuffled for you and reshuffles on every refresh"
+              >
+                Fresh mix for you
+              </span>
+            )}
           </p>
           <SortSelect current={sort} />
         </div>
@@ -83,7 +97,7 @@ export function CatalogView({
                 <ProductCard key={p.id} product={p} refCode={firstParam(params.ref)} />
               ))}
             </div>
-            <Pagination page={result.page} pages={result.pages} basePath={basePath} query={cleanQuery(params)} />
+            <Pagination page={result.page} pages={result.pages} basePath={basePath} query={pageQuery} />
           </>
         )}
       </div>

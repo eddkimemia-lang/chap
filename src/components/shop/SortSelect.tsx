@@ -21,6 +21,8 @@ export function SortSelect({ current }: { current: string }) {
           const sp = new URLSearchParams(searchParams.toString());
           sp.set("sort", e.target.value);
           sp.delete("page");
+          // Changing sort starts a fresh shuffle (no stale rotation token in the URL).
+          sp.delete("r");
           router.push(`${pathname}?${sp.toString()}`, { scroll: false });
         }}
         className="h-9 rounded-lg border border-ink-200 bg-white px-2.5 pr-8 text-[13px] font-semibold text-ink-800 outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/15"
