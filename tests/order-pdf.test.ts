@@ -51,7 +51,7 @@ function sampleOrder(overrides: Partial<OrderDocumentOrder> = {}): OrderDocument
   };
 }
 
-const settings = { supportEmail: "support@chap.co.ke", supportPhone: "+254 729 396 174", whatsappNumber: "254729396174" };
+const settings = { supportEmail: "support@chap.co.ke", supportPhone: "+254 707 485 955", whatsappNumber: "254707485955" };
 
 describe("order document helpers", () => {
   it("resolves PAID / NOT PAID status and balances for plain and Lipa Mdogo Mdogo orders", () => {

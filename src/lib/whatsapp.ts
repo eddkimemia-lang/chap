@@ -17,7 +17,7 @@ export function whatsappUrl(number: string, message?: string): string {
   return message ? `${base}?text=${encodeURIComponent(message)}` : base;
 }
 
-/** Format a WhatsApp number for display, e.g. 254729396174 → +254 729 396 174. */
+/** Format a WhatsApp number for display, e.g. 254707485955 → +254 707 485 955. */
 export function formatWhatsAppNumber(input: string): string {
   const n = normalizeWhatsAppNumber(input);
   if (n.length === 12 && n.startsWith("254")) return `+254 ${n.slice(3, 6)} ${n.slice(6, 9)} ${n.slice(9)}`;

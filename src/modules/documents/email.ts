@@ -65,7 +65,7 @@ export function documentEmailContent(input: {
     "",
     "Thank you for shopping with CHAP.",
     "CHAP Kenya · Super Deals. Smart Shopping.",
-    `Support: support@chap.co.ke · +254 729 396 174 · ${site.replace(/^https?:\/\//, "")}`,
+    `Support: support@chap.co.ke · +254 707 485 955 · ${site.replace(/^https?:\/\//, "")}`,
   ].join("\n");
 
   const accent = paid ? "#057A55" : "#B91C1C";
@@ -167,7 +167,7 @@ export function documentEmailContent(input: {
           <tr>
             <td style="background:#f8fafc;border-top:1px solid #e2e8f0;padding:18px 28px;font-size:12px;line-height:1.6;color:#64748b;">
               <p style="margin:0 0 6px 0;"><strong style="color:#334155;">CHAP Kenya</strong> · Super Deals. Smart Shopping.</p>
-              <p style="margin:0;">Need help? Email <a href="mailto:support@chap.co.ke" style="color:#0044d0;text-decoration:none;font-weight:600;">support@chap.co.ke</a> or call +254 729 396 174 · <a href="${esc(site)}" style="color:#0044d0;text-decoration:none;font-weight:600;">chap.co.ke</a></p>
+              <p style="margin:0;">Need help? Email <a href="mailto:support@chap.co.ke" style="color:#0044d0;text-decoration:none;font-weight:600;">support@chap.co.ke</a> or call +254 707 485 955 · <a href="${esc(site)}" style="color:#0044d0;text-decoration:none;font-weight:600;">chap.co.ke</a></p>
             </td>
           </tr>
         </table>

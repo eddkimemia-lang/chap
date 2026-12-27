@@ -448,7 +448,7 @@ function drawFirstPageHeader(
 
   const right = PAGE_W - MARGIN;
   text(page, fonts, "CHAP Kenya · chap.co.ke", right, 29, { size: 8.6, font: fonts.bold, color: C.ink, align: "right" });
-  text(page, fonts, "support@chap.co.ke · +254 729 396 174", right, 41.5, { size: 8, color: C.inkSoft, align: "right" });
+  text(page, fonts, "support@chap.co.ke · +254 707 485 955", right, 41.5, { size: 8, color: C.inkSoft, align: "right" });
   text(page, fonts, "Nairobi, Kenya · Delivery across all 47 counties", right, 53.5, { size: 8, color: C.muted, align: "right" });
 
   rect(page, MARGIN, 70, CONTENT_W, 0.8, C.line);

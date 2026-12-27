@@ -47,8 +47,8 @@ export type StoreSettings = {
 };
 
 export const DEFAULT_SETTINGS: StoreSettings = {
-  whatsappNumber: "254729396174",
-  supportPhone: "+254 729 396 174",
+  whatsappNumber: "254707485955",
+  supportPhone: "+254 707 485 955",
   supportEmail: "support@chap.co.ke",
   codEnabled: true,
   codMaxCents: 5_000_000, // KES 50,000

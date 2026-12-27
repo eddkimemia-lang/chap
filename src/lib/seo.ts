@@ -187,7 +187,7 @@ export function organizationJsonLd() {
     description: SITE.description,
     slogan: SITE.tagline,
     email: "support@chap.co.ke",
-    telephone: "+254729396174",
+    telephone: "+254707485955",
     areaServed: { "@type": "Country", name: "Kenya" },
     address: { "@type": "PostalAddress", addressCountry: "KE", addressRegion: "Nairobi" },
     currenciesAccepted: "KES",
@@ -204,7 +204,7 @@ export function organizationJsonLd() {
       {
         "@type": "ContactPoint",
         contactType: "customer support",
-        telephone: "+254729396174",
+        telephone: "+254707485955",
         email: "support@chap.co.ke",
         url: `${base}/faq`,
         availableLanguage: ["English", "Swahili"],
